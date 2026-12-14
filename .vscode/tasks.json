@@ -1,0 +1,51 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build: Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "${workspaceFolder}/LEGOBuilder.sln", "-c", "Debug", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build: Build",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "${workspaceFolder}/LEGOBuilder.sln", "-c", "Build", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "android: build",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "${workspaceFolder}/src/LEGOBuilder.Android", "-c", "Debug", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "android: run (device)",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "${workspaceFolder}/src/LEGOBuilder.Android", "-c", "Debug", "-t:Run", "/property:GenerateFullPaths=true"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "android: release (apk/aab)",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["publish", "${workspaceFolder}/src/LEGOBuilder.Android", "-c", "Release", "/property:GenerateFullPaths=true"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "test",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["test", "${workspaceFolder}/tests/LEGOBuilder.Core.Tests"],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}

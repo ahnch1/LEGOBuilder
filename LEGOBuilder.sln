@@ -1,0 +1,62 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3D10E9E3-8575-47B7-9473-DD4B4845B0F8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{3670C42A-5579-4E23-BAB1-DCD6714B62DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LEGOBuilder.Core", "src\LEGOBuilder.Core\LEGOBuilder.Core.csproj", "{ABF07A87-51CC-4C3F-8BB9-CEC988985268}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LEGOBuilder.Gui", "src\LEGOBuilder.Gui\LEGOBuilder.Gui.csproj", "{60E4B0A8-24BC-4E08-B32C-9EC70762A460}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LEGOBuilder.Windows", "src\LEGOBuilder.Windows\LEGOBuilder.Windows.csproj", "{2C8B06B2-0855-4AD5-944F-EE00498CA2C8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LEGOBuilder.Core.Tests", "tests\LEGOBuilder.Core.Tests\LEGOBuilder.Core.Tests.csproj", "{3B3A78A1-0D38-498D-8807-98B394B5AE61}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+		Build|Any CPU = Build|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ABF07A87-51CC-4C3F-8BB9-CEC988985268}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ABF07A87-51CC-4C3F-8BB9-CEC988985268}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ABF07A87-51CC-4C3F-8BB9-CEC988985268}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ABF07A87-51CC-4C3F-8BB9-CEC988985268}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ABF07A87-51CC-4C3F-8BB9-CEC988985268}.Build|Any CPU.ActiveCfg = Build|Any CPU
+		{ABF07A87-51CC-4C3F-8BB9-CEC988985268}.Build|Any CPU.Build.0 = Build|Any CPU
+		{60E4B0A8-24BC-4E08-B32C-9EC70762A460}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{60E4B0A8-24BC-4E08-B32C-9EC70762A460}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{60E4B0A8-24BC-4E08-B32C-9EC70762A460}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{60E4B0A8-24BC-4E08-B32C-9EC70762A460}.Release|Any CPU.Build.0 = Release|Any CPU
+		{60E4B0A8-24BC-4E08-B32C-9EC70762A460}.Build|Any CPU.ActiveCfg = Build|Any CPU
+		{60E4B0A8-24BC-4E08-B32C-9EC70762A460}.Build|Any CPU.Build.0 = Build|Any CPU
+		{2C8B06B2-0855-4AD5-944F-EE00498CA2C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C8B06B2-0855-4AD5-944F-EE00498CA2C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C8B06B2-0855-4AD5-944F-EE00498CA2C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C8B06B2-0855-4AD5-944F-EE00498CA2C8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C8B06B2-0855-4AD5-944F-EE00498CA2C8}.Build|Any CPU.ActiveCfg = Build|Any CPU
+		{2C8B06B2-0855-4AD5-944F-EE00498CA2C8}.Build|Any CPU.Build.0 = Build|Any CPU
+		{3B3A78A1-0D38-498D-8807-98B394B5AE61}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B3A78A1-0D38-498D-8807-98B394B5AE61}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B3A78A1-0D38-498D-8807-98B394B5AE61}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B3A78A1-0D38-498D-8807-98B394B5AE61}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B3A78A1-0D38-498D-8807-98B394B5AE61}.Build|Any CPU.ActiveCfg = Build|Any CPU
+		{3B3A78A1-0D38-498D-8807-98B394B5AE61}.Build|Any CPU.Build.0 = Build|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{ABF07A87-51CC-4C3F-8BB9-CEC988985268} = {3D10E9E3-8575-47B7-9473-DD4B4845B0F8}
+		{60E4B0A8-24BC-4E08-B32C-9EC70762A460} = {3D10E9E3-8575-47B7-9473-DD4B4845B0F8}
+		{2C8B06B2-0855-4AD5-944F-EE00498CA2C8} = {3D10E9E3-8575-47B7-9473-DD4B4845B0F8}
+		{3B3A78A1-0D38-498D-8807-98B394B5AE61} = {3670C42A-5579-4E23-BAB1-DCD6714B62DC}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {529676F0-7042-4620-BA06-5483EDD5E95D}
+	EndGlobalSection
+EndGlobal

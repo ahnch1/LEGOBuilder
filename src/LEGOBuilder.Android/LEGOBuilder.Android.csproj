@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    안드로이드 앱 (.NET for Android, net10.0-android): LEGOBuilder.Core 를 그대로 쓰고 화면만 안드로이드로 만든다.
+      (.NET 8 Android 워크로드는 지원 종료 → 설치된 android 워크로드(SDK 10)에 맞춰 net10.0-android. Core 는 net8.0 그대로 참조)
+    빌드: dotnet build src/LEGOBuilder.Android   (필요: dotnet workload android, JDK 17, Android SDK)
+    기기 실행: dotnet build src/LEGOBuilder.Android -t:Run   (USB 디버깅 기기 또는 에뮬레이터)
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LEGOBuilder.Droid</RootNamespace> <!-- LEGOBuilder.Android 로 하면 Android.* 이름공간을 가림 -->
+    <ApplicationId>com.legobuilder.app</ApplicationId>
+    <ApplicationTitle>LEGOBuilder</ApplicationTitle>
+    <!-- 버전은 Directory.Build.props 한 곳에서: 표시 버전 = Version, 버전 코드 = AndroidVersionCode -->
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>$(AndroidVersionCode)</ApplicationVersion>
+    <!-- Core 를 리플렉션(System.Text.Json 등)으로 써도 트리밍이 지우지 않게 -->
+    <TrimMode>partial</TrimMode>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LEGOBuilder.Core\LEGOBuilder.Core.csproj" />
+    <TrimmerRootAssembly Include="LEGOBuilder.Core" RootMode="All" />
+  </ItemGroup>
+</Project>

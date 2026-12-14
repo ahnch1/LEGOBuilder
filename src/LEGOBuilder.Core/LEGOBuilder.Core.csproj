@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    공용 엔진 (UI 무관, net8.0 → Windows · Android 모두 사용)
+    Windows 전용 API · System.Drawing 은 여기에 쓰지 않는다.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>LEGOBuilder.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LEGOBuilder.Core.Tests" />
+  </ItemGroup>
+</Project>

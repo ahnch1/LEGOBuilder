@@ -1,0 +1,34 @@
+<Project>
+  <!-- 솔루션 공통 설정: 모든 프로젝트에 자동 적용 -->
+  <PropertyGroup>
+    <LbRoot>$(MSBuildThisFileDirectory)</LbRoot>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- 프로그램 버전: 여기 한 곳만 고치면 exe 파일 정보·창 제목이 모두 바뀜 -->
+    <Version>0.1</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1</InformationalVersion>
+    <!-- 안드로이드 버전 코드 (정수, 버전을 올릴 때마다 함께 올림: 0.1 → 1) -->
+    <AndroidVersionCode>1</AndroidVersionCode>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>LEGOBuilder</Product>
+    <!-- NuGet 버전은 여기 한 곳에서만 관리 -->
+    <TestSdkVersion>17.11.1</TestSdkVersion>
+    <XunitVersion>2.9.2</XunitVersion>
+    <XunitRunnerVersion>2.8.2</XunitRunnerVersion>
+  </PropertyGroup>
+  <!--
+    빌드 구성: Debug · Release · Build (dotnet build -c Build)
+      Build = Release처럼 최적화, 출력은 bin\Build\ 에 따로
+  -->
+  <PropertyGroup>
+    <Configurations>Debug;Release;Build</Configurations>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Build'">
+    <Optimize>true</Optimize>
+    <DebugType>portable</DebugType>
+    <DefineConstants>$(DefineConstants);RELEASE;BUILD</DefineConstants>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "LEGOBuilder (Debug)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build: Debug",
+            "program": "${workspaceFolder}/src/LEGOBuilder.Windows/bin/Debug/net8.0-windows/legobuilder.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/LEGOBuilder.Windows/bin/Debug/net8.0-windows",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        {
+            "name": "LEGOBuilder (Build)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build: Build",
+            "program": "${workspaceFolder}/src/LEGOBuilder.Windows/bin/Build/net8.0-windows/legobuilder.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/LEGOBuilder.Windows/bin/Build/net8.0-windows",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        }
+    ]
+}
