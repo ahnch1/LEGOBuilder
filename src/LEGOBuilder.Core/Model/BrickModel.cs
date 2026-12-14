@@ -29,7 +29,7 @@ public sealed record BrickInstance(PartDef Part, float X, int Y, float Z, int R,
 /// <summary>읽어 들인 모델 (바닥판 + 블록 목록 + 읽으며 생긴 경고)</summary>
 public sealed class BrickModel
 {
-    public string Name { get; init; } = "";
+    public string Name { get; set; } = "";
     public Baseplate? Baseplate { get; init; }
     public List<BrickInstance> Bricks { get; } = new();
     public List<string> Warnings { get; } = new();

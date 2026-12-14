@@ -37,6 +37,9 @@ namespace LEGOBuilder.App.View
         /// <summary>테스트 · 스크린샷용: 이 위치를 포인터로 고정</summary>
         public Vector2? PointerOverride { get; set; }
 
+        /// <summary>글자 입력 중 (저장 이름 등) 이면 true → 단축키를 받지 않음</summary>
+        public Func<bool> KeysBlocked { get; set; } = () => false;
+
         public void Init(CameraRig rig, Func<Vector2, bool> isOverUi)
         {
             this.rig = rig;
@@ -147,7 +150,7 @@ namespace LEGOBuilder.App.View
         void HandleKeys()
         {
             var kb = Keyboard.current;
-            if (kb == null) return;
+            if (kb == null || KeysBlocked() || kb.ctrlKey.isPressed) return;
             if (kb.digit1Key.wasPressedThisFrame) rig.SetPreset(ViewPreset.Iso);
             if (kb.digit2Key.wasPressedThisFrame) rig.SetPreset(ViewPreset.Front);
             if (kb.digit3Key.wasPressedThisFrame) rig.SetPreset(ViewPreset.Back);

@@ -51,13 +51,14 @@ namespace LEGOBuilder.App.Render
             this.transparentBase = transparentBase;
         }
 
-        /// <summary>모델을 바꿔 끼움 (메시 · 재질 캐시는 유지)</summary>
-        public void Load(BrickModel model, Spec spec)
+        /// <summary>모델을 바꿔 끼움 (메시 · 재질 캐시는 유지). visible = 그릴 블록 (레이어 슬라이더)</summary>
+        public void Load(BrickModel model, Spec spec, Func<BrickInstance, bool>? visible = null)
         {
             batches.Clear();
             var byKey = new Dictionary<string, Batch>();
             foreach (var brick in model.Bricks)
             {
+                if (visible != null && !visible(brick)) continue;
                 var key = brick.Part.Id + "|" + ColorKey(brick.Color);
                 if (!byKey.TryGetValue(key, out var batch))
                 {

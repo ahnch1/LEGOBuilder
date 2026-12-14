@@ -1,4 +1,5 @@
 #nullable enable
+using System;
 using LEGOBuilder.App.Render;
 using LEGOBuilder.App.View;
 using LEGOBuilder.Core.Colors;
@@ -15,7 +16,8 @@ namespace LEGOBuilder.App.Edit
 
     /// <summary>
     /// 직접 쌓기 (계획서 M2): 포인터 → 레이캐스트 → 고스트, 클릭으로 놓기 · 칠하기 · 지우기.
-    ///   키: B 놓기, C 칠하기, X 지우기, V · Esc 보기, R / Shift+R 회전(45°), Delete 가리킨 블록 지우기
+    ///   키: B 놓기, C 칠하기, X 지우기, V · Esc 보기, R / Shift+R 회전(45°), Delete 가리킨 블록 지우기,
+    ///   Ctrl+Z 되돌리기, Ctrl+Y · Ctrl+Shift+Z 다시 하기, Ctrl+S 저장, PageDown / PageUp 레이어 (M4)
     ///   마우스 오른쪽 클릭(끌지 않고) = 가리킨 블록 지우기 (보기 모드 빼고)
     /// 판정 · 모델 변경은 Core 의 ModelEditor 가 하고, 여기서는 입력과 그리기만.
     /// </summary>
@@ -47,6 +49,9 @@ namespace LEGOBuilder.App.Edit
         public int Rotation { get; private set; }
         public ModelEditor Editor => editor;
 
+        /// <summary>Ctrl+S (저장 창 열기 등, ViewerApp 이 연결)</summary>
+        public Action? SaveRequested { get; set; }
+
         /// <summary>마지막 동작 결과 (화면 아래 안내)</summary>
         public string Status { get; private set; } = "";
 
@@ -55,7 +60,7 @@ namespace LEGOBuilder.App.Edit
             (this.editor, this.cam, this.input, this.bricks, this.ghosts) = (editor, cam, input, bricks, ghosts);
             (CurrentPart, CurrentColor) = (part, color);
             input.Clicked += Click;
-            editor.Changed += () => bricks.Load(editor.Model, editor.Spec);
+            editor.Changed += () => bricks.Load(editor.Model, editor.Spec, editor.IsVisible);
         }
 
         public void Rotate(int steps) => Rotation = Placement.Mod8(Rotation + steps);
@@ -84,7 +89,16 @@ namespace LEGOBuilder.App.Edit
         void HandleKeys()
         {
             var kb = Keyboard.current;
-            if (kb == null) return;
+            if (kb == null || input.KeysBlocked()) return;
+            if (kb.ctrlKey.isPressed)
+            {
+                if (kb.zKey.wasPressedThisFrame) { if (kb.shiftKey.isPressed) Redo(); else Undo(); }
+                if (kb.yKey.wasPressedThisFrame) Redo();
+                if (kb.sKey.wasPressedThisFrame) SaveRequested?.Invoke();
+                return;
+            }
+            if (kb.pageDownKey.wasPressedThisFrame) StepLayer(-1);
+            if (kb.pageUpKey.wasPressedThisFrame) StepLayer(1);
             if (kb.bKey.wasPressedThisFrame) Mode = EditMode.Place;
             if (kb.cKey.wasPressedThisFrame) Mode = EditMode.Paint;
             if (kb.xKey.wasPressedThisFrame) Mode = EditMode.Erase;
@@ -123,6 +137,18 @@ namespace LEGOBuilder.App.Edit
                     if (hit.Brick != null) Erase(hit.Brick);
                     break;
             }
+        }
+
+        public void Undo() => Status = editor.Undo() ? "되돌림" : "되돌릴 것 없음";
+        public void Redo() => Status = editor.Redo() ? "다시 함" : "다시 할 것 없음";
+
+        /// <summary>레이어 한 단계 (플레이트 1장) 내리기 · 올리기. 맨 위를 넘으면 전부 보기</summary>
+        public void StepLayer(int delta)
+        {
+            var top = editor.TopLayer;
+            var cur = editor.LayerLimit ?? top + 1;
+            var next = Mathf.Clamp(cur + delta, 0, top + 1);
+            editor.LayerLimit = next > top ? (int?)null : next;
         }
 
         void Erase(BrickInstance b)

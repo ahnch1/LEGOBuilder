@@ -75,12 +75,15 @@ public sealed class BrickIndex
     /// 화면 광선이 처음 닿는 곳: 블록(스터드는 빼고 본체 상자) 또는 바닥 y = 0 (ground 가 있으면 그 범위 안만).
     /// 블록 수만큼 훑지만 5,000개도 1ms 미만이라 마우스 움직일 때마다 불러도 됨.
     /// </summary>
-    public bool Raycast(Vector3 origin, Vector3 dir, Spec spec, (Vector2 Min, Vector2 Max)? ground, out RayHit hit)
+    /// visible: 보이는 블록만 맞힘 (레이어 슬라이더로 숨긴 블록은 통과)
+    public bool Raycast(Vector3 origin, Vector3 dir, Spec spec, (Vector2 Min, Vector2 Max)? ground, out RayHit hit,
+        Func<BrickInstance, bool>? visible = null)
     {
         hit = default;
         var best = float.PositiveInfinity;
         foreach (var b in footprints.Keys)
         {
+            if (visible != null && !visible(b)) continue;
             if (!RayBox(origin, dir, b, spec, out var t, out var n) || t >= best) continue;
             best = t;
             hit = new RayHit(b, origin + dir * t, n, t);

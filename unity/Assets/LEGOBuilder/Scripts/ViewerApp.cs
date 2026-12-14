@@ -17,10 +17,11 @@ namespace LEGOBuilder.App
 {
     /// <summary>
     /// 앱 시작점: 씬이 비어 있어도 스스로 붙어서
-    ///   색상표(Resources/Colors) · 부품 DB(Resources/Parts) · 샘플 모델(Resources/Models) 읽기 → 인스턴싱 렌더러 → 카메라 · 입력 · 화면 버튼 · 조명 → 편집(M2) · 색 팔레트(M3).
+    ///   색상표(Resources/Colors) · 부품 DB(Resources/Parts) 읽기 → 모델 (자동 저장이 있으면 그것, 없으면 샘플) → 인스턴싱 렌더러
+    ///   → 카메라 · 입력 · 화면 버튼 · 조명 → 편집(M2) · 색 팔레트(M3) · 저장/열기 · 자동 저장(M4).
     /// 명령줄 (확인 · 자동 테스트용): -lbView top|front|… , -lbOrtho, -lbStress 블록수 (성능 모델),
     ///   -lbMode view|place|paint|erase, -lbPart 부품id, -lbRot 0~7, -lbColor 색, -lbAlpha 0.1~1, -lbPointer x,y (포인터 고정), -lbClick (그 자리 클릭),
-    ///   -lbShot 파일.png (찍고 종료)
+    ///   -lbLayer n (레이어 상한), -lbSaveAs 이름 (클릭 뒤 보관함에 저장), -lbModel 이름 (보관함의 모델 열기), -lbFresh (자동 저장 무시하고 샘플), -lbShot 파일.png (찍고 종료, 자동 저장 안 함)
     /// </summary>
     public sealed class ViewerApp : MonoBehaviour
     {
@@ -35,7 +36,9 @@ namespace LEGOBuilder.App
         Camera? cam;
         ViewerInput? input;
         EditController? edit;
+        FilePanel? files;
         PartDb db = null!;
+        ModelStore store = null!;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
@@ -52,9 +55,8 @@ namespace LEGOBuilder.App
             Debug.Log($"색상표 {Palette.Current.All.Count}색 ({Palette.Current.Source})");
             db = PartDb.FromJson(LoadText(PartsResource));
             foreach (var w in db.Warnings) Debug.LogWarning($"부품 DB: {w}");
-            var model = Arg("-lbStress") is { } stress && int.TryParse(stress, out var count)
-                ? StressModelUncapped(db, count)
-                : LoadSample();
+            store = new ModelStore(System.IO.Path.Combine(Application.persistentDataPath, "Models"));
+            var model = FirstModel();
 
             var transparent = LoadMaterial("Materials/Brick_Transparent");
             bricks = new BrickRenderer(LoadMaterial("Materials/Brick_Opaque"), transparent);
@@ -69,16 +71,24 @@ namespace LEGOBuilder.App
             var hud = gameObject.AddComponent<ViewerHud>();
             var panel = gameObject.AddComponent<EditPanel>();
             var colors = gameObject.AddComponent<ColorPanel>();
+            files = gameObject.AddComponent<FilePanel>();
             input = gameObject.AddComponent<ViewerInput>();
-            input.Init(rig, p => hud.Contains(p) || panel.Contains(p) || colors.Contains(p));
+            input.Init(rig, p => files.Contains(p) || hud.Contains(p) || panel.Contains(p) || colors.Contains(p));
+            input.KeysBlocked = () => files.IsOpen;
 
             edit = gameObject.AddComponent<EditController>();
             var firstPart = db.TryGet("brick_2x4", out var p24) ? p24 : db.Parts.First();
             Palette.TryResolve("red", out var red);
             edit.Init(editor, cam, input, bricks, ghosts, firstPart, red);
             colors.Init(edit);
-            panel.Init(edit, colors, db.Parts, onNew: () => Replace(NewModel()), onSample: () => Replace(LoadSample()));
+            files.Init(store, editor, db, Replace);
+            edit.SaveRequested = files.ShowSave;
+            panel.Init(edit, colors, db.Parts,
+                onNew: () => files.ConfirmIfDirty("새로 만들기를", () => Replace(NewModel())),
+                onSample: () => files.ConfirmIfDirty("샘플 열기를", () => Replace(LoadSample())),
+                onOpen: files.ShowOpen, onSave: files.ShowSave);
             hud.Init(rig, () => colors.Hover.Length > 0 ? colors.Hover : Info(editor));
+            if (Arg("-lbShot") == null && Arg("-lbStress") == null) gameObject.AddComponent<AutoSaver>().Init(store, editor);
             SceneLighting.Setup(cam);
 
             ApplyCommandLine();
@@ -98,7 +108,9 @@ namespace LEGOBuilder.App
         string Info(ModelEditor editor)
         {
             var m = editor.Model;
-            var status = edit != null && edit.Status.Length > 0 ? $" · {edit.Status}" : "";
+            var last = files != null && files.Status.Length > 0 && (edit == null || edit.Status.Length == 0) ? files.Status : edit?.Status ?? "";
+            var status = last.Length > 0 ? $" · {last}" : "";
+            var layer = editor.LayerLimit is { } l ? $" · 층 {l} 아래만" : "";
             var mode = edit == null ? "" : edit.Mode switch
             {
                 EditMode.Place => $" · 놓기: {EditController.PartLabel(edit.CurrentPart)} {EditController.ColorLabel(edit.CurrentColor)} {edit.Rotation * 45}° (R 회전)",
@@ -106,7 +118,30 @@ namespace LEGOBuilder.App
                 EditMode.Erase => " · 지우기",
                 _ => "",
             };
-            return $"{AppInfo.Title} · {m.Name} · 블록 {m.Bricks.Count}개{mode}{status}";
+            return $"{AppInfo.Title} · {m.Name}{(editor.IsDirty ? "*" : "")} · 블록 {m.Bricks.Count}개{layer}{mode}{status}";
+        }
+
+        /// <summary>시작 모델: -lbStress → 성능 모델, -lbModel → 보관함, 자동 저장 (-lbFresh · -lbShot 이 아니면), 없으면 샘플</summary>
+        BrickModel FirstModel()
+        {
+            if (Arg("-lbStress") is { } stress && int.TryParse(stress, out var count)) return StressModelUncapped(db, count);
+            if (Arg("-lbModel") is { } name && store.Load(name, db) is { } named) return Report(named, name);
+            if (!Flag("-lbFresh") && Arg("-lbShot") == null)
+            {
+                try
+                {
+                    if (store.LoadAutosave(db) is { } auto) return Report(auto, "자동 저장");
+                }
+                catch (Exception e) { Debug.LogWarning($"자동 저장을 읽지 못함: {e.Message}"); }
+            }
+            return LoadSample();
+        }
+
+        static BrickModel Report(BrickModel model, string from)
+        {
+            Debug.Log($"모델 열기: {from} ({model.Name}, 블록 {model.Bricks.Count}개)");
+            foreach (var w in model.Warnings) Debug.LogWarning($"모델: {w}");
+            return model;
         }
 
         BrickModel LoadSample()
@@ -170,6 +205,7 @@ namespace LEGOBuilder.App
             if (Arg("-lbPointer") is { } ptr && ptr.Split(',') is { Length: 2 } xy &&
                 float.TryParse(xy[0], out var px) && float.TryParse(xy[1], out var py))
                 input!.PointerOverride = new Vector2(px, py);
+            if (Arg("-lbLayer") is { } layer && int.TryParse(layer, out var lim)) edit!.Editor.LayerLimit = lim;
             if (Arg("-lbShot") is { } shot) StartCoroutine(ScreenshotAndQuit(shot));
         }
 
@@ -181,6 +217,13 @@ namespace LEGOBuilder.App
             {
                 edit!.Click(click, ViewerInput.Button.Primary);
                 Debug.Log($"클릭 ({click.x}, {click.y}): {edit.Status}");
+            }
+            if (Arg("-lbSaveAs") is { } saveAs)
+            {
+                edit!.Editor.Model.Name = saveAs;
+                store.Save(saveAs, edit.Editor.Model);
+                edit.Editor.MarkSaved();
+                Debug.Log($"모델 저장 {store.PathFor(saveAs)}");
             }
             // 평균 프레임 시간 (성능 확인용, targetFrameRate 60 이 상한)
             const int frames = 120;
