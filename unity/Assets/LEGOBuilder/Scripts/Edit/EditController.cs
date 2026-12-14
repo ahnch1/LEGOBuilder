@@ -32,7 +32,18 @@ namespace LEGOBuilder.App.Edit
 
         public EditMode Mode { get; set; } = EditMode.Place;
         public PartDef CurrentPart { get; set; } = null!;
+        /// <summary>고른 색 (불투명도 포함). 팔레트에서 고르면 그 색의 기본 불투명도</summary>
         public LegoColor CurrentColor { get; set; }
+
+        /// <summary>불투명도 (1 미만 = 반투명 블록, M3)</summary>
+        public float Opacity
+        {
+            get => CurrentColor.A;
+            set => CurrentColor = CurrentColor.WithAlpha(value);
+        }
+
+        /// <summary>최근 놓거나 칠한 색</summary>
+        public RecentColors Recent { get; } = new RecentColors(10);
         public int Rotation { get; private set; }
         public ModelEditor Editor => editor;
 
@@ -95,12 +106,18 @@ namespace LEGOBuilder.App.Edit
             {
                 case EditMode.Place:
                     var c = editor.Preview(CurrentPart, Rotation, CurrentColor, hit);
-                    Status = editor.Place(c) ? $"놓음: {Label(c.Brick)}"
+                    var placed = editor.Place(c);
+                    if (placed) Recent.Use(CurrentColor);
+                    Status = placed ? $"놓음: {Label(c.Brick)}"
                         : c.Brick.Y < 0 ? "바닥 아래에는 놓을 수 없음"
                         : $"겹쳐서 놓을 수 없음{(c.Blocker != null ? $" ({Label(c.Blocker)})" : "")}";
                     break;
                 case EditMode.Paint:
-                    if (hit.Brick != null && editor.Recolor(hit.Brick, CurrentColor) != null) Status = $"칠함: {CurrentColor.Name}";
+                    if (hit.Brick != null && editor.Recolor(hit.Brick, CurrentColor) != null)
+                    {
+                        Recent.Use(CurrentColor);
+                        Status = $"칠함: {ColorLabel(CurrentColor)}";
+                    }
                     break;
                 case EditMode.Erase:
                     if (hit.Brick != null) Erase(hit.Brick);
@@ -119,7 +136,10 @@ namespace LEGOBuilder.App.Edit
             return editor.Raycast(MeshConvert.ToCore(ray.origin), MeshConvert.ToCore(ray.direction), out hit);
         }
 
-        public static string Label(BrickInstance b) => $"{PartLabel(b.Part)} {b.Color.Name}";
+        public static string Label(BrickInstance b) => $"{PartLabel(b.Part)} {ColorLabel(b.Color)}";
+
+        /// <summary>"red" · "trans_clear 50%" (불투명도는 반투명일 때만)</summary>
+        public static string ColorLabel(LegoColor c) => c.IsTransparent ? $"{c.Name} {Mathf.RoundToInt(c.A * 100)}%" : c.Name;
 
         /// <summary>"brick_2x4" → "브릭 2×4"</summary>
         public static string PartLabel(PartDef p)

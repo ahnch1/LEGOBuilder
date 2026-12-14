@@ -1,13 +1,19 @@
 namespace LEGOBuilder.Core.Colors;
 
 /// <summary>
-/// 레고 표준 색 (LDraw LDConfig.ldr, 2026-05-29판의 값). 이름은 소문자 · 밑줄 (예: "light_bluish_grey").
-/// 모델 파일의 색: 이 이름, LDraw 번호, 또는 "#RRGGBB".
-/// M3 에서 LDConfig 전체를 변환한 colors.json 으로 바꿀 예정.
+/// 지금 쓰는 색상표 (앱 전체 하나). 시작은 내장 표(자주 쓰는 33색), 앱이 colors.json (LDConfig 전체) 을 읽으면 <see cref="Install"/> 로 바꿈.
+/// 모델 파일의 색: 이름, LDraw 번호, 또는 "#RRGGBB[AA]".
 /// </summary>
 public static class Palette
 {
-    static readonly (int Code, string Name, string Hex, float Alpha)[] Table =
+    /// <summary>자주 쓰는 색 (LDraw 번호, 팔레트 첫 화면 순서)</summary>
+    public static readonly int[] CommonCodes =
+    {
+        15, 71, 72, 0, 4, 320, 25, 191, 14, 27, 10, 2, 288, 378, 3, 322, 73, 1, 272, 26, 5, 29, 19, 28, 70, 6, 7, 8,
+        47, 36, 46, 34, 43,
+    };
+
+    static readonly (int Code, string Name, string Hex, float Alpha)[] Builtin =
     {
         (15, "white", "#F4F4F4", 1f), (71, "light_bluish_grey", "#969696", 1f), (72, "dark_bluish_grey", "#646464", 1f),
         (0, "black", "#1B2A34", 1f), (4, "red", "#B40000", 1f), (320, "dark_red", "#720012", 1f),
@@ -24,25 +30,26 @@ public static class Palette
         (43, "trans_light_blue", "#AEE9EF", 128 / 255f),
     };
 
-    static readonly Dictionary<string, LegoColor> ByName = new(StringComparer.OrdinalIgnoreCase);
-    static readonly Dictionary<int, LegoColor> ByCode = new();
-
-    static Palette()
+    public static ColorTable BuiltinTable { get; } = new(Builtin.Select(t =>
     {
-        foreach (var (code, name, hex, alpha) in Table)
-        {
-            LegoColor.TryParseHex(hex, out var c);
-            var color = c with { Name = name, Code = code, A = alpha };
-            ByName[name] = color;
-            ByCode[code] = color;
-        }
-    }
+        LegoColor.TryParseHex(t.Hex, out var c);
+        return c with { Name = t.Name, Code = t.Code, A = t.Alpha, Finish = t.Alpha < 1f ? ColorFinish.Transparent : ColorFinish.Solid };
+    }), CommonCodes, "builtin");
 
-    /// <summary>표준 색 목록 (표에 적은 순서)</summary>
-    public static IEnumerable<LegoColor> All => Table.Select(t => ByCode[t.Code]);
+    public static ColorTable Current { get; private set; } = BuiltinTable;
+
+    /// <summary>색상표 바꾸기 (자주 쓰는 색이 없으면 내장 목록을 씀)</summary>
+    public static void Install(ColorTable table) =>
+        Current = table.Common.Count > 0 ? table : new ColorTable(table.All, CommonCodes, table.Source);
+
+    /// <summary>모든 색 (표 순서)</summary>
+    public static IEnumerable<LegoColor> All => Current.All;
+
+    /// <summary>자주 쓰는 색</summary>
+    public static IReadOnlyList<LegoColor> Common => Current.Common;
 
     /// <summary>색을 찾지 못했을 때 쓰는 색</summary>
-    public static LegoColor Fallback => ByName["light_bluish_grey"];
+    public static LegoColor Fallback => Current.TryGet(71, out var c) ? c : BuiltinTable.All[1];
 
     /// <summary>이름("Light Bluish Grey" · "light-bluish-grey" 도 됨), LDraw 번호, "#RRGGBB[AA]"</summary>
     public static bool TryResolve(string? text, out LegoColor color)
@@ -51,9 +58,8 @@ public static class Palette
         if (string.IsNullOrWhiteSpace(text)) return false;
         var s = text!.Trim();
         if (LegoColor.TryParseHex(s, out color)) return true;
-        if (int.TryParse(s, out var code) && ByCode.TryGetValue(code, out color)) return true;
-        var key = s.Replace(' ', '_').Replace('-', '_');
-        if (ByName.TryGetValue(key, out color)) return true;
+        if (int.TryParse(s, out var code) && Current.TryGet(code, out color)) return true;
+        if (Current.TryGet(s.Replace(' ', '_').Replace('-', '_'), out color)) return true;
         color = Fallback;
         return false;
     }

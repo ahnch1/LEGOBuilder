@@ -17,13 +17,14 @@ namespace LEGOBuilder.App
 {
     /// <summary>
     /// 앱 시작점: 씬이 비어 있어도 스스로 붙어서
-    ///   부품 DB(Resources/Parts) · 샘플 모델(Resources/Models) 읽기 → 인스턴싱 렌더러 → 카메라 · 입력 · 화면 버튼 · 조명 → 편집(M2).
+    ///   색상표(Resources/Colors) · 부품 DB(Resources/Parts) · 샘플 모델(Resources/Models) 읽기 → 인스턴싱 렌더러 → 카메라 · 입력 · 화면 버튼 · 조명 → 편집(M2) · 색 팔레트(M3).
     /// 명령줄 (확인 · 자동 테스트용): -lbView top|front|… , -lbOrtho, -lbStress 블록수 (성능 모델),
-    ///   -lbMode view|place|paint|erase, -lbPart 부품id, -lbRot 0~7, -lbPointer x,y (포인터 고정), -lbClick (그 자리 클릭),
+    ///   -lbMode view|place|paint|erase, -lbPart 부품id, -lbRot 0~7, -lbColor 색, -lbAlpha 0.1~1, -lbPointer x,y (포인터 고정), -lbClick (그 자리 클릭),
     ///   -lbShot 파일.png (찍고 종료)
     /// </summary>
     public sealed class ViewerApp : MonoBehaviour
     {
+        const string ColorsResource = "Colors/colors";
         const string PartsResource = "Parts/parts_basic";
         const string SampleModelResource = "Models/sample_house";
         const int NewBaseplateSize = 32;
@@ -31,6 +32,7 @@ namespace LEGOBuilder.App
         BrickRenderer? bricks;
         GhostRenderer? ghosts;
         CameraRig? rig;
+        Camera? cam;
         ViewerInput? input;
         EditController? edit;
         PartDb db = null!;
@@ -46,6 +48,8 @@ namespace LEGOBuilder.App
             Debug.Log($"{AppInfo.Title} 시작");
             Application.targetFrameRate = 60;
 
+            Palette.Install(ColorTable.FromJson(LoadText(ColorsResource)));
+            Debug.Log($"색상표 {Palette.Current.All.Count}색 ({Palette.Current.Source})");
             db = PartDb.FromJson(LoadText(PartsResource));
             foreach (var w in db.Warnings) Debug.LogWarning($"부품 DB: {w}");
             var model = Arg("-lbStress") is { } stress && int.TryParse(stress, out var count)
@@ -57,28 +61,33 @@ namespace LEGOBuilder.App
             bricks.Load(model, db.Spec);
             ghosts = new GhostRenderer(bricks, transparent);
 
-            var cam = Camera.main != null ? Camera.main : new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>();
+            cam = Camera.main != null ? Camera.main : new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>();
             rig = cam.gameObject.AddComponent<CameraRig>();
             rig.Init(FitBounds(model));
 
             var editor = new ModelEditor(model, db.Spec);
             var hud = gameObject.AddComponent<ViewerHud>();
             var panel = gameObject.AddComponent<EditPanel>();
+            var colors = gameObject.AddComponent<ColorPanel>();
             input = gameObject.AddComponent<ViewerInput>();
-            input.Init(rig, p => hud.Contains(p) || panel.Contains(p));
+            input.Init(rig, p => hud.Contains(p) || panel.Contains(p) || colors.Contains(p));
 
             edit = gameObject.AddComponent<EditController>();
             var firstPart = db.TryGet("brick_2x4", out var p24) ? p24 : db.Parts.First();
             Palette.TryResolve("red", out var red);
             edit.Init(editor, cam, input, bricks, ghosts, firstPart, red);
-            panel.Init(edit, db.Parts, onNew: () => Replace(NewModel()), onSample: () => Replace(LoadSample()));
-            hud.Init(rig, () => Info(editor));
+            colors.Init(edit);
+            panel.Init(edit, colors, db.Parts, onNew: () => Replace(NewModel()), onSample: () => Replace(LoadSample()));
+            hud.Init(rig, () => colors.Hover.Length > 0 ? colors.Hover : Info(editor));
             SceneLighting.Setup(cam);
 
             ApplyCommandLine();
         }
 
-        void Update() => bricks?.Draw();
+        void Update()
+        {
+            if (cam != null) bricks?.Draw(cam.transform.position);
+        }
 
         void OnDestroy()
         {
@@ -92,8 +101,8 @@ namespace LEGOBuilder.App
             var status = edit != null && edit.Status.Length > 0 ? $" · {edit.Status}" : "";
             var mode = edit == null ? "" : edit.Mode switch
             {
-                EditMode.Place => $" · 놓기: {EditController.PartLabel(edit.CurrentPart)} {edit.CurrentColor.Name} {edit.Rotation * 45}° (R 회전)",
-                EditMode.Paint => $" · 칠하기: {edit.CurrentColor.Name}",
+                EditMode.Place => $" · 놓기: {EditController.PartLabel(edit.CurrentPart)} {EditController.ColorLabel(edit.CurrentColor)} {edit.Rotation * 45}° (R 회전)",
+                EditMode.Paint => $" · 칠하기: {EditController.ColorLabel(edit.CurrentColor)}",
                 EditMode.Erase => " · 지우기",
                 _ => "",
             };
@@ -156,6 +165,8 @@ namespace LEGOBuilder.App
             if (Arg("-lbMode") is { } mode && Enum.TryParse<EditMode>(mode, true, out var m)) edit!.Mode = m;
             if (Arg("-lbPart") is { } partId && db.TryGet(partId, out var part)) edit!.CurrentPart = part;
             if (Arg("-lbRot") is { } rot && int.TryParse(rot, out var r)) edit!.Rotate(r);
+            if (Arg("-lbColor") is { } color && Palette.TryResolve(color, out var c)) edit!.CurrentColor = c;
+            if (Arg("-lbAlpha") is { } alpha && float.TryParse(alpha, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var a)) edit!.Opacity = a;
             if (Arg("-lbPointer") is { } ptr && ptr.Split(',') is { Length: 2 } xy &&
                 float.TryParse(xy[0], out var px) && float.TryParse(xy[1], out var py))
                 input!.PointerOverride = new Vector2(px, py);

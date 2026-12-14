@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    개발용 명령줄 도구 (앱에는 들어가지 않음). 예:
+      (tools 폴더에서) dotnet run · 인자: colors "doc/LDraw complete/ldraw/LDConfig.ldr" unity/Assets/LEGOBuilder/Resources/Colors/colors.json
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\LEGOBuilder.Core\LEGOBuilder.Core.csproj" />
+  </ItemGroup>
+</Project>

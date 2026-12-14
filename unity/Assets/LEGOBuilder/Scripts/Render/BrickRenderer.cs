@@ -13,7 +13,8 @@ namespace LEGOBuilder.App.Render
 {
     /// <summary>
     /// 모델 그리기: (부품, 색) 묶음마다 메시 1개 + 위치 행렬 목록 → Graphics.RenderMeshInstanced.
-    /// 메시는 부품마다 한 번만 만들고, 재질은 색마다 하나 (불투명 · 반투명 바탕 재질을 복제).
+    /// 메시는 부품마다 한 번만 만들고, 재질은 색마다 하나 (불투명 · 반투명 바탕 재질을 복제, 크롬 · 금속 · 펄 · 고무는 광택을 바꿈).
+    /// 반투명 (M3): 뒷면 먼저(큐 2999, 앞면 컬링) → 앞면(큐 3000), 묶음 안은 카메라에서 먼 것부터 그리도록 정렬, 그림자는 드리우지 않음.
     /// GameObject 를 만들지 않으므로 수천 개도 가볍다. 매 프레임 Draw() 를 불러야 보인다.
     /// </summary>
     public sealed class BrickRenderer : IDisposable
@@ -24,7 +25,10 @@ namespace LEGOBuilder.App.Render
         {
             public Mesh Mesh = null!;
             public Material Material = null!;
+            public Material? BackMaterial; // 반투명: 안쪽(뒷면) 먼저
             public bool Transparent;
+            public Bounds Bounds;
+            public float Radius;
             public readonly List<Matrix4x4> Matrices = new List<Matrix4x4>();
         }
 
@@ -35,6 +39,8 @@ namespace LEGOBuilder.App.Render
         Mesh? baseplateMesh;
         Material? baseplateMaterial;
         Bounds worldBounds;
+        Vector3 sortedFrom = new Vector3(float.NaN, 0f, 0f);
+        readonly List<(float Dist, Matrix4x4 M)> sortBuffer = new List<(float, Matrix4x4)>();
 
         public int BrickCount { get; private set; }
         public int DrawCallsPerFrame { get; private set; }
@@ -58,15 +64,23 @@ namespace LEGOBuilder.App.Render
                     batch = new Batch
                     {
                         Mesh = MeshFor(brick.Part, spec),
-                        Material = MaterialFor(brick.Color),
+                        Material = MaterialFor(brick.Color, back: false),
+                        BackMaterial = brick.Color.IsTransparent ? MaterialFor(brick.Color, back: true) : null,
                         Transparent = brick.Color.IsTransparent,
+                        Radius = Mathf.Sqrt(brick.Part.W * brick.Part.W + brick.Part.D * brick.Part.D + brick.Part.Height * brick.Part.Height),
                     };
                     byKey.Add(key, batch);
                     batches.Add(batch);
                 }
                 var pos = MeshConvert.ToUnity(brick.Pivot(spec));
-                batch.Matrices.Add(Matrix4x4.TRS(pos, Quaternion.Euler(0f, brick.AngleDeg, 0f), Vector3.one));
+                var rot = Quaternion.Euler(0f, brick.AngleDeg, 0f);
+                batch.Matrices.Add(Matrix4x4.TRS(pos, rot, Vector3.one));
+                var center = pos + rot * new Vector3((brick.Part.W - 1) * 0.5f, brick.Part.Height * 0.5f, (brick.Part.D - 1) * 0.5f);
+                var size = Vector3.one * batch.Radius;
+                if (batch.Matrices.Count == 1) batch.Bounds = new Bounds(center, size);
+                else batch.Bounds.Encapsulate(new Bounds(center, size));
             }
+            sortedFrom = new Vector3(float.NaN, 0f, 0f);
             // 불투명을 먼저 (반투명은 큐 3000 이라 어차피 뒤에 그려지지만 목록도 맞춰 둠)
             batches.Sort((a, b) => a.Transparent.CompareTo(b.Transparent));
             BrickCount = model.Bricks.Count;
@@ -81,7 +95,7 @@ namespace LEGOBuilder.App.Render
             {
                 // 크기가 같으면 메시를 다시 만들지 않음 (편집할 때마다 Load 가 불림)
                 baseplateMesh ??= MeshConvert.ToMesh(BoxStudsGenerator.Baseplate(plate.W, plate.D, spec), bpName!);
-                baseplateMaterial = MaterialFor(plate.Color);
+                baseplateMaterial = MaterialFor(plate.Color, back: false);
             }
 
             worldBounds = MeshConvert.ToUnity(model.Bounds(spec));
@@ -89,31 +103,56 @@ namespace LEGOBuilder.App.Render
             worldBounds.Expand(1f);
         }
 
-        /// <summary>이번 프레임에 그리기 (Update 에서 매번)</summary>
-        public void Draw()
+        /// <summary>이번 프레임에 그리기 (Update 에서 매번). camera = 반투명 정렬 기준</summary>
+        public void Draw(Vector3 camera)
         {
+            SortTransparent(camera);
             var calls = 0;
             if (baseplateMesh != null && baseplateMaterial != null)
             {
-                var rp = Params(baseplateMaterial, castShadows: true);
+                var rp = Params(baseplateMaterial, castShadows: true, worldBounds);
                 Graphics.RenderMesh(rp, baseplateMesh, 0, Matrix4x4.identity);
                 calls++;
             }
             foreach (var b in batches)
             {
-                var rp = Params(b.Material, castShadows: !b.Transparent);
-                for (var start = 0; start < b.Matrices.Count; start += MaxPerCall)
-                {
-                    Graphics.RenderMeshInstanced(rp, b.Mesh, 0, b.Matrices, Math.Min(MaxPerCall, b.Matrices.Count - start), start);
-                    calls++;
-                }
+                if (b.BackMaterial != null) calls += DrawBatch(b, b.BackMaterial);
+                calls += DrawBatch(b, b.Material);
             }
             DrawCallsPerFrame = calls;
         }
 
-        RenderParams Params(Material m, bool castShadows) => new RenderParams(m)
+        int DrawBatch(Batch b, Material m)
         {
-            worldBounds = worldBounds,
+            // 반투명은 묶음 자체 경계 → URP 가 묶음끼리도 먼 것부터 그림
+            var rp = Params(m, castShadows: !b.Transparent, b.Transparent ? b.Bounds : worldBounds);
+            var calls = 0;
+            for (var start = 0; start < b.Matrices.Count; start += MaxPerCall)
+            {
+                Graphics.RenderMeshInstanced(rp, b.Mesh, 0, b.Matrices, Math.Min(MaxPerCall, b.Matrices.Count - start), start);
+                calls++;
+            }
+            return calls;
+        }
+
+        /// <summary>카메라가 움직였으면 반투명 묶음 안을 먼 것 → 가까운 것 순으로</summary>
+        void SortTransparent(Vector3 camera)
+        {
+            if ((camera - sortedFrom).sqrMagnitude < 0.01f) return;
+            sortedFrom = camera;
+            foreach (var b in batches)
+            {
+                if (!b.Transparent || b.Matrices.Count < 2) continue;
+                sortBuffer.Clear();
+                foreach (var m in b.Matrices) sortBuffer.Add(((m.GetPosition() - camera).sqrMagnitude, m));
+                sortBuffer.Sort((x, y) => y.Dist.CompareTo(x.Dist));
+                for (var i = 0; i < sortBuffer.Count; i++) b.Matrices[i] = sortBuffer[i].M;
+            }
+        }
+
+        RenderParams Params(Material m, bool castShadows, Bounds bounds) => new RenderParams(m)
+        {
+            worldBounds = bounds,
             shadowCastingMode = castShadows ? ShadowCastingMode.On : ShadowCastingMode.Off,
             receiveShadows = true,
         };
@@ -130,19 +169,38 @@ namespace LEGOBuilder.App.Render
             return mesh;
         }
 
-        Material MaterialFor(LegoColor color)
+        Material MaterialFor(LegoColor color, bool back)
         {
-            var key = ColorKey(color);
+            var key = ColorKey(color) + (back ? "|back" : "");
             if (!materials.TryGetValue(key, out var m))
             {
                 m = new Material(color.IsTransparent ? transparentBase : opaqueBase) { name = $"Brick {key}" };
                 m.SetColor("_BaseColor", MeshConvert.ToUnity(color));
+                var (metallic, smoothness) = Surface(color);
+                m.SetFloat("_Metallic", metallic);
+                m.SetFloat("_Smoothness", smoothness);
+                if (back)
+                {
+                    m.SetFloat("_Cull", (float)CullMode.Front);
+                    m.renderQueue = (int)RenderQueue.Transparent - 1;
+                }
                 materials.Add(key, m);
             }
             return m;
         }
 
-        static string ColorKey(LegoColor c) => c.ToHex() + (c.IsTransparent ? $"@{c.A:0.###}" : "");
+        /// <summary>색 재질 느낌 → (금속성, 매끄러움). 바탕 재질 = ABS 플라스틱 (0, 0.6)</summary>
+        static (float Metallic, float Smoothness) Surface(LegoColor c) => c.Finish switch
+        {
+            ColorFinish.Chrome => (0.85f, 0.92f),
+            ColorFinish.Metal => (0.7f, 0.5f),
+            ColorFinish.Pearl => (0.45f, 0.72f),
+            ColorFinish.Speckle => (0.2f, 0.5f),
+            ColorFinish.Rubber => (0f, 0.15f),
+            _ => c.IsTransparent ? (0f, 0.85f) : (0f, 0.6f),
+        };
+
+        static string ColorKey(LegoColor c) => c.ToHex() + (c.IsTransparent ? $"@{c.A:0.###}" : "") + (c.Finish is ColorFinish.Solid or ColorFinish.Transparent ? "" : $"~{c.Finish}");
 
         public void Dispose()
         {

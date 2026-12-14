@@ -2,8 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using LEGOBuilder.App.Render;
-using LEGOBuilder.Core.Colors;
 using LEGOBuilder.Core.Parts;
 using UnityEngine;
 
@@ -11,27 +9,28 @@ namespace LEGOBuilder.App.Edit
 {
     /// <summary>
     /// 편집 패널 (M2 임시: IMGUI). 모드(보기 · 놓기 · 칠하기 · 지우기) · 회전 · 새로/샘플,
-    /// 왼쪽 부품 목록(종류별), 아래 색 팔레트. 정식 UI 는 나중에 UI Toolkit 으로.
+    /// 왼쪽 부품 목록(종류별). 색 팔레트는 ColorPanel. 정식 UI 는 나중에 UI Toolkit 으로.
     /// </summary>
     public sealed class EditPanel : MonoBehaviour
     {
         static readonly (EditMode Mode, string Label)[] Modes =
             { (EditMode.View, "보기 V"), (EditMode.Place, "놓기 B"), (EditMode.Paint, "칠하기 C"), (EditMode.Erase, "지우기 X") };
 
-        const float Top = 80f, Gap = 4f, H = 32f, ListW = 150f, Swatch = 28f;
+        const float Top = 80f, Gap = 4f, H = 32f, ListW = 150f;
 
         EditController edit = null!;
         IReadOnlyList<(string Kind, List<PartDef> Parts)> groups = Array.Empty<(string, List<PartDef>)>();
-        IReadOnlyList<LegoColor> colors = Array.Empty<LegoColor>();
+        ColorPanel colors = null!;
         Action onNew = () => { }, onSample = () => { };
         readonly List<Rect> screenRects = new List<Rect>();
         Vector2 scroll;
         GUIStyle? button, selected, header;
         float scale = 1f;
 
-        public void Init(EditController edit, IEnumerable<PartDef> parts, Action onNew, Action onSample)
+        public void Init(EditController edit, ColorPanel colors, IEnumerable<PartDef> parts, Action onNew, Action onSample)
         {
             this.edit = edit;
+            this.colors = colors;
             this.onNew = onNew;
             this.onSample = onSample;
             var order = new[] { "brick", "plate", "tile" };
@@ -40,7 +39,6 @@ namespace LEGOBuilder.App.Edit
                 .OrderBy(g => Array.IndexOf(order, g.Key) is var i && i >= 0 ? i : 99)
                 .Select(g => (EditController.PartLabel(g.First()).Split(' ')[0], g.OrderBy(p => p.W).ThenBy(p => p.D).ToList()))
                 .ToList();
-            colors = Palette.All.ToList();
         }
 
         /// <summary>입력 위치(아래가 0인 화면 좌표)가 패널 위인지</summary>
@@ -60,7 +58,6 @@ namespace LEGOBuilder.App.Edit
             header ??= new GUIStyle(GUI.skin.label) { fontSize = 13, fontStyle = FontStyle.Bold, normal = { textColor = new Color(0.15f, 0.15f, 0.2f) } };
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
             screenRects.Clear();
-            var (sw, sh) = (Screen.width / scale, Screen.height / scale);
 
             // 모드 · 회전 · 새로/샘플 (세 번째 줄)
             var x = 8f;
@@ -80,15 +77,7 @@ namespace LEGOBuilder.App.Edit
             x += 56f + Gap;
             if (Button(new Rect(x, Top, 56f, H), "샘플")) onSample();
 
-            // 아래 색 팔레트 (화면 폭에 맞춰 줄바꿈), 그 아래 줄은 ViewerHud 의 정보 줄
-            var perRow = Mathf.Max(1, Mathf.FloorToInt((sw - 16f) / (Swatch + 2f)));
-            var rows = Mathf.CeilToInt(colors.Count / (float)perRow);
-            var paletteTop = sh - 32f - rows * (Swatch + 2f);
-            for (var i = 0; i < colors.Count; i++)
-            {
-                var r = new Rect(8f + (i % perRow) * (Swatch + 2f), paletteTop + (i / perRow) * (Swatch + 2f), Swatch, Swatch);
-                DrawSwatch(r, colors[i]);
-            }
+            var paletteTop = Mathf.Min(colors.Top, Screen.height / scale - 60f);
 
             // 왼쪽 부품 목록 (놓기 모드에서만)
             if (edit.Mode != EditMode.Place) return;
@@ -111,16 +100,6 @@ namespace LEGOBuilder.App.Edit
                 }
             }
             GUI.EndScrollView();
-        }
-
-        void DrawSwatch(Rect r, LegoColor c)
-        {
-            Register(r);
-            var isSelected = c == edit.CurrentColor;
-            if (isSelected) GUI.DrawTexture(new Rect(r.x - 2f, r.y - 2f, r.width + 4f, r.height + 4f), Texture2D.whiteTexture, ScaleMode.StretchToFill, false, 0, Color.black, 0, 0);
-            GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, MeshConvert.ToUnity(c), 0, 0);
-            if (c.IsTransparent) GUI.DrawTexture(new Rect(r.x + 4f, r.y + 4f, 8f, 8f), Texture2D.whiteTexture, ScaleMode.StretchToFill, false, 0, Color.white, 0, 0);
-            if (GUI.Button(r, new GUIContent("", c.Name), GUIStyle.none)) edit.CurrentColor = c;
         }
 
         bool Button(Rect r, string text, bool isSelected = false)
