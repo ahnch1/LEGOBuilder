@@ -367,3 +367,8 @@ _incoming/
 
 # 배포용 APK 등 (빌드 결과, 저장소에 넣지 않음)
 dist/
+
+# 문서 폴더 (저장소에 넣지 않음, doc/README.md 만 넣음)
+/docs/
+/doc/*
+!/doc/README.md
