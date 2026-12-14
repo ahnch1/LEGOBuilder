@@ -15,7 +15,7 @@ namespace LEGOBuilder.App.Edit
     public sealed class EditPanel : MonoBehaviour
     {
         static readonly (EditMode Mode, string Label)[] Modes =
-            { (EditMode.View, "보기 V"), (EditMode.Place, "놓기 B"), (EditMode.Paint, "칠하기 C"), (EditMode.Erase, "지우기 X") };
+            { (EditMode.View, "보기 V"), (EditMode.Place, "놓기 B"), (EditMode.Paint, "칠하기 C"), (EditMode.Erase, "지우기 X"), (EditMode.Joint, "관절 J") };
 
         const float Top = 80f, Gap = 4f, H = 32f, ListW = 150f;
 

@@ -41,7 +41,7 @@ namespace LEGOBuilder.App.View
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 
             var sw = Screen.width / scale;
-            area = new Rect(Mathf.Max(8f, sw - W - 70f), 44f, W, 290f);
+            area = new Rect(Mathf.Max(8f, sw - W - 70f), 44f, W, 320f);
             GUI.Box(area, GUIContent.none);
             GUI.Box(area, GUIContent.none);
             var y = area.y + 8f;
@@ -70,6 +70,10 @@ namespace LEGOBuilder.App.View
             y += RowH;
             var speed = Slider(x0, ref y, $"속도 {options.TurntableSpeed:0}°/초", options.TurntableSpeed, 5f, 90f);
             if (Mathf.Abs(speed - options.TurntableSpeed) > 0.01f) options.SetTurntableSpeed(speed);
+
+            Label(x0, y, "바퀴 돌리기");
+            if (GUI.Button(new Rect(x0 + 70f, y, 80f, RowH - 4f), options.JointMotion ? "켬" : "끔", options.JointMotion ? selected : button)) options.JointMotion = !options.JointMotion;
+            y += RowH;
 
             if (GUI.Button(new Rect(x0, y + 4f, inner, RowH - 4f), "닫기", button)) IsOpen = false;
         }

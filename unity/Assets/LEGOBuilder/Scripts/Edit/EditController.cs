@@ -12,12 +12,13 @@ using UnityEngine.InputSystem;
 
 namespace LEGOBuilder.App.Edit
 {
-    public enum EditMode { View, Place, Paint, Erase }
+    public enum EditMode { View, Place, Paint, Erase, Joint }
 
     /// <summary>
     /// 직접 쌓기 (계획서 M2): 포인터 → 레이캐스트 → 고스트, 클릭으로 놓기 · 칠하기 · 지우기.
     ///   키: B 놓기, C 칠하기, X 지우기, V · Esc 보기, R / Shift+R 회전(45°), Delete 가리킨 블록 지우기,
     ///   Ctrl+Z 되돌리기, Ctrl+Y · Ctrl+Shift+Z 다시 하기, Ctrl+S 저장, PageDown / PageUp 레이어 (M4)
+    ///   J 관절 (M7: 클릭한 관절 부품을 골라 JointPanel 에서 각도 · 슬롯 색)
     ///   마우스 오른쪽 클릭(끌지 않고) = 가리킨 블록 지우기 (보기 모드 빼고)
     /// 판정 · 모델 변경은 Core 의 ModelEditor 가 하고, 여기서는 입력과 그리기만.
     /// </summary>
@@ -32,7 +33,17 @@ namespace LEGOBuilder.App.Edit
         RayHit? hover;
         PlacementCandidate? candidate;
 
-        public EditMode Mode { get; set; } = EditMode.Place;
+        public EditMode Mode
+        {
+            get => mode;
+            set { mode = value; if (value != EditMode.Joint) selected = -1; }
+        }
+        EditMode mode = EditMode.Place;
+        int selected = -1, selectedCount; // 관절 모드에서 고른 블록 자리 (블록 수가 바뀌면 풀림)
+
+        /// <summary>관절 모드에서 고른 블록 (M7)</summary>
+        public BrickInstance? Selected =>
+            selected >= 0 && selected < editor.Model.Bricks.Count && editor.Model.Bricks.Count == selectedCount ? editor.Model.Bricks[selected] : null;
         public PartDef CurrentPart { get; set; } = null!;
         /// <summary>고른 색 (불투명도 포함). 팔레트에서 고르면 그 색의 기본 불투명도</summary>
         public LegoColor CurrentColor { get; set; }
@@ -79,6 +90,7 @@ namespace LEGOBuilder.App.Edit
             }
 
             if (!Ui.EditVisible) return; // 스크린샷 · 감상 모드: 고스트 없음
+            if (Selected is { } sel) ghosts.DrawMark(sel, SelectColor, editor.Spec);
             if (candidate is { } c) ghosts.DrawPlacement(c.Brick, c.Valid, editor.Spec);
             else if (hover?.Brick is { } b)
             {
@@ -103,6 +115,7 @@ namespace LEGOBuilder.App.Edit
             if (kb.bKey.wasPressedThisFrame) Mode = EditMode.Place;
             if (kb.cKey.wasPressedThisFrame) Mode = EditMode.Paint;
             if (kb.xKey.wasPressedThisFrame) Mode = EditMode.Erase;
+            if (kb.jKey.wasPressedThisFrame) Mode = EditMode.Joint;
             if (kb.vKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame) Mode = EditMode.View;
             if (kb.rKey.wasPressedThisFrame) Rotate(kb.shiftKey.isPressed ? -1 : 1);
             if (kb.deleteKey.wasPressedThisFrame && hover?.Brick is { } b) Erase(b);
@@ -137,7 +150,32 @@ namespace LEGOBuilder.App.Edit
                 case EditMode.Erase:
                     if (hit.Brick != null) Erase(hit.Brick);
                     break;
+                case EditMode.Joint:
+                    Select(hit.Brick);
+                    break;
             }
+        }
+
+        /// <summary>관절 모드: 블록 고르기 (관절 · 색 슬롯이 없는 부품도 고를 수 있음, 패널이 안내)</summary>
+        public void Select(BrickInstance? b)
+        {
+            selected = b == null ? -1 : editor.Model.Bricks.IndexOf(b);
+            selectedCount = editor.Model.Bricks.Count;
+            Status = b == null ? "" : b.Part.Joints.Count > 0 || b.Part.ColorSlots.Count > 1 ? $"고름: {Label(b)}" : $"고름: {Label(b)} (관절 없음)";
+        }
+
+        /// <summary>고른 블록의 관절 각도 (merge = 슬라이더 끄는 중, 되돌리기 하나로 합침)</summary>
+        public void SetJoint(string jointId, float angle, bool merge)
+        {
+            if (Selected is { } b && editor.SetJoint(b, jointId, angle, merge) != null) Status = $"관절 {jointId} {angle:0}°";
+        }
+
+        /// <summary>고른 블록의 색 슬롯 하나를 지금 색으로</summary>
+        public void PaintSlot(string slot)
+        {
+            if (Selected is not { } b || editor.RecolorSlot(b, slot, CurrentColor) == null) return;
+            Recent.Use(CurrentColor);
+            Status = $"칠함: {slot} {ColorLabel(CurrentColor)}";
         }
 
         public void Undo() => Status = editor.Undo() ? "되돌림" : "되돌릴 것 없음";
@@ -183,6 +221,8 @@ namespace LEGOBuilder.App.Edit
             };
             return $"{kind} {p.W}×{p.D}";
         }
+
+        static readonly Color SelectColor = new Color(1f, 0.85f, 0.2f, 0.35f);
 
         static Color WithAlpha(Color c, float a) => new Color(c.r, c.g, c.b, a);
     }

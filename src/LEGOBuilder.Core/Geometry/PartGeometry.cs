@@ -65,7 +65,8 @@ public static class PartGeometry
 /// </summary>
 public static class JointPose
 {
-    public static Dictionary<string, Matrix4x4> BodyTransforms(PartDef part, IReadOnlyDictionary<string, float>? angles)
+    /// <param name="spin">감상용 움직이기 (M7): 무한 회전 관절(바퀴 · 턴테이블)에 더할 각도. 저장 데이터와는 무관</param>
+    public static Dictionary<string, Matrix4x4> BodyTransforms(PartDef part, IReadOnlyDictionary<string, float>? angles, float spin = 0f)
     {
         var result = new Dictionary<string, Matrix4x4>(StringComparer.Ordinal);
         foreach (var b in part.AllBodies) result[b.Id] = Matrix4x4.Identity;
@@ -74,7 +75,7 @@ public static class JointPose
             foreach (var j in part.Joints)
             {
                 if (!result.TryGetValue(j.Parent, out var parent) || !result.ContainsKey(j.Child)) continue;
-                var deg = j.Clamp(angles != null && angles.TryGetValue(j.Id, out var a) ? a : j.Default);
+                var deg = j.Clamp(angles != null && angles.TryGetValue(j.Id, out var a) ? a : j.Default) + (j.IsContinuous ? spin : 0f);
                 result[j.Child] = Local(j, deg) * parent;
             }
         return result;

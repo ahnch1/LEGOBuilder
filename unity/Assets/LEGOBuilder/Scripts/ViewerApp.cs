@@ -21,7 +21,7 @@ namespace LEGOBuilder.App
     ///   색상표(Resources/Colors) · 부품 DB(Resources/Parts) 읽기 → 모델 (자동 저장이 있으면 그것, 없으면 샘플) → 인스턴싱 렌더러
     ///   → 카메라 · 입력 · 화면 버튼 · 조명 → 편집(M2) · 색 팔레트(M3) · 저장/열기 · 자동 저장(M4) · 감상 설정(M5).
     /// 명령줄 (확인 · 자동 테스트용): -lbView top|front|… , -lbOrtho, -lbStress 블록수 (성능 모델),
-    ///   -lbMode view|place|paint|erase, -lbPart 부품id, -lbRot 0~7, -lbColor 색, -lbAlpha 0.1~1, -lbPointer x,y (포인터 고정), -lbClick (그 자리 클릭),
+    ///   -lbMode view|place|paint|erase|joint, -lbJoint 관절=각도,… · -lbSlot 슬롯 (관절 모드 클릭으로 고른 블록에) · -lbSpin 각도 (바퀴 · 턴테이블 돌린 모습), -lbPart 부품id, -lbRot 0~7, -lbColor 색, -lbAlpha 0.1~1, -lbPointer x,y (포인터 고정), -lbClick (그 자리 클릭),
     ///   -lbLight day|studio|evening, -lbShadow off|low|medium|high, -lbShowcase, -lbTurntable 속도, -lbNoBaseplate,
     ///   -lbSettings (보기 설정 창 열기), -lbCapture 파일.png (UI 없는 스크린샷, -lbShot 전에), -lbLayer n (레이어 상한), -lbSaveAs 이름 (클릭 뒤 보관함에 저장), -lbModel 이름 (보관함의 모델 열기), -lbFresh (자동 저장 무시하고 샘플), -lbShot 파일.png (찍고 종료, 자동 저장 안 함)
     /// </summary>
@@ -80,8 +80,9 @@ namespace LEGOBuilder.App
             var colors = gameObject.AddComponent<ColorPanel>();
             files = gameObject.AddComponent<FilePanel>();
             var viewPanel = gameObject.AddComponent<ViewPanel>();
+            var jointPanel = gameObject.AddComponent<JointPanel>();
             input = gameObject.AddComponent<ViewerInput>();
-            input.Init(rig, p => files.Contains(p) || hud.Contains(p) || viewPanel.Contains(p) || panel.Contains(p) || colors.Contains(p));
+            input.Init(rig, p => files.Contains(p) || hud.Contains(p) || viewPanel.Contains(p) || panel.Contains(p) || colors.Contains(p) || jointPanel.Contains(p));
             input.KeysBlocked = () => files.IsOpen;
 
             edit = gameObject.AddComponent<EditController>();
@@ -99,6 +100,7 @@ namespace LEGOBuilder.App
             view = gameObject.AddComponent<ViewOptions>();
             view.Init(rig, bricks, input, () => editor.Model.Name);
             viewPanel.Init(view);
+            jointPanel.Init(edit, view);
             hud.Init(rig, () => colors.Hover.Length > 0 ? colors.Hover : Info(editor), view, viewPanel);
             if (Arg("-lbShot") == null && Arg("-lbStress") == null) gameObject.AddComponent<AutoSaver>().Init(store, editor);
 
@@ -129,6 +131,7 @@ namespace LEGOBuilder.App
                 EditMode.Place => $" · 놓기: {EditController.PartLabel(edit.CurrentPart)} {EditController.ColorLabel(edit.CurrentColor)} {edit.Rotation * 45}° (R 회전)",
                 EditMode.Paint => $" · 칠하기: {EditController.ColorLabel(edit.CurrentColor)}",
                 EditMode.Erase => " · 지우기",
+                EditMode.Joint => edit.Selected is { } s ? $" · 관절: {EditController.Label(s)}" : " · 관절: 블록을 누르세요",
                 _ => "",
             };
             return $"{AppInfo.Title} · {m.Name}{(editor.IsDirty ? "*" : "")} · 블록 {m.Bricks.Count}개{layer}{mode}{status}";

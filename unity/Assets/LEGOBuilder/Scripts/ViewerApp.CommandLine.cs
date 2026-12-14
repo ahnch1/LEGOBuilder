@@ -75,6 +75,18 @@ namespace LEGOBuilder.App
                 edit!.Click(click, ViewerInput.Button.Primary);
                 Debug.Log($"클릭 ({click.x}, {click.y}): {edit.Status}");
             }
+            // M7: 관절 모드에서 클릭으로 고른 블록에 -lbJoint 관절=각도[,관절=각도] · -lbSlot 슬롯 (지금 색으로)
+            foreach (var pair in (Arg("-lbJoint") ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var kv = pair.Split('=');
+                if (kv.Length == 2 && float.TryParse(kv[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var deg))
+                    edit!.SetJoint(kv[0], deg, false);
+                Debug.Log($"관절 {pair}: {edit!.Status}");
+            }
+            if (Arg("-lbSlot") is { } slot) { edit!.PaintSlot(slot); Debug.Log($"슬롯 {slot}: {edit.Status}"); }
+            if (Arg("-lbSpin") is { } spin && float.TryParse(spin, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var spinDeg))
+                bricks!.JointSpin = spinDeg;
+            yield return null;
             if (Arg("-lbCapture") is { } capture)
             {
                 view!.TakeScreenshot(capture);

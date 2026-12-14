@@ -23,6 +23,7 @@ public sealed class ModelEditor
     readonly List<Change> undo = new(), redo = new();
     int savedVersion;
     int? layerLimit;
+    string? mergeKey; // 바로 앞 기록에 합칠 수 있는 관절 끌기
 
     public BrickModel Model { get; private set; }
     public Spec Spec { get; }
@@ -111,11 +112,53 @@ public sealed class ModelEditor
         return nb;
     }
 
+    /// <summary>
+    /// 관절 각도 바꾸기 (M7, 범위로 자름). merge = 슬라이더 끄는 중: 같은 블록 · 같은 관절의 바로 앞 기록에 합침 (되돌리기 한 번 = 끌기 한 번).
+    /// 충돌은 막지 않음 (감상용, 계획서 ⑤). 반환 = 새 블록 (그대로면 null)
+    /// </summary>
+    public BrickInstance? SetJoint(BrickInstance b, string jointId, float angle, bool merge = false)
+    {
+        var i = IndexOf(b);
+        var joint = b.Part.Joints.FirstOrDefault(j => j.Id == jointId);
+        if (i < 0 || joint == null || joint.IsFixed) return null;
+        angle = joint.Clamp(angle);
+        if (Math.Abs(b.JointAngle(joint) - angle) < 1e-4f) return null;
+        var joints = b.Joints != null ? new Dictionary<string, float>(b.Joints) : new Dictionary<string, float>();
+        joints[jointId] = angle;
+        var nb = b with { Joints = joints };
+        var key = $"j:{jointId}";
+        if (merge && mergeKey == key && undo.Count > 0 && ReferenceEquals(undo[undo.Count - 1].New, b))
+        {
+            var last = undo[undo.Count - 1];
+            Apply(i, b, nb);
+            undo[undo.Count - 1] = last with { New = nb };
+            redo.Clear();
+            Touch();
+        }
+        else Do(new Change(i, b, nb));
+        mergeKey = key;
+        return nb;
+    }
+
+    /// <summary>색 슬롯 하나만 칠하기 (M7: 바퀴 = 본체 · 타이어 · 휠). 슬롯이 없는 부품이면 null</summary>
+    public BrickInstance? RecolorSlot(BrickInstance b, string slot, LegoColor color)
+    {
+        var i = IndexOf(b);
+        if (i < 0 || !b.Part.ColorSlots.Contains(slot) || b.SlotColor(slot) == color) return null;
+        var slots = b.Part.ColorSlots.ToDictionary(s => s, b.SlotColor);
+        slots[slot] = color;
+        var main = b.Part.ColorSlots[0];
+        var nb = b with { Color = slots[main], Slots = slots.Values.All(c => c == slots[main]) ? null : slots };
+        Do(new Change(i, b, nb));
+        return nb;
+    }
+
     public bool Undo()
     {
         if (undo.Count == 0) return false;
         var c = undo[undo.Count - 1];
         undo.RemoveAt(undo.Count - 1);
+        mergeKey = null;
         Apply(c.Index, c.New, c.Old);
         redo.Add(c);
         Touch();
@@ -135,6 +178,7 @@ public sealed class ModelEditor
 
     void Do(Change c)
     {
+        mergeKey = null;
         Apply(c.Index, c.Old, c.New);
         undo.Add(c);
         if (undo.Count > HistoryLimit) undo.RemoveAt(0);

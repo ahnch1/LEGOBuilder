@@ -51,6 +51,16 @@ namespace LEGOBuilder.App.Render
         public bool ShowBaseplate { get; set; } = true;
         public int DrawCallsPerFrame { get; private set; }
 
+        /// <summary>감상용 관절 움직이기 (M7): 무한 회전 관절(바퀴 · 턴테이블)에 더하는 각도. 바뀌면 다음 Draw 에서 다시 묶음</summary>
+        public float JointSpin
+        {
+            get => jointSpin;
+            set { if (value != jointSpin) { jointSpin = value; spinDirty = hasSpinning; } }
+        }
+        float jointSpin;
+        bool hasSpinning, spinDirty;
+        (BrickModel Model, Spec Spec, Func<BrickInstance, bool>? Visible)? loaded;
+
         public BrickRenderer(Material opaqueBase, Material transparentBase, MeshLibrary? meshLibrary)
         {
             this.opaqueBase = opaqueBase;
@@ -62,6 +72,9 @@ namespace LEGOBuilder.App.Render
         public void Load(BrickModel model, Spec spec, Func<BrickInstance, bool>? visible = null)
         {
             batches.Clear();
+            loaded = (model, spec, visible);
+            hasSpinning = model.Bricks.Any(b => b.Part.Joints.Any(j => j.IsContinuous));
+            spinDirty = false;
             var byKey = new Dictionary<string, Batch>();
             foreach (var brick in model.Bricks)
             {
@@ -120,6 +133,7 @@ namespace LEGOBuilder.App.Render
         /// <summary>이번 프레임에 그리기 (Update 에서 매번). camera = 반투명 정렬 기준</summary>
         public void Draw(Vector3 camera)
         {
+            if (spinDirty && loaded is { } l) Load(l.Model, l.Spec, l.Visible);
             SortTransparent(camera);
             var calls = 0;
             if (ShowBaseplate && baseplateMesh != null && baseplateMaterial != null)
@@ -186,7 +200,7 @@ namespace LEGOBuilder.App.Render
                 foreach (var w in warnings) Debug.LogWarning($"부품 메시: {w}");
                 parts.Add(part.Id, list);
             }
-            var pose = part.Joints.Count > 0 ? JointPose.BodyTransforms(part, brick.Joints) : null;
+            var pose = part.Joints.Count > 0 ? JointPose.BodyTransforms(part, brick.Joints, jointSpin) : null;
             foreach (var (mesh, piece) in list)
             {
                 var local = pose != null && pose.TryGetValue(piece.Body, out var body) ? MeshConvert.ToUnity(body) : Matrix4x4.identity;
