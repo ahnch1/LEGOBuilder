@@ -13,6 +13,8 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>LEGOBuilder</Product>
     <!-- NuGet 버전은 여기 한 곳에서만 관리 -->
+    <!-- Core 의 JSON: Unity 의 com.unity.nuget.newtonsoft-json(3.2.2 = 13.0.x, 어셈블리 13.0.0.0) 과 맞춤. DLL 은 Unity 패키지 것을 씀 -->
+    <NewtonsoftJsonVersion>13.0.3</NewtonsoftJsonVersion>
     <TestSdkVersion>17.11.1</TestSdkVersion>
     <XunitVersion>2.9.2</XunitVersion>
     <XunitRunnerVersion>2.8.2</XunitRunnerVersion>

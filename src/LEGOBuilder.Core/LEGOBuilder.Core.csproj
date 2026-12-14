@@ -15,6 +15,10 @@
     <InternalsVisibleTo Include="LEGOBuilder.Core.Tests" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="$(NewtonsoftJsonVersion)" />
+  </ItemGroup>
+
   <!-- Unity 프로젝트로 DLL 복사 (Unity 가 바뀐 DLL 을 자동으로 다시 읽음) -->
   <Target Name="CopyToUnity" AfterTargets="Build" Condition="Exists('$(LbRoot)unity\Assets')">
     <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(UnityPluginDir)" SkipUnchangedFiles="true" />

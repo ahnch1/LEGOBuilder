@@ -1,0 +1,46 @@
+{
+  "format": "lego-model",
+  "version": 1,
+  "name": "Sample House",
+  "baseplate": { "w": 16, "d": 16, "c": "green" },
+  "bricks": [
+    { "p": "brick_1x4", "x": 2, "y": 0, "z": 2, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 6, "y": 0, "z": 2, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 2, "y": 0, "z": 7, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 6, "y": 0, "z": 7, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 2, "y": 0, "z": 3, "r": 0, "c": "white" },
+    { "p": "brick_1x4", "x": 9, "y": 0, "z": 3, "r": 0, "c": "white" },
+
+    { "p": "brick_1x2", "x": 2, "y": 3, "z": 2, "r": 2, "c": "red" },
+    { "p": "brick_1x2", "x": 4, "y": 3, "z": 2, "r": 2, "c": "trans_light_blue" },
+    { "p": "brick_1x2", "x": 6, "y": 3, "z": 2, "r": 2, "c": "trans_light_blue" },
+    { "p": "brick_1x2", "x": 8, "y": 3, "z": 2, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 2, "y": 3, "z": 7, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 6, "y": 3, "z": 7, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 2, "y": 3, "z": 3, "r": 0, "c": "white" },
+    { "p": "brick_1x4", "x": 9, "y": 3, "z": 3, "r": 0, "c": "white" },
+
+    { "p": "brick_1x4", "x": 2, "y": 6, "z": 2, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 6, "y": 6, "z": 2, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 2, "y": 6, "z": 7, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 6, "y": 6, "z": 7, "r": 2, "c": "red" },
+    { "p": "brick_1x4", "x": 2, "y": 6, "z": 3, "r": 0, "c": "white" },
+    { "p": "brick_1x4", "x": 9, "y": 6, "z": 3, "r": 0, "c": "white" },
+
+    { "p": "plate_4x8", "x": 2, "y": 9, "z": 5, "r": 2, "c": "dark_bluish_grey" },
+    { "p": "plate_2x8", "x": 2, "y": 9, "z": 7, "r": 2, "c": "dark_bluish_grey" },
+    { "p": "plate_2x6", "x": 3, "y": 10, "z": 5, "r": 2, "c": "dark_bluish_grey" },
+    { "p": "plate_2x4", "x": 4, "y": 11, "z": 5, "r": 2, "c": "dark_bluish_grey" },
+    { "p": "brick_1x1", "x": 8, "y": 10, "z": 6, "r": 0, "c": "reddish_brown" },
+    { "p": "brick_1x1", "x": 8, "y": 13, "z": 6, "r": 0, "c": "reddish_brown" },
+
+    { "p": "brick_2x4", "x": 12, "y": 0, "z": 2, "r": 0, "c": "blue" },
+    { "p": "brick_2x2", "x": 12, "y": 3, "z": 3, "r": 0, "c": "yellow" },
+    { "p": "plate_2x2", "x": 12, "y": 6, "z": 3, "r": 1, "c": "orange" },
+    { "p": "brick_2x2", "x": 12, "y": 0, "z": 11, "r": 1, "c": "yellow" },
+    { "p": "tile_2x2", "x": 4, "y": 0, "z": 11, "r": 0, "c": "tan" },
+    { "p": "tile_1x4", "x": 2, "y": 0, "z": 13, "r": 2, "c": "white" },
+    { "p": "plate_1x2", "x": 7, "y": 0, "z": 12, "r": 0, "c": "lime" },
+    { "p": "brick_1x2", "x": 9, "y": 0, "z": 12, "r": 3, "c": "medium_azure" }
+  ]
+}
