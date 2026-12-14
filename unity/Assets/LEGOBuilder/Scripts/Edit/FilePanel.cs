@@ -76,7 +76,7 @@ namespace LEGOBuilder.App.Edit
 
         void OnGUI()
         {
-            if (!IsOpen) return;
+            if (!IsOpen || View.Ui.Hidden) return;
             scale = Screen.dpi > 0 ? Mathf.Clamp(Screen.dpi / 120f, 1f, 4f) : 1f;
             label ??= new GUIStyle(GUI.skin.label) { fontSize = 14, wordWrap = true, normal = { textColor = Color.white } };
             title ??= new GUIStyle(label) { fontSize = 16, fontStyle = FontStyle.Bold };

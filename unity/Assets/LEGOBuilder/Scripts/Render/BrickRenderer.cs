@@ -43,6 +43,9 @@ namespace LEGOBuilder.App.Render
         readonly List<(float Dist, Matrix4x4 M)> sortBuffer = new List<(float, Matrix4x4)>();
 
         public int BrickCount { get; private set; }
+
+        /// <summary>바닥판 그리기 (M5 보기 설정)</summary>
+        public bool ShowBaseplate { get; set; } = true;
         public int DrawCallsPerFrame { get; private set; }
 
         public BrickRenderer(Material opaqueBase, Material transparentBase)
@@ -109,7 +112,7 @@ namespace LEGOBuilder.App.Render
         {
             SortTransparent(camera);
             var calls = 0;
-            if (baseplateMesh != null && baseplateMaterial != null)
+            if (ShowBaseplate && baseplateMesh != null && baseplateMaterial != null)
             {
                 var rp = Params(baseplateMaterial, castShadows: true, worldBounds);
                 Graphics.RenderMesh(rp, baseplateMesh, 0, Matrix4x4.identity);

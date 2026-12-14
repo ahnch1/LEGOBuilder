@@ -1,4 +1,5 @@
 #nullable enable
+using LEGOBuilder.Core.View;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -6,33 +7,68 @@ using UnityEngine.Rendering.Universal;
 namespace LEGOBuilder.App.View
 {
     /// <summary>
-    /// 기본 조명 (M1): 방향광(해) + 반구광(하늘 · 지평선 · 바닥 환경광) + 부드러운 그림자.
-    /// 프리셋(낮 · 스튜디오 · 저녁) · 각도 조절은 M5.
+    /// 조명 (M1 기본 → M5 프리셋): 방향광(해) + 반구광(하늘 · 지평선 · 바닥 환경광) + 배경색.
+    /// 프리셋(낮 · 스튜디오 · 저녁, Core 의 LightingPreset) 위에 해 방향 · 높이 · 세기를 덧붙여 조절.
+    /// 그림자 품질 단계는 URP 설정의 복사본을 고쳐서 적용 (에셋 파일은 건드리지 않음).
     /// </summary>
     public static class SceneLighting
     {
-        /// <summary>배경색: 어느 각도(하면 포함)에서 봐도 같은 밝은 회청색. 그라디언트 · 바닥 on/off 는 M5</summary>
-        public static readonly Color Background = new Color(0.84f, 0.87f, 0.91f);
+        static Light? sun;
+        static Camera? camera;
+        static UniversalRenderPipelineAsset? runtimeAsset;
+
+        public static Color Background { get; private set; } = new Color(0.84f, 0.87f, 0.91f);
 
         public static void Setup(Camera cam)
         {
-            var sun = FindSun() ?? CreateSun();
-            sun.transform.rotation = Quaternion.Euler(50f, -35f, 0f);
-            sun.color = new Color(1f, 0.97f, 0.92f);
-            sun.intensity = 1.25f;
-            sun.shadows = LightShadows.Soft;  // 모바일 품질 단계에서는 URP 설정이 하드 그림자로 낮춤
-            sun.shadowStrength = 0.75f;
-
-            RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.70f, 0.75f, 0.84f);
-            RenderSettings.ambientEquatorColor = new Color(0.58f, 0.58f, 0.58f);
-            RenderSettings.ambientGroundColor = new Color(0.36f, 0.34f, 0.32f);
-
+            camera = cam;
+            sun = FindSun() ?? CreateSun();
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = Background;
             // 템플릿 볼륨의 후처리(비네트 · 톤매핑)는 블록 색을 어둡고 탁하게 만들어 끔. 계단 현상은 URP 설정의 MSAA 로
             if (cam.TryGetComponent<UniversalAdditionalCameraData>(out var urp)) urp.renderPostProcessing = false;
+            Apply(LightingPreset.Day, 0f, null, 1f);
         }
+
+        /// <summary>프리셋 적용. yawOffset = 해를 수평으로 돌린 각, pitch = 해 높이 (null = 프리셋 값), intensity = 세기 배율</summary>
+        public static void Apply(LightingPreset p, float yawOffset, float? pitch, float intensity)
+        {
+            if (sun == null) return;
+            sun.transform.rotation = Quaternion.Euler(pitch ?? p.SunPitch, p.SunYaw + yawOffset, 0f);
+            sun.color = ToColor(p.SunColor);
+            sun.intensity = p.SunIntensity * intensity;
+            sun.shadowStrength = p.ShadowStrength;
+
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = ToColor(p.Sky);
+            RenderSettings.ambientEquatorColor = ToColor(p.Equator);
+            RenderSettings.ambientGroundColor = ToColor(p.Ground);
+            Background = ToColor(p.Background);
+            if (camera != null) camera.backgroundColor = Background;
+        }
+
+        /// <summary>그림자 품질: 끔 · 낮음(하드 1024 · 캐스케이드 1) · 보통(소프트 2048 · 2) · 높음(소프트 4096 · 4)</summary>
+        public static void SetShadows(ShadowLevel quality)
+        {
+            if (sun == null) return;
+            var s = ShadowSettings.For(quality);
+            sun.shadows = !s.Enabled ? LightShadows.None : s.Soft ? LightShadows.Soft : LightShadows.Hard;
+            if (!s.Enabled) return;
+            if (runtimeAsset == null && GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset current)
+            {
+                runtimeAsset = Object.Instantiate(current);
+                runtimeAsset.name = current.name + " (runtime)";
+                QualitySettings.renderPipeline = runtimeAsset;
+            }
+            if (runtimeAsset == null) return;
+            runtimeAsset.mainLightShadowmapResolution = s.Resolution;
+            runtimeAsset.shadowCascadeCount = s.Cascades;
+            runtimeAsset.shadowDistance = s.Distance;
+        }
+
+        /// <summary>기기에 맞는 기본 그림자: 모바일 낮음, PC 높음</summary>
+        public static ShadowLevel DefaultShadows => Application.isMobilePlatform ? ShadowLevel.Low : ShadowLevel.High;
+
+        static Color ToColor(Rgb c) => new Color(c.R, c.G, c.B);
 
         static Light? FindSun()
         {

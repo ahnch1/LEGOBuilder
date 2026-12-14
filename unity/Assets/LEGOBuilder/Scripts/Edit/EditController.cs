@@ -78,6 +78,7 @@ namespace LEGOBuilder.App.Edit
                 if (Mode == EditMode.Place) candidate = editor.Preview(CurrentPart, Rotation, CurrentColor, hit);
             }
 
+            if (!Ui.EditVisible) return; // 스크린샷 · 감상 모드: 고스트 없음
             if (candidate is { } c) ghosts.DrawPlacement(c.Brick, c.Valid, editor.Spec);
             else if (hover?.Brick is { } b)
             {
@@ -110,7 +111,7 @@ namespace LEGOBuilder.App.Edit
         /// <summary>클릭 · 탭 처리 (명령줄 -lbClick 도 이것을 부름)</summary>
         public void Click(Vector2 screenPos, ViewerInput.Button button)
         {
-            if (Mode == EditMode.View || !TryHit(screenPos, out var hit)) return;
+            if (Mode == EditMode.View || !Ui.EditVisible || !TryHit(screenPos, out var hit)) return;
             if (button == ViewerInput.Button.Secondary)
             {
                 if (hit.Brick != null) Erase(hit.Brick);

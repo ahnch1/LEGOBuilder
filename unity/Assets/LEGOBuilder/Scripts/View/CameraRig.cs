@@ -23,6 +23,9 @@ namespace LEGOBuilder.App.View
 
         public bool Orthographic => cam.orthographic;
 
+        /// <summary>턴테이블 (M5): 초당 이만큼 모델 둘레를 돎 (0 = 멈춤). 끌어서 돌려도 계속 돎</summary>
+        public float TurntableSpeed { get; set; }
+
         void Awake() => cam = GetComponent<Camera>();
 
         /// <summary>모델에 맞춰 시작: 등각 시점 + 전체 보기, 바로 그 자리로</summary>
@@ -92,6 +95,7 @@ namespace LEGOBuilder.App.View
 
         void LateUpdate()
         {
+            if (TurntableSpeed != 0f) goalYaw += TurntableSpeed * Time.unscaledDeltaTime;
             var t = 1f - Mathf.Exp(-Smooth * Time.unscaledDeltaTime);
             target = Vector3.Lerp(target, goalTarget, t);
             yaw = Mathf.Lerp(yaw, goalYaw, t);

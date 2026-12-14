@@ -51,7 +51,7 @@ namespace LEGOBuilder.App.Edit
 
         void OnGUI()
         {
-            if (edit == null) return;
+            if (edit == null || !View.Ui.EditVisible) { screenRects.Clear(); return; }
             scale = Screen.dpi > 0 ? Mathf.Clamp(Screen.dpi / 120f, 1f, 4f) : 1f;
             button ??= new GUIStyle(GUI.skin.button) { fontSize = 14, normal = { textColor = Color.white }, hover = { textColor = Color.white } };
             selected ??= new GUIStyle(button) { fontStyle = FontStyle.Bold, normal = { textColor = new Color(1f, 0.85f, 0.2f) }, hover = { textColor = new Color(1f, 0.85f, 0.2f) } };

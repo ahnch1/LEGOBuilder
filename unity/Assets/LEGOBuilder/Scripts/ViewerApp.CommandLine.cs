@@ -1,0 +1,102 @@
+#nullable enable
+using System;
+using System.Collections;
+using System.Linq;
+using LEGOBuilder.App.Edit;
+using LEGOBuilder.App.Render;
+using LEGOBuilder.App.View;
+using LEGOBuilder.Core;
+using LEGOBuilder.Core.Colors;
+using LEGOBuilder.Core.Editing;
+using LEGOBuilder.Core.Model;
+using LEGOBuilder.Core.Parts;
+using LEGOBuilder.Core.View;
+using UnityEngine;
+
+namespace LEGOBuilder.App
+{
+    /// <summary>ViewerApp 의 명령줄 처리 (확인 · 자동 테스트용, 목록은 ViewerApp 설명 참고)</summary>
+    public sealed partial class ViewerApp
+    {
+        static readonly string[] Args = Environment.GetCommandLineArgs();
+
+        /// <summary>성능 측정: 60fps 상한 · 수직 동기를 풀어 여유를 봄</summary>
+        static BrickModel StressModelUncapped(PartDb db, int count)
+        {
+            Application.targetFrameRate = -1;
+            QualitySettings.vSyncCount = 0;
+            return StressModel.Create(db, count);
+        }
+
+        static string? Arg(string name)
+        {
+            var i = Array.IndexOf(Args, name);
+            return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null;
+        }
+
+        static bool Flag(string name) => Array.IndexOf(Args, name) >= 0;
+
+        void ApplyCommandLine()
+        {
+            if (Arg("-lbView") is { } viewArg && Enum.TryParse<ViewPreset>(viewArg, true, out var preset))
+            {
+                rig!.SetPreset(preset);
+                rig.SnapToGoal();
+            }
+            if (Flag("-lbOrtho")) rig!.ToggleProjection();
+            if (Arg("-lbMode") is { } mode && Enum.TryParse<EditMode>(mode, true, out var m)) edit!.Mode = m;
+            if (Arg("-lbPart") is { } partId && db.TryGet(partId, out var part)) edit!.CurrentPart = part;
+            if (Arg("-lbRot") is { } rot && int.TryParse(rot, out var r)) edit!.Rotate(r);
+            if (Arg("-lbColor") is { } color && Palette.TryResolve(color, out var c)) edit!.CurrentColor = c;
+            if (Arg("-lbAlpha") is { } alpha && float.TryParse(alpha, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var a)) edit!.Opacity = a;
+            if (Arg("-lbPointer") is { } ptr && ptr.Split(',') is { Length: 2 } xy &&
+                float.TryParse(xy[0], out var px) && float.TryParse(xy[1], out var py))
+                input!.PointerOverride = new Vector2(px, py);
+            if (Arg("-lbLight") is { } light && LightingPreset.Find(light) is { } lp) view!.SetPreset(lp);
+            if (Arg("-lbShadow") is { } shadow && Enum.TryParse<ShadowLevel>(shadow, true, out var sq)) view!.SetShadows(sq);
+            if (Flag("-lbShowcase")) view!.SetShowcase(true);
+            if (Flag("-lbSettings")) GetComponent<ViewPanel>().IsOpen = true;
+            if (Flag("-lbNoBaseplate")) view!.SetBaseplate(false);
+            if (Arg("-lbTurntable") is { } tt && float.TryParse(tt, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var speed))
+            {
+                view!.SetTurntableSpeed(speed);
+                view.SetTurntable(true);
+            }
+            if (Arg("-lbLayer") is { } layer && int.TryParse(layer, out var lim)) edit!.Editor.LayerLimit = lim;
+            if (Arg("-lbShot") is { } shot) StartCoroutine(ScreenshotAndQuit(shot));
+        }
+
+        IEnumerator ScreenshotAndQuit(string path)
+        {
+            while (!UnityEngine.Rendering.SplashScreen.isFinished) yield return null; // 스플래시 페이드가 화면을 어둡게 덮음
+            for (var i = 0; i < 10; i++) yield return null; // 그림자 · 조명이 자리 잡도록 몇 프레임
+            if (Flag("-lbClick") && input!.PointerOverride is { } click)
+            {
+                edit!.Click(click, ViewerInput.Button.Primary);
+                Debug.Log($"클릭 ({click.x}, {click.y}): {edit.Status}");
+            }
+            if (Arg("-lbCapture") is { } capture)
+            {
+                view!.TakeScreenshot(capture);
+                for (var i = 0; i < 3; i++) yield return null;
+            }
+            if (Arg("-lbSaveAs") is { } saveAs)
+            {
+                edit!.Editor.Model.Name = saveAs;
+                store.Save(saveAs, edit.Editor.Model);
+                edit.Editor.MarkSaved();
+                Debug.Log($"모델 저장 {store.PathFor(saveAs)}");
+            }
+            // 평균 프레임 시간 (성능 확인용, targetFrameRate 60 이 상한)
+            const int frames = 120;
+            var start = Time.realtimeSinceStartup;
+            for (var i = 0; i < frames; i++) yield return null;
+            var ms = (Time.realtimeSinceStartup - start) * 1000f / frames;
+            yield return new WaitForEndOfFrame();
+            ScreenCapture.CaptureScreenshot(path);
+            Debug.Log($"스크린샷 {path} · 블록 {bricks?.BrickCount} · 그리기 호출 {bricks?.DrawCallsPerFrame} · 프레임 {ms:F1}ms ({1000f / ms:F0}fps)");
+            yield return new WaitForSecondsRealtime(1f);
+            Application.Quit();
+        }
+    }
+}
