@@ -5,13 +5,11 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <!-- 프로그램 버전: 여기 한 곳만 고치면 exe 파일 정보·창 제목이 모두 바뀜 -->
+    <!-- 프로그램 버전: 여기 한 곳만 고치면 Core DLL 버전 · 앱 표시 버전(AppInfo)이 바뀜 (Unity Player Settings 의 버전은 따로) -->
     <Version>0.1</Version>
     <AssemblyVersion>0.1.0.0</AssemblyVersion>
     <FileVersion>0.1.0.0</FileVersion>
     <InformationalVersion>0.1</InformationalVersion>
-    <!-- 안드로이드 버전 코드 (정수, 버전을 올릴 때마다 함께 올림: 0.1 → 1) -->
-    <AndroidVersionCode>1</AndroidVersionCode>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>LEGOBuilder</Product>
     <!-- NuGet 버전은 여기 한 곳에서만 관리 -->

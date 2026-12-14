@@ -1,36 +1,41 @@
 # LEGOBuilder
 
-C#, .NET 8, WinForms (Windows) + .NET for Android. 기획: doc/
+레고 블록 모델러 & 3D 뷰어. Unity (URP) + C#, PC(Windows) · 안드로이드. 기획: doc/LEGO_모델러_계획서.md (doc/ 는 저장소에 넣지 않음, doc/README.md 만)
 
 ## 구조
 
-- LEGOBuilder.Core (net8.0): 공용 엔진, UI 무관. AppInfo(이름 · 버전)
-- LEGOBuilder.Gui (net8.0-windows, WinForms): 공용 화면 부품. AppBranding(창 제목 "이름 - LEGOBuilder v버전" · 아이콘), Theme(색 · 글꼴)
-- LEGOBuilder.Windows (WinExe, legobuilder.exe): 셸. Program(처리되지 않은 오류 → exe 옆 logs\error.log), Shell/MainForm, Shell/AppPaths
-  - exe 옆 setting\ (솔루션 루트 setting 폴더를 빌드 때 복사, build/AppFiles.targets)
-- LEGOBuilder.Android (net10.0-android, 솔루션 LEGOBuilder.Android.sln): Core 를 그대로 쓰고 화면만 안드로이드 뷰로
-  - 이름공간 LEGOBuilder.Droid (LEGOBuilder.Android 로 하면 Android.* 를 가림). MainActivity = 첫 화면
-  - 앱 아이콘: Resources/drawable/appicon.xml (임시 벡터 아이콘)
-  - 버전: Directory.Build.props 의 Version → 표시 버전, AndroidVersionCode → 버전 코드 (올릴 때 함께)
-  - .NET 8 Android 워크로드는 지원 종료 → 설치된 android 워크로드(SDK 10) 기준 net10.0-android. Core(net8.0)는 그대로 참조
-- tests/LEGOBuilder.Core.Tests: xUnit
+- LEGOBuilder.sln (dotnet · VS2022 · VSCode): Unity 와 무관한 코드
+  - src/LEGOBuilder.Core (netstandard2.1): 순수 C# 엔진, UnityEngine 비의존. AppInfo(이름 · 버전), Polyfills(init · required 등 최신 문법 보충)
+    - 빌드하면 DLL · PDB 를 unity/Assets/Plugins/LEGOBuilder/ 로 복사 (CopyToUnity, 저장소에 넣지 않음) → Unity 가 자동으로 다시 읽음
+  - tests/LEGOBuilder.Core.Tests (net8.0, xUnit)
+- unity/: Unity 6.7 LTS (6000.7.0f1) 프로젝트 (화면 · 렌더링 · 입력). URP 빈 템플릿(urp-blank)에서 시작
+  - 패키지: URP 17.7.0 · Input System 6.7.0 · Newtonsoft.Json 3.2.2 · uGUI (Packages/manifest.json)
+  - Assets/LEGOBuilder/Scripts: Unity 스크립트, 이름공간 LEGOBuilder.App (LEGOBuilder.Unity 는 Unity.* 를 가림). Bootstrap = 시작 로그 "LEGOBuilder v버전 시작" (Core 연결 확인)
+  - Assets/LEGOBuilder/Scenes/Main.unity: 시작 씬 (빌드 목록에 하나뿐)
+  - Assets/LEGOBuilder/Editor/BuildMenu: 메뉴 LEGOBuilder › Build › Windows · Android (APK), 출력 unity/Builds/ (저장소에 넣지 않음)
+  - Assets/Settings: URP 설정 PC_RPAsset · Mobile_RPAsset (품질 단계별), Volume 프로필
+  - Player: 회사 · 제품 LEGOBuilder, 앱 ID com.legobuilder.app, 버전 0.1 · Android 버전 코드 1 (Core 의 Version 과 함께 올림)
+  - unity/Directory.Build.props: 루트 설정이 Unity 가 만드는 csproj 에 섞이지 않게 막음
+  - .meta 와 Packages/manifest.json · packages-lock.json 은 저장소에 넣음 (.gitignore 예외), Library · Temp · Logs · Builds · UserSettings 는 넣지 않음
 
 ## 규칙
 
-- *.Core 는 net8.0 (Windows 전용 API·System.Drawing 금지) → Windows · Android 에서 그대로 재사용
-- *.Gui 는 net8.0-windows. UI 프레임워크가 바뀌어도 Gui 층만 교체
-- 버전 · 패키지 버전은 Directory.Build.props 한 곳에서 관리
+- 로직(부품 DB · 좌표 · 충돌/결합 · 모델 JSON · LDraw 파서)은 Core 에, Unity 쪽은 렌더링 · 입력 · UI 만
+- Core 는 UnityEngine · Windows 전용 API 금지, 최신 C# 가능 (dotnet 이 컴파일)
+- Unity 스크립트는 C# 9: 파일 범위 namespace · global using · ImplicitUsings 불가
+- 버전 · 패키지 버전은 Directory.Build.props 한 곳에서 관리 (Unity 앱 버전은 Player Settings 에서 따로)
 - 파일당 300줄 이하, UI와 로직 분리
 
 ## 빌드/검증
 
-- dotnet build LEGOBuilder.sln (구성: Debug · Release · Build, 예: dotnet build -c Build → bin\Build\)
+- 처음 한 번, Unity 를 열기 전에: dotnet build LEGOBuilder.sln (Core DLL 이 있어야 Unity 스크립트가 컴파일됨)
 - dotnet test tests/LEGOBuilder.Core.Tests
-- VS2022: LEGOBuilder.sln 열고 시작 프로젝트 LEGOBuilder.Windows / 안드로이드는 LEGOBuilder.Android.sln
-- VSCode: F5 (LEGOBuilder (Debug) / LEGOBuilder (Build)), 빌드 Ctrl+Shift+B
-- Android: dotnet build src/LEGOBuilder.Android (APK: bin/Debug/net10.0-android/com.legobuilder.app-Signed.apk), 기기 실행 -t:Run, 출시 dotnet publish -c Release (aab)
-  - 필요: dotnet workload android, JDK 17 (Microsoft OpenJDK), Android SDK (%LOCALAPPDATA%\Android\Sdk). VSCode 작업 android: build · run · release
-  - Windows 솔루션(LEGOBuilder.sln)에는 넣지 않음 → Windows 빌드에 Android 도구가 필요 없음
+- VS2022 (Unity 게임 개발 워크로드): Core 는 LEGOBuilder.sln, Unity 스크립트는 Unity 편집기에서 Open C# Project
+- VSCode: Ctrl+Shift+B = Core 빌드 → Unity 복사, Unity 디버깅은 Attach to Unity (확장 Unity: visualstudiotoolsforunity.vstuc)
+- Unity 명령줄 (편집기가 열려 있지 않을 때): "C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe" -batchmode -quit -nographics -projectPath unity -executeMethod LEGOBuilder.App.EditorTools.BuildMenu.BuildWindows -logFile <로그>
+  - 확인: Builds/Windows/LEGOBuilder.exe -batchmode -nographics -logFile <로그> → 로그에 "LEGOBuilder v0.1 시작"
+- Unity Hub 4 는 MSIX 앱 (C:\Program Files\WindowsApps), 명령줄로 에디터 목록을 못 봄 → 에디터 경로는 위 기본 경로
+- Android: 에디터에 Android Build Support 모듈 필요 (Hub › 설치 › 톱니바퀴 › 모듈 추가)
 
 ## 주의
 

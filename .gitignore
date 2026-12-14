@@ -372,3 +372,26 @@ dist/
 /docs/
 /doc/*
 !/doc/README.md
+
+# Unity (unity/ 폴더: 편집기가 만드는 것은 넣지 않음, Assets · Packages · ProjectSettings 와 .meta 는 넣음)
+unity/[Ll]ibrary/
+unity/[Tt]emp/
+unity/[Oo]bj/
+unity/[Bb]uild/
+unity/[Bb]uilds/
+unity/[Ll]ogs/
+unity/[Uu]ser[Ss]ettings/
+unity/[Mm]emoryCaptures/
+unity/*.csproj
+unity/*.sln
+unity/*.slnx
+# Core DLL (dotnet build 가 복사, 저장소에 넣지 않음)
+unity/Assets/Plugins/LEGOBuilder/
+unity/Assets/Plugins/LEGOBuilder.meta
+# Unity 는 .meta (GUID) 와 Packages/manifest.json 을 반드시 넣어야 함 (위 VS 규칙 *.meta · [Pp]ackages/ 의 예외)
+!unity/**/*.meta
+!unity/Packages/
+!unity/Packages/manifest.json
+!unity/Packages/packages-lock.json
+# (예외 뒤에 다시) Core DLL 폴더의 .meta 도 넣지 않음
+unity/Assets/Plugins/LEGOBuilder.meta

@@ -1,3 +1,9 @@
 {
-    "dotnet.defaultSolution": "LEGOBuilder.sln"
+    "dotnet.defaultSolution": "LEGOBuilder.sln",
+    "files.exclude": {
+        "**/*.meta": true,
+        "unity/Library": true,
+        "unity/Temp": true,
+        "unity/Logs": true
+    }
 }
