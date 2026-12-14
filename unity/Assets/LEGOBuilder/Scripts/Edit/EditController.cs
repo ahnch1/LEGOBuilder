@@ -18,6 +18,7 @@ namespace LEGOBuilder.App.Edit
     /// 직접 쌓기 (계획서 M2): 포인터 → 레이캐스트 → 고스트, 클릭으로 놓기 · 칠하기 · 지우기.
     ///   키: B 놓기, C 칠하기, X 지우기, V · Esc 보기, R / Shift+R 회전(45°), Delete 가리킨 블록 지우기,
     ///   Ctrl+Z 되돌리기, Ctrl+Y · Ctrl+Shift+Z 다시 하기, Ctrl+S 저장, PageDown / PageUp 레이어 (M4)
+    ///   Ctrl+C 가리킨 블록 복사 (부품 · 색 · 회전 · 부위 색 · 관절 각도) → 놓기 모드, Ctrl+V 복사한 블록 놓기 모드로 (M8)
     ///   J 관절 (M7: 클릭한 관절 부품을 골라 JointPanel 에서 각도 · 슬롯 색)
     ///   마우스 오른쪽 클릭(끌지 않고) = 가리킨 블록 지우기 (보기 모드 빼고)
     /// 판정 · 모델 변경은 Core 의 ModelEditor 가 하고, 여기서는 입력과 그리기만.
@@ -86,7 +87,7 @@ namespace LEGOBuilder.App.Edit
             if (Mode != EditMode.View && input.Pointer is { } p && TryHit(p, out var hit))
             {
                 hover = hit;
-                if (Mode == EditMode.Place) candidate = editor.Preview(CurrentPart, Rotation, CurrentColor, hit);
+                if (Mode == EditMode.Place) candidate = WithTemplate(editor.Preview(CurrentPart, Rotation, CurrentColor, hit));
             }
 
             if (!Ui.EditVisible) return; // 스크린샷 · 감상 모드: 고스트 없음
@@ -108,6 +109,8 @@ namespace LEGOBuilder.App.Edit
                 if (kb.zKey.wasPressedThisFrame) { if (kb.shiftKey.isPressed) Redo(); else Undo(); }
                 if (kb.yKey.wasPressedThisFrame) Redo();
                 if (kb.sKey.wasPressedThisFrame) SaveRequested?.Invoke();
+                if (kb.cKey.wasPressedThisFrame && hover?.Brick is { } copied) Copy(copied);
+                if (kb.vKey.wasPressedThisFrame && copy is { } t) Copy(t);
                 return;
             }
             if (kb.pageDownKey.wasPressedThisFrame) StepLayer(-1);
@@ -133,7 +136,7 @@ namespace LEGOBuilder.App.Edit
             switch (Mode)
             {
                 case EditMode.Place:
-                    var c = editor.Preview(CurrentPart, Rotation, CurrentColor, hit);
+                    var c = WithTemplate(editor.Preview(CurrentPart, Rotation, CurrentColor, hit));
                     var placed = editor.Place(c);
                     if (placed) Recent.Use(CurrentColor);
                     Status = placed ? $"놓음: {Label(c.Brick)}"
@@ -155,6 +158,22 @@ namespace LEGOBuilder.App.Edit
                     break;
             }
         }
+
+        BrickInstance? copy; // Ctrl+C 로 복사한 블록 (부위 색 · 관절 각도를 놓을 때 그대로)
+
+        /// <summary>블록 복사 (M8): 부품 · 색 · 회전을 놓기 설정으로, 부위 색 · 관절 각도는 같은 부품 · 색을 놓을 때 붙임</summary>
+        public void Copy(BrickInstance b)
+        {
+            copy = b;
+            (CurrentPart, CurrentColor, Rotation) = (b.Part, b.Color, b.R);
+            Mode = EditMode.Place;
+            Status = $"복사함: {Label(b)} (Ctrl+V 로 다시)";
+        }
+
+        PlacementCandidate WithTemplate(PlacementCandidate c) =>
+            copy is { } t && t.Part == c.Brick.Part && t.Color == c.Brick.Color && (t.Slots != null || t.Joints != null)
+                ? c with { Brick = c.Brick with { Slots = t.Slots, Joints = t.Joints } }
+                : c;
 
         /// <summary>관절 모드: 블록 고르기 (관절 · 색 슬롯이 없는 부품도 고를 수 있음, 패널이 안내)</summary>
         public void Select(BrickInstance? b)

@@ -22,17 +22,17 @@ namespace LEGOBuilder.App.Edit
         EditController edit = null!;
         IReadOnlyList<(string Kind, List<PartDef> Parts)> groups = Array.Empty<(string, List<PartDef>)>();
         ColorPanel colors = null!;
-        Action onNew = () => { }, onSample = () => { }, onOpen = () => { }, onSave = () => { };
+        Action onNew = () => { }, onSample = () => { }, onOpen = () => { }, onSave = () => { }, onExchange = () => { };
         readonly List<Rect> screenRects = new List<Rect>();
         Vector2 scroll;
         GUIStyle? button, selected, header;
         float scale = 1f;
 
-        public void Init(EditController edit, ColorPanel colors, IEnumerable<PartDef> parts, Action onNew, Action onSample, Action onOpen, Action onSave)
+        public void Init(EditController edit, ColorPanel colors, IEnumerable<PartDef> parts, Action onNew, Action onSample, Action onOpen, Action onSave, Action onExchange)
         {
             this.edit = edit;
             this.colors = colors;
-            (this.onNew, this.onSample, this.onOpen, this.onSave) = (onNew, onSample, onOpen, onSave);
+            (this.onNew, this.onSample, this.onOpen, this.onSave, this.onExchange) = (onNew, onSample, onOpen, onSave, onExchange);
             var order = new[] { "brick", "plate", "tile", "special" };
             groups = parts
                 .Where(p => p.Type != "placeholder")
@@ -65,11 +65,11 @@ namespace LEGOBuilder.App.Edit
             var fx = 230f;
             foreach (var (text, act, enabled) in new (string, Action, bool)[]
             {
-                ("새로", onNew, true), ("샘플", onSample, true), ("열기", onOpen, true), ("저장", onSave, true),
+                ("새로", onNew, true), ("샘플", onSample, true), ("열기", onOpen, true), ("저장", onSave, true), ("가져오기 · 내보내기", onExchange, true),
                 ("되돌리기", edit.Undo, edit.Editor.CanUndo), ("다시 하기", edit.Redo, edit.Editor.CanRedo),
             })
             {
-                var w = text.Length > 2 ? 76f : 52f;
+                var w = text.Length > 6 ? 150f : text.Length > 2 ? 76f : 52f;
                 GUI.enabled = enabled;
                 if (Button(new Rect(fx, Top - H - Gap, w, H), text)) act();
                 GUI.enabled = true;

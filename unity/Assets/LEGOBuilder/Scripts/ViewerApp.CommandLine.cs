@@ -38,6 +38,7 @@ namespace LEGOBuilder.App
 
         void ApplyCommandLine()
         {
+            if (Arg("-lbImport") is { } import) exchange!.Import(import);
             if (Arg("-lbView") is { } viewArg && Enum.TryParse<ViewPreset>(viewArg, true, out var preset))
             {
                 rig!.SetPreset(preset);
@@ -55,6 +56,7 @@ namespace LEGOBuilder.App
             if (Arg("-lbLight") is { } light && LightingPreset.Find(light) is { } lp) view!.SetPreset(lp);
             if (Arg("-lbShadow") is { } shadow && Enum.TryParse<ShadowLevel>(shadow, true, out var sq)) view!.SetShadows(sq);
             if (Flag("-lbShowcase")) view!.SetShowcase(true);
+            if (Flag("-lbExchange")) exchange!.Show();
             if (Flag("-lbSettings")) GetComponent<ViewPanel>().IsOpen = true;
             if (Flag("-lbNoBaseplate")) view!.SetBaseplate(false);
             if (Arg("-lbTurntable") is { } tt && float.TryParse(tt, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var speed))
@@ -82,6 +84,11 @@ namespace LEGOBuilder.App
                 if (kv.Length == 2 && float.TryParse(kv[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var deg))
                     edit!.SetJoint(kv[0], deg, false);
                 Debug.Log($"관절 {pair}: {edit!.Status}");
+            }
+            foreach (var ex in (Arg("-lbExport") ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var kv = ex.Split(new[] { '=' }, 2);
+                exchange!.Export(kv[0], kv.Length > 1 ? kv[1] : null);
             }
             if (Arg("-lbSlot") is { } slot) { edit!.PaintSlot(slot); Debug.Log($"슬롯 {slot}: {edit.Status}"); }
             if (Arg("-lbSpin") is { } spin && float.TryParse(spin, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var spinDeg))
