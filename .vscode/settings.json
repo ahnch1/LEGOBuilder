@@ -4,6 +4,10 @@
         "**/*.meta": true,
         "unity/Library": true,
         "unity/Temp": true,
-        "unity/Logs": true
-    }
+        "unity/Logs": true,
+        "unity/.utmp": true
+    },
+    // 작업(tasks.json)에서 쓰는 경로: Unity 버전을 바꾸면 여기만 고침
+    "legobuilder.unityEditor": "C:\\Program Files\\Unity\\Hub\\Editor\\6000.7.0f1\\Editor\\Unity.exe",
+    "legobuilder.adb": "C:\\Program Files\\Unity\\Hub\\Editor\\6000.7.0f1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\SDK\\platform-tools\\adb.exe"
 }

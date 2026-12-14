@@ -1,5 +1,6 @@
 {
     "version": "2.0.0",
+    // Unity 빌드 작업은 batchmode: Unity 편집기에서 이 프로젝트가 열려 있으면 실패함 (편집기에서는 메뉴 LEGOBuilder › Build)
     "tasks": [
         {
             "label": "build: Core → Unity",
@@ -16,6 +17,62 @@
             "args": ["test", "${workspaceFolder}/tests/LEGOBuilder.Core.Tests"],
             "group": "test",
             "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "unity: build windows",
+            "type": "process",
+            "command": "${config:legobuilder.unityEditor}",
+            "args": ["-batchmode", "-quit", "-nographics", "-projectPath", "${workspaceFolder}/unity",
+                     "-executeMethod", "LEGOBuilder.App.EditorTools.BuildMenu.BuildWindows",
+                     "-logFile", "${workspaceFolder}/unity/Logs/build-windows.log"],
+            "dependsOn": "build: Core → Unity",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "unity: build android",
+            "type": "process",
+            "command": "${config:legobuilder.unityEditor}",
+            "args": ["-batchmode", "-quit", "-nographics", "-projectPath", "${workspaceFolder}/unity", "-buildTarget", "Android",
+                     "-executeMethod", "LEGOBuilder.App.EditorTools.BuildMenu.BuildAndroid",
+                     "-logFile", "${workspaceFolder}/unity/Logs/build-android.log"],
+            "dependsOn": "build: Core → Unity",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "android: install",
+            "type": "process",
+            "command": "${config:legobuilder.adb}",
+            "args": ["install", "-r", "${workspaceFolder}/unity/Builds/Android/LEGOBuilder.apk"],
+            "problemMatcher": []
+        },
+        {
+            "label": "android: start",
+            "type": "process",
+            "command": "${config:legobuilder.adb}",
+            "args": ["shell", "monkey", "-p", "com.legobuilder.app", "-c", "android.intent.category.LAUNCHER", "1"],
+            "problemMatcher": []
+        },
+        {
+            "label": "android: build → install → start",
+            "dependsOrder": "sequence",
+            "dependsOn": ["unity: build android", "android: install", "android: start"],
+            "problemMatcher": []
+        },
+        {
+            "label": "android: install → start (빌드 없이)",
+            "dependsOrder": "sequence",
+            "dependsOn": ["android: install", "android: start"],
+            "problemMatcher": []
+        },
+        {
+            "label": "android: log",
+            "type": "process",
+            "command": "${config:legobuilder.adb}",
+            "args": ["logcat", "-s", "Unity"],
+            "isBackground": true,
+            "problemMatcher": []
         }
     ]
 }

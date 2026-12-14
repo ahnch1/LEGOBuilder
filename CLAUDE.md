@@ -31,7 +31,11 @@
 - 처음 한 번, Unity 를 열기 전에: dotnet build LEGOBuilder.sln (Core DLL 이 있어야 Unity 스크립트가 컴파일됨)
 - dotnet test tests/LEGOBuilder.Core.Tests
 - VS2022 (Unity 게임 개발 워크로드): Core 는 LEGOBuilder.sln, Unity 스크립트는 Unity 편집기에서 Open C# Project
-- VSCode: Ctrl+Shift+B = Core 빌드 → Unity 복사, Unity 디버깅은 Attach to Unity (확장 Unity: visualstudiotoolsforunity.vstuc)
+- VSCode: Ctrl+Shift+B = Core 빌드 → Unity 복사
+  - F5: LEGOBuilder (Windows) = Core 빌드 → Unity batchmode Windows 빌드 → exe 실행 (C/C++ 확장의 cppvsdbg 로 실행만), "빌드 없이" 판, Attach to Unity = 편집기 Play 중 C# 디버깅 (Unity 확장 vstuc)
+  - 작업: unity: build windows · android, android: build → install → start, install → start (빌드 없이), android: log (logcat Unity)
+  - Unity 에디터 · adb 경로는 .vscode/settings.json 의 legobuilder.unityEditor · legobuilder.adb (Unity 버전을 바꾸면 여기만)
+  - batchmode 빌드는 Unity 편집기에서 프로젝트가 열려 있으면 실패 → 편집기에서는 메뉴 LEGOBuilder › Build. 로그 unity/Logs/build-*.log
 - Unity 명령줄 (편집기가 열려 있지 않을 때): "C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe" -batchmode -quit -nographics -projectPath unity -executeMethod LEGOBuilder.App.EditorTools.BuildMenu.BuildWindows -logFile <로그>
   - 확인: Builds/Windows/LEGOBuilder.exe -batchmode -nographics -logFile <로그> → 로그에 "LEGOBuilder v0.1 시작"
 - Unity Hub 4 는 MSIX 앱 (C:\Program Files\WindowsApps), 명령줄로 에디터 목록을 못 봄 → 에디터 경로는 위 기본 경로
