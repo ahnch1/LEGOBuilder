@@ -5,6 +5,7 @@ using LEGOBuilder.Core;
 using LEGOBuilder.Core.Colors;
 using LEGOBuilder.Core.Geometry;
 using LEGOBuilder.Core.Model;
+using LEGOBuilder.Core.Parts;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -56,7 +57,7 @@ namespace LEGOBuilder.App.Render
                 {
                     batch = new Batch
                     {
-                        Mesh = MeshFor(brick, spec),
+                        Mesh = MeshFor(brick.Part, spec),
                         Material = MaterialFor(brick.Color),
                         Transparent = brick.Color.IsTransparent,
                     };
@@ -70,12 +71,17 @@ namespace LEGOBuilder.App.Render
             batches.Sort((a, b) => a.Transparent.CompareTo(b.Transparent));
             BrickCount = model.Bricks.Count;
 
-            if (baseplateMesh != null) UnityEngine.Object.Destroy(baseplateMesh);
-            baseplateMesh = null;
-            if (model.Baseplate is { } bp)
+            var bpName = model.Baseplate is { } bp ? $"baseplate_{bp.W}x{bp.D}" : null;
+            if (baseplateMesh != null && baseplateMesh.name != bpName)
             {
-                baseplateMesh = MeshConvert.ToMesh(BoxStudsGenerator.Baseplate(bp.W, bp.D, spec), $"baseplate_{bp.W}x{bp.D}");
-                baseplateMaterial = MaterialFor(bp.Color);
+                UnityEngine.Object.Destroy(baseplateMesh);
+                baseplateMesh = null;
+            }
+            if (model.Baseplate is { } plate)
+            {
+                // 크기가 같으면 메시를 다시 만들지 않음 (편집할 때마다 Load 가 불림)
+                baseplateMesh ??= MeshConvert.ToMesh(BoxStudsGenerator.Baseplate(plate.W, plate.D, spec), bpName!);
+                baseplateMaterial = MaterialFor(plate.Color);
             }
 
             worldBounds = MeshConvert.ToUnity(model.Bounds(spec));
@@ -112,12 +118,13 @@ namespace LEGOBuilder.App.Render
             receiveShadows = true,
         };
 
-        Mesh MeshFor(BrickInstance brick, Spec spec)
+        /// <summary>부품 메시 (부품마다 한 번만 만듦, 고스트도 같이 씀)</summary>
+        public Mesh MeshFor(PartDef part, Spec spec)
         {
-            var id = brick.Part.Id;
+            var id = part.Id;
             if (!meshes.TryGetValue(id, out var mesh))
             {
-                mesh = MeshConvert.ToMesh(BoxStudsGenerator.ForPart(brick.Part, spec), id);
+                mesh = MeshConvert.ToMesh(BoxStudsGenerator.ForPart(part, spec), id);
                 meshes.Add(id, mesh);
             }
             return mesh;

@@ -1,4 +1,5 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using LEGOBuilder.Core.View;
 using UnityEngine;
@@ -15,12 +16,12 @@ namespace LEGOBuilder.App.View
             { ViewPreset.Iso, ViewPreset.Front, ViewPreset.Back, ViewPreset.Left, ViewPreset.Right, ViewPreset.Top, ViewPreset.Bottom };
 
         CameraRig rig = null!;
-        string info = "";
+        Func<string> info = () => "";
         readonly List<Rect> screenRects = new List<Rect>(); // 버튼 영역 (화면 픽셀, 위가 0)
         GUIStyle? button, label;
         float scale = 1f;
 
-        public void Init(CameraRig rig, string info)
+        public void Init(CameraRig rig, Func<string> info)
         {
             this.rig = rig;
             this.info = info;
@@ -58,7 +59,7 @@ namespace LEGOBuilder.App.View
             if (Button(new Rect(x, y, w * 1.5f, h), rig.Orthographic ? "직교 → 원근" : "원근 → 직교")) rig.ToggleProjection();
 
             var infoRect = new Rect(x0, Screen.height / scale - 28f, Screen.width / scale - 16f, 24f);
-            GUI.Label(infoRect, info, label);
+            GUI.Label(infoRect, info(), label);
         }
 
         bool Button(Rect r, string text)

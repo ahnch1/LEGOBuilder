@@ -29,6 +29,8 @@ namespace LEGOBuilder.App.Render
 
         public static Vector3 ToUnity(System.Numerics.Vector3 v) => new Vector3(v.X, v.Y, v.Z);
 
+        public static System.Numerics.Vector3 ToCore(Vector3 v) => new System.Numerics.Vector3(v.x, v.y, v.z);
+
         public static Bounds ToUnity(LEGOBuilder.Core.Model.Bounds3 b)
         {
             if (b.IsEmpty) return new Bounds(Vector3.zero, Vector3.one);

@@ -1,0 +1,133 @@
+#nullable enable
+using LEGOBuilder.App.Render;
+using LEGOBuilder.App.View;
+using LEGOBuilder.Core.Colors;
+using LEGOBuilder.Core.Editing;
+using LEGOBuilder.Core.Model;
+using LEGOBuilder.Core.Parts;
+using LEGOBuilder.Core.Rules;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace LEGOBuilder.App.Edit
+{
+    public enum EditMode { View, Place, Paint, Erase }
+
+    /// <summary>
+    /// 직접 쌓기 (계획서 M2): 포인터 → 레이캐스트 → 고스트, 클릭으로 놓기 · 칠하기 · 지우기.
+    ///   키: B 놓기, C 칠하기, X 지우기, V · Esc 보기, R / Shift+R 회전(45°), Delete 가리킨 블록 지우기
+    ///   마우스 오른쪽 클릭(끌지 않고) = 가리킨 블록 지우기 (보기 모드 빼고)
+    /// 판정 · 모델 변경은 Core 의 ModelEditor 가 하고, 여기서는 입력과 그리기만.
+    /// </summary>
+    public sealed class EditController : MonoBehaviour
+    {
+        ModelEditor editor = null!;
+        Camera cam = null!;
+        ViewerInput input = null!;
+        BrickRenderer bricks = null!;
+        GhostRenderer ghosts = null!;
+
+        RayHit? hover;
+        PlacementCandidate? candidate;
+
+        public EditMode Mode { get; set; } = EditMode.Place;
+        public PartDef CurrentPart { get; set; } = null!;
+        public LegoColor CurrentColor { get; set; }
+        public int Rotation { get; private set; }
+        public ModelEditor Editor => editor;
+
+        /// <summary>마지막 동작 결과 (화면 아래 안내)</summary>
+        public string Status { get; private set; } = "";
+
+        public void Init(ModelEditor editor, Camera cam, ViewerInput input, BrickRenderer bricks, GhostRenderer ghosts, PartDef part, LegoColor color)
+        {
+            (this.editor, this.cam, this.input, this.bricks, this.ghosts) = (editor, cam, input, bricks, ghosts);
+            (CurrentPart, CurrentColor) = (part, color);
+            input.Clicked += Click;
+            editor.Changed += () => bricks.Load(editor.Model, editor.Spec);
+        }
+
+        public void Rotate(int steps) => Rotation = Placement.Mod8(Rotation + steps);
+
+        void Update()
+        {
+            if (editor == null) return;
+            HandleKeys();
+
+            hover = null;
+            candidate = null;
+            if (Mode != EditMode.View && input.Pointer is { } p && TryHit(p, out var hit))
+            {
+                hover = hit;
+                if (Mode == EditMode.Place) candidate = editor.Preview(CurrentPart, Rotation, CurrentColor, hit);
+            }
+
+            if (candidate is { } c) ghosts.DrawPlacement(c.Brick, c.Valid, editor.Spec);
+            else if (hover?.Brick is { } b)
+            {
+                if (Mode == EditMode.Erase) ghosts.DrawMark(b, GhostRenderer.EraseColor, editor.Spec);
+                else if (Mode == EditMode.Paint) ghosts.DrawMark(b, WithAlpha(MeshConvert.ToUnity(CurrentColor), 0.7f), editor.Spec);
+            }
+        }
+
+        void HandleKeys()
+        {
+            var kb = Keyboard.current;
+            if (kb == null) return;
+            if (kb.bKey.wasPressedThisFrame) Mode = EditMode.Place;
+            if (kb.cKey.wasPressedThisFrame) Mode = EditMode.Paint;
+            if (kb.xKey.wasPressedThisFrame) Mode = EditMode.Erase;
+            if (kb.vKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame) Mode = EditMode.View;
+            if (kb.rKey.wasPressedThisFrame) Rotate(kb.shiftKey.isPressed ? -1 : 1);
+            if (kb.deleteKey.wasPressedThisFrame && hover?.Brick is { } b) Erase(b);
+        }
+
+        /// <summary>클릭 · 탭 처리 (명령줄 -lbClick 도 이것을 부름)</summary>
+        public void Click(Vector2 screenPos, ViewerInput.Button button)
+        {
+            if (Mode == EditMode.View || !TryHit(screenPos, out var hit)) return;
+            if (button == ViewerInput.Button.Secondary)
+            {
+                if (hit.Brick != null) Erase(hit.Brick);
+                return;
+            }
+            switch (Mode)
+            {
+                case EditMode.Place:
+                    var c = editor.Preview(CurrentPart, Rotation, CurrentColor, hit);
+                    Status = editor.Place(c) ? $"놓음: {Label(c.Brick)}"
+                        : c.Brick.Y < 0 ? "바닥 아래에는 놓을 수 없음"
+                        : $"겹쳐서 놓을 수 없음{(c.Blocker != null ? $" ({Label(c.Blocker)})" : "")}";
+                    break;
+                case EditMode.Paint:
+                    if (hit.Brick != null && editor.Recolor(hit.Brick, CurrentColor) != null) Status = $"칠함: {CurrentColor.Name}";
+                    break;
+                case EditMode.Erase:
+                    if (hit.Brick != null) Erase(hit.Brick);
+                    break;
+            }
+        }
+
+        void Erase(BrickInstance b)
+        {
+            if (editor.Remove(b)) Status = $"지움: {Label(b)}";
+        }
+
+        bool TryHit(Vector2 screenPos, out RayHit hit)
+        {
+            var ray = cam.ScreenPointToRay(screenPos);
+            return editor.Raycast(MeshConvert.ToCore(ray.origin), MeshConvert.ToCore(ray.direction), out hit);
+        }
+
+        public static string Label(BrickInstance b) => $"{PartLabel(b.Part)} {b.Color.Name}";
+
+        /// <summary>"brick_2x4" → "브릭 2×4"</summary>
+        public static string PartLabel(PartDef p)
+        {
+            var kind = p.Type switch { "brick" => "브릭", "plate" => "플레이트", "tile" => "타일", _ => p.Type };
+            return $"{kind} {p.W}×{p.D}";
+        }
+
+        static Color WithAlpha(Color c, float a) => new Color(c.r, c.g, c.b, a);
+    }
+}

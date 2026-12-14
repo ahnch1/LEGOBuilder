@@ -1,9 +1,13 @@
 #nullable enable
 using System;
 using System.Collections;
+using System.Linq;
+using LEGOBuilder.App.Edit;
 using LEGOBuilder.App.Render;
 using LEGOBuilder.App.View;
 using LEGOBuilder.Core;
+using LEGOBuilder.Core.Colors;
+using LEGOBuilder.Core.Editing;
 using LEGOBuilder.Core.Model;
 using LEGOBuilder.Core.Parts;
 using LEGOBuilder.Core.View;
@@ -12,17 +16,24 @@ using UnityEngine;
 namespace LEGOBuilder.App
 {
     /// <summary>
-    /// 앱 시작점 (M1 뷰어): 씬이 비어 있어도 스스로 붙어서
-    ///   부품 DB(Resources/Parts) · 샘플 모델(Resources/Models) 읽기 → 인스턴싱 렌더러 → 카메라 · 입력 · 화면 버튼 · 조명.
-    /// 명령줄 (확인 · 자동 테스트용): -lbView top|front|… , -lbOrtho, -lbStress 블록수 (성능 모델), -lbShot 파일.png (찍고 종료)
+    /// 앱 시작점: 씬이 비어 있어도 스스로 붙어서
+    ///   부품 DB(Resources/Parts) · 샘플 모델(Resources/Models) 읽기 → 인스턴싱 렌더러 → 카메라 · 입력 · 화면 버튼 · 조명 → 편집(M2).
+    /// 명령줄 (확인 · 자동 테스트용): -lbView top|front|… , -lbOrtho, -lbStress 블록수 (성능 모델),
+    ///   -lbMode view|place|paint|erase, -lbPart 부품id, -lbRot 0~7, -lbPointer x,y (포인터 고정), -lbClick (그 자리 클릭),
+    ///   -lbShot 파일.png (찍고 종료)
     /// </summary>
     public sealed class ViewerApp : MonoBehaviour
     {
         const string PartsResource = "Parts/parts_basic";
         const string SampleModelResource = "Models/sample_house";
+        const int NewBaseplateSize = 32;
 
         BrickRenderer? bricks;
+        GhostRenderer? ghosts;
         CameraRig? rig;
+        ViewerInput? input;
+        EditController? edit;
+        PartDb db = null!;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
@@ -35,26 +46,33 @@ namespace LEGOBuilder.App
             Debug.Log($"{AppInfo.Title} 시작");
             Application.targetFrameRate = 60;
 
-            var db = PartDb.FromJson(LoadText(PartsResource));
+            db = PartDb.FromJson(LoadText(PartsResource));
+            foreach (var w in db.Warnings) Debug.LogWarning($"부품 DB: {w}");
             var model = Arg("-lbStress") is { } stress && int.TryParse(stress, out var count)
                 ? StressModelUncapped(db, count)
-                : ModelLoader.Parse(LoadText(SampleModelResource), db);
-            foreach (var w in db.Warnings) Debug.LogWarning($"부품 DB: {w}");
-            foreach (var w in model.Warnings) Debug.LogWarning($"모델: {w}");
+                : LoadSample();
 
-            bricks = new BrickRenderer(LoadMaterial("Materials/Brick_Opaque"), LoadMaterial("Materials/Brick_Transparent"));
+            var transparent = LoadMaterial("Materials/Brick_Transparent");
+            bricks = new BrickRenderer(LoadMaterial("Materials/Brick_Opaque"), transparent);
             bricks.Load(model, db.Spec);
+            ghosts = new GhostRenderer(bricks, transparent);
 
             var cam = Camera.main != null ? Camera.main : new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>();
             rig = cam.gameObject.AddComponent<CameraRig>();
-            var bounds = MeshConvert.ToUnity(model.Bounds(db.Spec));
-            if (model.Baseplate is { } bp) bounds.Encapsulate(new Bounds(new Vector3((bp.W - 1) * 0.5f, 0f, (bp.D - 1) * 0.5f), new Vector3(bp.W, 0.4f, bp.D)));
-            rig.Init(bounds);
+            rig.Init(FitBounds(model));
 
+            var editor = new ModelEditor(model, db.Spec);
             var hud = gameObject.AddComponent<ViewerHud>();
-            hud.Init(rig, $"{AppInfo.Title} · {model.Name} · 블록 {model.Bricks.Count}개 · 부품 {db.Parts.Count}종" +
-                          (model.Warnings.Count > 0 ? $" · 경고 {model.Warnings.Count}" : ""));
-            gameObject.AddComponent<ViewerInput>().Init(rig, hud.Contains);
+            var panel = gameObject.AddComponent<EditPanel>();
+            input = gameObject.AddComponent<ViewerInput>();
+            input.Init(rig, p => hud.Contains(p) || panel.Contains(p));
+
+            edit = gameObject.AddComponent<EditController>();
+            var firstPart = db.TryGet("brick_2x4", out var p24) ? p24 : db.Parts.First();
+            Palette.TryResolve("red", out var red);
+            edit.Init(editor, cam, input, bricks, ghosts, firstPart, red);
+            panel.Init(edit, db.Parts, onNew: () => Replace(NewModel()), onSample: () => Replace(LoadSample()));
+            hud.Init(rig, () => Info(editor));
             SceneLighting.Setup(cam);
 
             ApplyCommandLine();
@@ -62,7 +80,52 @@ namespace LEGOBuilder.App
 
         void Update() => bricks?.Draw();
 
-        void OnDestroy() => bricks?.Dispose();
+        void OnDestroy()
+        {
+            ghosts?.Dispose();
+            bricks?.Dispose();
+        }
+
+        string Info(ModelEditor editor)
+        {
+            var m = editor.Model;
+            var status = edit != null && edit.Status.Length > 0 ? $" · {edit.Status}" : "";
+            var mode = edit == null ? "" : edit.Mode switch
+            {
+                EditMode.Place => $" · 놓기: {EditController.PartLabel(edit.CurrentPart)} {edit.CurrentColor.Name} {edit.Rotation * 45}° (R 회전)",
+                EditMode.Paint => $" · 칠하기: {edit.CurrentColor.Name}",
+                EditMode.Erase => " · 지우기",
+                _ => "",
+            };
+            return $"{AppInfo.Title} · {m.Name} · 블록 {m.Bricks.Count}개{mode}{status}";
+        }
+
+        BrickModel LoadSample()
+        {
+            var model = ModelLoader.Parse(LoadText(SampleModelResource), db);
+            foreach (var w in model.Warnings) Debug.LogWarning($"모델: {w}");
+            return model;
+        }
+
+        static BrickModel NewModel()
+        {
+            Palette.TryResolve("green", out var green);
+            return new BrickModel { Name = "새 모델", Baseplate = new Baseplate(NewBaseplateSize, NewBaseplateSize, green) };
+        }
+
+        /// <summary>새로 만들기 · 샘플 열기: 모델을 갈아 끼우고 카메라를 맞춤</summary>
+        void Replace(BrickModel model)
+        {
+            edit!.Editor.Load(model);
+            rig!.Init(FitBounds(model));
+        }
+
+        Bounds FitBounds(BrickModel model)
+        {
+            var bounds = MeshConvert.ToUnity(model.Bounds(db.Spec));
+            if (model.Baseplate is { } bp) bounds.Encapsulate(new Bounds(new Vector3((bp.W - 1) * 0.5f, 0f, (bp.D - 1) * 0.5f), new Vector3(bp.W, 0.4f, bp.D)));
+            return bounds;
+        }
 
         static readonly string[] Args = Environment.GetCommandLineArgs();
 
@@ -80,6 +143,8 @@ namespace LEGOBuilder.App
             return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null;
         }
 
+        static bool Flag(string name) => Array.IndexOf(Args, name) >= 0;
+
         void ApplyCommandLine()
         {
             if (Arg("-lbView") is { } view && Enum.TryParse<ViewPreset>(view, true, out var preset))
@@ -87,7 +152,13 @@ namespace LEGOBuilder.App
                 rig!.SetPreset(preset);
                 rig.SnapToGoal();
             }
-            if (Array.IndexOf(Args, "-lbOrtho") >= 0) rig!.ToggleProjection();
+            if (Flag("-lbOrtho")) rig!.ToggleProjection();
+            if (Arg("-lbMode") is { } mode && Enum.TryParse<EditMode>(mode, true, out var m)) edit!.Mode = m;
+            if (Arg("-lbPart") is { } partId && db.TryGet(partId, out var part)) edit!.CurrentPart = part;
+            if (Arg("-lbRot") is { } rot && int.TryParse(rot, out var r)) edit!.Rotate(r);
+            if (Arg("-lbPointer") is { } ptr && ptr.Split(',') is { Length: 2 } xy &&
+                float.TryParse(xy[0], out var px) && float.TryParse(xy[1], out var py))
+                input!.PointerOverride = new Vector2(px, py);
             if (Arg("-lbShot") is { } shot) StartCoroutine(ScreenshotAndQuit(shot));
         }
 
@@ -95,6 +166,11 @@ namespace LEGOBuilder.App
         {
             while (!UnityEngine.Rendering.SplashScreen.isFinished) yield return null; // 스플래시 페이드가 화면을 어둡게 덮음
             for (var i = 0; i < 10; i++) yield return null; // 그림자 · 조명이 자리 잡도록 몇 프레임
+            if (Flag("-lbClick") && input!.PointerOverride is { } click)
+            {
+                edit!.Click(click, ViewerInput.Button.Primary);
+                Debug.Log($"클릭 ({click.x}, {click.y}): {edit.Status}");
+            }
             // 평균 프레임 시간 (성능 확인용, targetFrameRate 60 이 상한)
             const int frames = 120;
             var start = Time.realtimeSinceStartup;
