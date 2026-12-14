@@ -105,8 +105,8 @@ public sealed class ModelEditor
     public BrickInstance? Recolor(BrickInstance b, LegoColor color)
     {
         var i = IndexOf(b);
-        if (i < 0 || b.Color == color) return null;
-        var nb = b with { Color = color };
+        if (i < 0 || (b.Color == color && b.Slots == null)) return null;
+        var nb = b with { Color = color, Slots = null };
         Do(new Change(i, b, nb));
         return nb;
     }

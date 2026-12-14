@@ -33,11 +33,13 @@ namespace LEGOBuilder.App.Edit
             this.edit = edit;
             this.colors = colors;
             (this.onNew, this.onSample, this.onOpen, this.onSave) = (onNew, onSample, onOpen, onSave);
-            var order = new[] { "brick", "plate", "tile" };
+            var order = new[] { "brick", "plate", "tile", "special" };
             groups = parts
+                .Where(p => p.Type != "placeholder")
                 .GroupBy(p => p.Type)
                 .OrderBy(g => Array.IndexOf(order, g.Key) is var i && i >= 0 ? i : 99)
-                .Select(g => (EditController.PartLabel(g.First()).Split(' ')[0], g.OrderBy(p => p.W).ThenBy(p => p.D).ToList()))
+                .Select(g => (g.Key == "special" ? "특수" : EditController.PartLabel(g.First()).Split(' ')[0],
+                    g.Key == "special" ? g.ToList() : g.OrderBy(p => p.W).ThenBy(p => p.D).ToList()))
                 .ToList();
         }
 

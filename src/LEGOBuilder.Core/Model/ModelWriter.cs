@@ -18,6 +18,8 @@ public static class ModelWriter
             ["version"] = ModelLoader.Version,
             ["name"] = model.Name,
         };
+        var packs = model.Bricks.Where(b => !b.IsPlaceholder && b.Part.Pack.Length > 0).Select(b => b.Part.Pack).Distinct().ToList();
+        if (packs.Count > 0) root["packs"] = new JArray(packs);
         if (model.Baseplate is { } bp)
             root["baseplate"] = new JObject { ["w"] = bp.W, ["d"] = bp.D, ["c"] = bp.Color.FileName };
         root["bricks"] = new JArray(model.Bricks.Select(Brick));
@@ -33,11 +35,15 @@ public static class ModelWriter
             ["y"] = b.Y,
             ["z"] = Coord(b.Z),
             ["r"] = Placement.Mod8(b.R),
-            ["c"] = b.Color.FileName,
+            ["c"] = b.Slots is { Count: > 0 } slots
+                ? new JObject(slots.Select(s => new JProperty(s.Key, s.Value.FileName)))
+                : b.Color.FileName,
         };
         // a: 표준 색 본래의 투명도 (trans_* = 128/255) 와 같으면 생략
         var own = b.Color.Code >= 0 && Palette.Current.TryGet(b.Color.Code, out var std) ? std.A : 1f;
         if (Math.Abs(b.Color.A - own) > 0.002f) o["a"] = Math.Round(b.Color.A, 3);
+        if (b.Joints is { Count: > 0 } joints)
+            o["j"] = new JObject(joints.Select(j => new JProperty(j.Key, Math.Round(j.Value, 2))));
         return o;
     }
 

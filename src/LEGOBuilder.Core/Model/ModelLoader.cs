@@ -23,6 +23,9 @@ public static class ModelLoader
         var version = (int?)root["version"] ?? 0;
         if (version > Version) warnings.Add($"version {version} 은 이 프로그램({Version})보다 새 형식");
 
+        foreach (var pack in (root["packs"] as JArray ?? new JArray()).Select(t => (string?)t))
+            if (pack != null && !db.Packs.Contains(pack)) warnings.Add($"팩 '{pack}' 이 없음 (그 팩의 부품은 자리표시)");
+
         var model = new BrickModel { Name = (string?)root["name"] ?? "", Baseplate = ReadBaseplate(root["baseplate"], warnings) };
         model.Warnings.AddRange(warnings);
 
@@ -44,7 +47,7 @@ public static class ModelLoader
         var w = (int?)o["w"] ?? 0;
         var d = (int?)o["d"] ?? 0;
         if (w <= 0 || d <= 0) { warnings.Add("baseplate 크기가 0"); return null; }
-        return new Baseplate(w, d, ReadColor(o["c"], 1f, "baseplate", warnings));
+        return new Baseplate(w, d, ReadColor(o["c"], 1f, "baseplate", warnings).Main);
     }
 
     static BrickInstance ReadBrick(JObject o, int index, PartDb db, List<string> warnings)
@@ -60,23 +63,42 @@ public static class ModelLoader
 
         var alpha = (float?)o["a"] ?? 1f;
         if (alpha <= 0f || alpha > 1f) { warnings.Add($"{where}: a={alpha} → 1"); alpha = 1f; }
-        var color = placeholder ? Palette.Fallback : ReadColor(o["c"], alpha, where, warnings);
+        var (color, slots) = placeholder ? (Palette.Fallback, null) : ReadColor(o["c"], alpha, where, warnings);
+        if (slots != null)
+            foreach (var slot in slots.Keys.Where(k => !part.ColorSlots.Contains(k)))
+                warnings.Add($"{where}: '{id}' 에 없는 색 슬롯 '{slot}'");
+
+        Dictionary<string, float>? joints = null;
+        if (o["j"] is JObject j)
+        {
+            joints = new Dictionary<string, float>(StringComparer.Ordinal);
+            foreach (var p in j.Properties())
+            {
+                if (part.Joints.FirstOrDefault(x => x.Id == p.Name) is not { } def) { warnings.Add($"{where}: 없는 관절 '{p.Name}'"); continue; }
+                joints[p.Name] = def.Clamp((float?)p.Value ?? def.Default);
+            }
+        }
 
         return new BrickInstance(part,
             (float?)o["x"] ?? 0f, (int?)o["y"] ?? 0, (float?)o["z"] ?? 0f, (int?)o["r"] ?? 0, color)
-        { IsPlaceholder = placeholder };
+        { IsPlaceholder = placeholder, Slots = slots, Joints = joints };
     }
 
-    /// <summary>"c": 색 이름 · 번호 · hex. 슬롯별 색 {"body":"red",…} 은 아직 첫 색만 씀 (M6)</summary>
-    static LegoColor ReadColor(JToken? token, float alpha, string where, List<string> warnings)
+    /// <summary>"c": 색 이름 · 번호 · hex, 또는 슬롯별 {"body":"red","tire":"black"} (대표 색 = body, 없으면 첫 슬롯)</summary>
+    static (LegoColor Main, Dictionary<string, LegoColor>? Slots) ReadColor(JToken? token, float alpha, string where, List<string> warnings)
     {
-        string? text = token switch
+        if (token is JObject obj)
         {
-            JValue v => v.ToString(),
-            JObject slots => slots.Properties().Select(p => p.Value.ToString()).FirstOrDefault(),
-            _ => null,
-        };
-        if (token is JObject) warnings.Add($"{where}: 슬롯별 색은 아직 첫 색만 사용");
+            var slots = new Dictionary<string, LegoColor>(StringComparer.Ordinal);
+            foreach (var p in obj.Properties()) slots[p.Name] = One(p.Value.ToString(), alpha, $"{where}.{p.Name}", warnings);
+            if (slots.Count == 0) return (Palette.Fallback, null);
+            return (slots.TryGetValue("body", out var body) ? body : slots.Values.First(), slots);
+        }
+        return (One(token is JValue v ? v.ToString() : null, alpha, where, warnings), null);
+    }
+
+    static LegoColor One(string? text, float alpha, string where, List<string> warnings)
+    {
         if (!Palette.TryResolve(text, out var color) && text != null) warnings.Add($"{where}: 모르는 색 '{text}'");
         return alpha < 1f ? color.WithAlpha(alpha) : color;
     }

@@ -1,0 +1,1162 @@
+{
+ "dbVersion": 2,
+ "pack": "special",
+ "requires": [
+  "basic"
+ ],
+ "note": "특수 부품 팩. 치수는 LDraw Parts Library에서 측정(스터드 1칸 = 20 LDU = 1.0). 메시는 meshes_special.json 참조. status: real = 실물 치수 확인, *-draft = 해당 항목만 임시값.",
+ "attribution": "Geometry derived from the LDraw Parts Library (ldraw.org). CC BY 4.0 / CCAL 2.0. LDraw is a trademark of the Estate of James Jessiman.",
+ "generators": {
+  "box_studs": "기본 직사각형 블록",
+  "box": "축 정렬 박스",
+  "cylinder": "원기둥",
+  "profile_extrude": "측면 윤곽(z,y) 압출 — 정면이 평평한 슬로프",
+  "composite": "도형 묶음",
+  "mesh": "meshes_special.json의 삼각형 메시"
+ },
+ "meshFile": "meshes_special.json",
+ "parts": [
+  {
+   "id": "slope45_1x2",
+   "pack": "special",
+   "type": "special",
+   "family": "slope",
+   "name": "Slope 45° 2 x 1",
+   "w": 1,
+   "d": 2,
+   "hPlates": 3,
+   "height": 1.2,
+   "geom": {
+    "gen": "profile_extrude",
+    "profile": [
+     [
+      -0.5,
+      0
+     ],
+     [
+      1.5,
+      0
+     ],
+     [
+      1.5,
+      1.2
+     ],
+     [
+      0.5,
+      1.2
+     ],
+     [
+      -0.5,
+      0.2
+     ]
+    ],
+    "profileAxes": [
+     "z",
+     "y"
+    ],
+    "xRange": [
+     -0.5,
+     0.5
+    ]
+   },
+   "studs": [
+    [
+     0,
+     1
+    ]
+   ],
+   "sockets": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "collision": [
+    {
+     "shape": "prism",
+     "profile": [
+      [
+       -0.5,
+       0
+      ],
+      [
+       1.5,
+       0
+      ],
+      [
+       1.5,
+       1.2
+      ],
+      [
+       0.5,
+       1.2
+      ],
+      [
+       -0.5,
+       0.2
+      ]
+     ],
+     "profileAxes": [
+      "z",
+      "y"
+     ],
+     "xRange": [
+      -0.5,
+      0.5
+     ]
+    }
+   ],
+   "colorSlots": [
+    "body"
+   ],
+   "ldraw": "3040b.dat",
+   "status": "real"
+  },
+  {
+   "id": "slope45_2x2",
+   "pack": "special",
+   "type": "special",
+   "family": "slope",
+   "name": "Slope 45° 2 x 2",
+   "w": 2,
+   "d": 2,
+   "hPlates": 3,
+   "height": 1.2,
+   "geom": {
+    "gen": "profile_extrude",
+    "profile": [
+     [
+      -0.5,
+      0
+     ],
+     [
+      1.5,
+      0
+     ],
+     [
+      1.5,
+      1.2
+     ],
+     [
+      0.5,
+      1.2
+     ],
+     [
+      -0.5,
+      0.2
+     ]
+    ],
+    "profileAxes": [
+     "z",
+     "y"
+    ],
+    "xRange": [
+     -0.5,
+     1.5
+    ]
+   },
+   "studs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "sockets": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "collision": [
+    {
+     "shape": "prism",
+     "profile": [
+      [
+       -0.5,
+       0
+      ],
+      [
+       1.5,
+       0
+      ],
+      [
+       1.5,
+       1.2
+      ],
+      [
+       0.5,
+       1.2
+      ],
+      [
+       -0.5,
+       0.2
+      ]
+     ],
+     "profileAxes": [
+      "z",
+      "y"
+     ],
+     "xRange": [
+      -0.5,
+      1.5
+     ]
+    }
+   ],
+   "colorSlots": [
+    "body"
+   ],
+   "ldraw": "3039.dat",
+   "status": "real"
+  },
+  {
+   "id": "slope45_3x2",
+   "pack": "special",
+   "type": "special",
+   "family": "slope",
+   "name": "Slope 45° 2 x 3",
+   "w": 3,
+   "d": 2,
+   "hPlates": 3,
+   "height": 1.2,
+   "geom": {
+    "gen": "profile_extrude",
+    "profile": [
+     [
+      -0.5,
+      0
+     ],
+     [
+      1.5,
+      0
+     ],
+     [
+      1.5,
+      1.2
+     ],
+     [
+      0.5,
+      1.2
+     ],
+     [
+      -0.5,
+      0.2
+     ]
+    ],
+    "profileAxes": [
+     "z",
+     "y"
+    ],
+    "xRange": [
+     -0.5,
+     2.5
+    ]
+   },
+   "studs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "sockets": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "collision": [
+    {
+     "shape": "prism",
+     "profile": [
+      [
+       -0.5,
+       0
+      ],
+      [
+       1.5,
+       0
+      ],
+      [
+       1.5,
+       1.2
+      ],
+      [
+       0.5,
+       1.2
+      ],
+      [
+       -0.5,
+       0.2
+      ]
+     ],
+     "profileAxes": [
+      "z",
+      "y"
+     ],
+     "xRange": [
+      -0.5,
+      2.5
+     ]
+    }
+   ],
+   "colorSlots": [
+    "body"
+   ],
+   "ldraw": "3038.dat",
+   "status": "real"
+  },
+  {
+   "id": "slope45_4x2",
+   "pack": "special",
+   "type": "special",
+   "family": "slope",
+   "name": "Slope 45° 2 x 4",
+   "w": 4,
+   "d": 2,
+   "hPlates": 3,
+   "height": 1.2,
+   "geom": {
+    "gen": "profile_extrude",
+    "profile": [
+     [
+      -0.5,
+      0
+     ],
+     [
+      1.5,
+      0
+     ],
+     [
+      1.5,
+      1.2
+     ],
+     [
+      0.5,
+      1.2
+     ],
+     [
+      -0.5,
+      0.2
+     ]
+    ],
+    "profileAxes": [
+     "z",
+     "y"
+    ],
+    "xRange": [
+     -0.5,
+     3.5
+    ]
+   },
+   "studs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "sockets": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "collision": [
+    {
+     "shape": "prism",
+     "profile": [
+      [
+       -0.5,
+       0
+      ],
+      [
+       1.5,
+       0
+      ],
+      [
+       1.5,
+       1.2
+      ],
+      [
+       0.5,
+       1.2
+      ],
+      [
+       -0.5,
+       0.2
+      ]
+     ],
+     "profileAxes": [
+      "z",
+      "y"
+     ],
+     "xRange": [
+      -0.5,
+      3.5
+     ]
+    }
+   ],
+   "colorSlots": [
+    "body"
+   ],
+   "ldraw": "3037.dat",
+   "status": "real"
+  },
+  {
+   "id": "slope33_2x3",
+   "pack": "special",
+   "type": "special",
+   "family": "slope",
+   "name": "Slope 33° 3 x 2",
+   "w": 2,
+   "d": 3,
+   "hPlates": 3,
+   "height": 1.2,
+   "geom": {
+    "gen": "profile_extrude",
+    "profile": [
+     [
+      -0.5,
+      0
+     ],
+     [
+      2.5,
+      0
+     ],
+     [
+      2.5,
+      1.2
+     ],
+     [
+      1.5,
+      1.2
+     ],
+     [
+      -0.1,
+      0.21
+     ],
+     [
+      -0.5,
+      0.21
+     ]
+    ],
+    "profileAxes": [
+     "z",
+     "y"
+    ],
+    "xRange": [
+     -0.5,
+     1.5
+    ]
+   },
+   "studs": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "sockets": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "collision": [
+    {
+     "shape": "prism",
+     "profile": [
+      [
+       -0.5,
+       0
+      ],
+      [
+       2.5,
+       0
+      ],
+      [
+       2.5,
+       1.2
+      ],
+      [
+       1.5,
+       1.2
+      ],
+      [
+       -0.1,
+       0.2
+      ],
+      [
+       -0.5,
+       0.2
+      ]
+     ],
+     "profileAxes": [
+      "z",
+      "y"
+     ],
+     "xRange": [
+      -0.5,
+      1.5
+     ]
+    }
+   ],
+   "colorSlots": [
+    "body"
+   ],
+   "ldraw": "3298.dat",
+   "status": "real"
+  },
+  {
+   "id": "invslope45_1x2",
+   "pack": "special",
+   "type": "special",
+   "family": "inverted_slope",
+   "name": "Slope Inverted 45° 2 x 1",
+   "w": 1,
+   "d": 2,
+   "hPlates": 3,
+   "height": 1.2,
+   "geom": {
+    "gen": "mesh",
+    "mesh": "invslope_3665a"
+   },
+   "studs": [
+    [
+     0,
+     1
+    ]
+   ],
+   "sockets": [
+    [
+     0,
+     1
+    ]
+   ],
+   "collision": [
+    {
+     "shape": "box",
+     "min": [
+      -0.5,
+      0.0,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      1.2,
+      1.5
+     ]
+    }
+   ],
+   "colorSlots": [
+    "body"
+   ],
+   "ldraw": "3665a.dat",
+   "status": "real",
+   "note": "윗면 앞쪽 절반은 열린 홈(LDraw 원형 그대로). 아랫면은 뒤쪽 한 줄만 평평"
+  },
+  {
+   "id": "invslope45_2x2",
+   "pack": "special",
+   "type": "special",
+   "family": "inverted_slope",
+   "name": "Slope Inverted 45° 2 x 2",
+   "w": 2,
+   "d": 2,
+   "hPlates": 3,
+   "height": 1.2,
+   "geom": {
+    "gen": "mesh",
+    "mesh": "invslope_3660a"
+   },
+   "studs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "sockets": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "collision": [
+    {
+     "shape": "box",
+     "min": [
+      -0.5,
+      0.0,
+      -0.5
+     ],
+     "max": [
+      1.5,
+      1.2,
+      1.5
+     ]
+    }
+   ],
+   "colorSlots": [
+    "body"
+   ],
+   "ldraw": "3660a.dat",
+   "status": "real",
+   "note": "윗면 앞쪽 절반은 열린 홈(LDraw 원형 그대로). 아랫면은 뒤쪽 한 줄만 평평"
+  },
+  {
+   "id": "hinge_brick_1x2",
+   "pack": "special",
+   "type": "special",
+   "family": "hinge",
+   "name": "Hinge Brick 1 x 2 (3937 base + 3938 top)",
+   "w": 2,
+   "d": 1,
+   "hPlates": 3,
+   "height": 1.2,
+   "bodies": [
+    {
+     "id": "base",
+     "geom": {
+      "gen": "mesh",
+      "mesh": "hinge_base_3937"
+     },
+     "studs": [],
+     "sockets": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "colorSlot": "base"
+    },
+    {
+     "id": "top",
+     "geom": {
+      "gen": "mesh",
+      "mesh": "hinge_top_3938"
+     },
+     "studs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "sockets": [],
+     "colorSlot": "top"
+    }
+   ],
+   "joints": [
+    {
+     "id": "swing",
+     "type": "revolute",
+     "parent": "base",
+     "child": "top",
+     "origin": [
+      0.5,
+      0.7,
+      0.0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "range": [
+      -90,
+      90
+     ],
+     "default": 0,
+     "note": "회전축 위치는 LDraw 원통 중심(길이 방향, 폭 중앙, 바닥에서 0.7)에서 측정. 가동 범위는 임시값 — 카탈로그에서 확인 후 조정"
+    }
+   ],
+   "collision": [
+    {
+     "shape": "box",
+     "min": [
+      -0.5,
+      0,
+      -0.5
+     ],
+     "max": [
+      1.5,
+      1.2,
+      0.5
+     ]
+    }
+   ],
+   "colorSlots": [
+    "base",
+    "top"
+   ],
+   "ldraw": "3937.dat+3938.dat",
+   "status": "real-geometry,range-draft"
+  },
+  {
+   "id": "turntable_2x2",
+   "pack": "special",
+   "type": "special",
+   "family": "turntable",
+   "name": "Turntable 2 x 2 Plate (3680 base + 3679 top)",
+   "w": 2,
+   "d": 2,
+   "hPlates": 1,
+   "height": 0.4,
+   "bodies": [
+    {
+     "id": "base",
+     "geom": {
+      "gen": "mesh",
+      "mesh": "turntable_base_3680"
+     },
+     "studs": [],
+     "sockets": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "colorSlot": "base"
+    },
+    {
+     "id": "top",
+     "geom": {
+      "gen": "mesh",
+      "mesh": "turntable_top_3679"
+     },
+     "studs": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "sockets": [],
+     "colorSlot": "top"
+    }
+   ],
+   "joints": [
+    {
+     "id": "spin",
+     "type": "continuous",
+     "parent": "base",
+     "child": "top",
+     "origin": [
+      0.5,
+      0.4,
+      0.5
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "default": 0
+    }
+   ],
+   "collision": [
+    {
+     "shape": "box",
+     "min": [
+      -0.5,
+      0,
+      -0.5
+     ],
+     "max": [
+      1.5,
+      0.4,
+      1.5
+     ]
+    }
+   ],
+   "colorSlots": [
+    "base",
+    "top"
+   ],
+   "ldraw": "3680.dat+3679.dat",
+   "status": "real"
+  },
+  {
+   "id": "wheelplate_2x2",
+   "pack": "special",
+   "type": "special",
+   "family": "wheel",
+   "name": "Plate 2 x 2 with 2 Wheel Pins + wheels (4600, 4624, 3641)",
+   "w": 2,
+   "d": 2,
+   "hPlates": 1,
+   "height": 0.4,
+   "bodies": [
+    {
+     "id": "holder",
+     "geom": {
+      "gen": "mesh",
+      "mesh": "wheelholder_4600"
+     },
+     "studs": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "sockets": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "colorSlot": "body"
+    },
+    {
+     "id": "wheel_left",
+     "meshes": [
+      {
+       "mesh": "rim_4624",
+       "slot": "hub",
+       "at": [
+        -1.0,
+        0.15,
+        0.5
+       ]
+      },
+      {
+       "mesh": "tyre_3641",
+       "slot": "tire",
+       "at": [
+        -1.0,
+        0.15,
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wheel_right",
+     "meshes": [
+      {
+       "mesh": "rim_4624",
+       "slot": "hub",
+       "at": [
+        2.0,
+        0.15,
+        0.5
+       ]
+      },
+      {
+       "mesh": "tyre_3641",
+       "slot": "tire",
+       "at": [
+        2.0,
+        0.15,
+        0.5
+       ]
+      }
+     ]
+    }
+   ],
+   "joints": [
+    {
+     "id": "left",
+     "type": "continuous",
+     "parent": "holder",
+     "child": "wheel_left",
+     "origin": [
+      -1.0,
+      0.15,
+      0.5
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "default": 0
+    },
+    {
+     "id": "right",
+     "type": "continuous",
+     "parent": "holder",
+     "child": "wheel_right",
+     "origin": [
+      2.0,
+      0.15,
+      0.5
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "default": 0
+    }
+   ],
+   "collision": [
+    {
+     "shape": "box",
+     "min": [
+      -0.5,
+      0,
+      -0.5
+     ],
+     "max": [
+      1.5,
+      0.4,
+      1.5
+     ]
+    },
+    {
+     "shape": "box",
+     "body": "wheel_left",
+     "min": [
+      -1.4,
+      -0.75,
+      -0.4
+     ],
+     "max": [
+      -0.6,
+      1.05,
+      1.4
+     ],
+     "ignoreForStacking": true
+    },
+    {
+     "shape": "box",
+     "body": "wheel_right",
+     "min": [
+      1.6,
+      -0.75,
+      -0.4
+     ],
+     "max": [
+      2.4,
+      1.05,
+      1.4
+     ],
+     "ignoreForStacking": true
+    }
+   ],
+   "colorSlots": [
+    "body",
+    "tire",
+    "hub"
+   ],
+   "ldraw": "4600.dat+4624.dat+3641.dat",
+   "status": "real-geometry,wheel-offset-draft",
+   "note": "바퀴 지름 1.8, 폭 0.8. 바퀴가 판 아래로 0.75 내려감. 바퀴 축 방향 위치는 임시(핀 길이 기준)"
+  },
+  {
+   "id": "flagpole_1x1_4h",
+   "pack": "special",
+   "type": "special",
+   "family": "pole",
+   "name": "Antenna 4H with Flat Top (flagpole)",
+   "w": 1,
+   "d": 1,
+   "hPlates": 12,
+   "height": 4.8,
+   "geom": {
+    "gen": "mesh",
+    "mesh": "antenna_3957b"
+   },
+   "studs": [],
+   "sockets": [
+    [
+     0,
+     0
+    ]
+   ],
+   "collision": [
+    {
+     "shape": "box",
+     "min": [
+      -0.4,
+      0,
+      -0.4
+     ],
+     "max": [
+      0.4,
+      4.8,
+      0.4
+     ]
+    }
+   ],
+   "colorSlots": [
+    "body"
+   ],
+   "ldraw": "3957b.dat",
+   "status": "real",
+   "note": "스터드 위에 꽂는 형태. 깃발(2335 Flag 2x2)은 후속 추가 가능"
+  }
+ ]
+}

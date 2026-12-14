@@ -171,7 +171,16 @@ namespace LEGOBuilder.App.Edit
         /// <summary>"brick_2x4" → "브릭 2×4"</summary>
         public static string PartLabel(PartDef p)
         {
-            var kind = p.Type switch { "brick" => "브릭", "plate" => "플레이트", "tile" => "타일", _ => p.Type };
+            var kind = p.Type switch
+            {
+                "brick" => "브릭", "plate" => "플레이트", "tile" => "타일",
+                _ => p.Family switch
+                {
+                    "slope" => p.Id.StartsWith("slope33") ? "슬로프33°" : "슬로프45°",
+                    "inverted_slope" => "역슬로프", "pole" => "깃발기둥", "hinge" => "힌지",
+                    "turntable" => "턴테이블", "wheel" => "바퀴", _ => p.Family.Length > 0 ? p.Family : p.Type,
+                },
+            };
             return $"{kind} {p.W}×{p.D}";
         }
 

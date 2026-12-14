@@ -16,6 +16,16 @@ public sealed record BrickInstance(PartDef Part, float X, int Y, float Z, int R,
     /// <summary>DB 에 없던 부품 (같은 크기 회색 자리표시)</summary>
     public bool IsPlaceholder { get; init; }
 
+    /// <summary>슬롯별 색 (계획서 6-3 ⑥, 바퀴 = body · tire · hub). null = 모든 슬롯이 Color</summary>
+    public IReadOnlyDictionary<string, LegoColor>? Slots { get; init; }
+
+    /// <summary>관절 각도 (도, 관절 id → 각도). null = 기본 자세 (M7)</summary>
+    public IReadOnlyDictionary<string, float>? Joints { get; init; }
+
+    public LegoColor SlotColor(string slot) => Slots != null && Slots.TryGetValue(slot, out var c) ? c : Color;
+
+    public float JointAngle(JointDef j) => j.Clamp(Joints != null && Joints.TryGetValue(j.Id, out var a) ? a : j.Default);
+
     public Vector3 Pivot(Spec spec) => Placement.PivotWorld(X, Y, Z, spec);
     public float AngleDeg => Placement.AngleDeg(R);
 

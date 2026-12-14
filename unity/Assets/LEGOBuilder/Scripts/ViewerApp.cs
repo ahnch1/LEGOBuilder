@@ -8,6 +8,7 @@ using LEGOBuilder.App.View;
 using LEGOBuilder.Core;
 using LEGOBuilder.Core.Colors;
 using LEGOBuilder.Core.Editing;
+using LEGOBuilder.Core.Geometry;
 using LEGOBuilder.Core.Model;
 using LEGOBuilder.Core.Parts;
 using LEGOBuilder.Core.View;
@@ -28,6 +29,8 @@ namespace LEGOBuilder.App
     {
         const string ColorsResource = "Colors/colors";
         const string PartsResource = "Parts/parts_basic";
+        const string SpecialPartsResource = "Parts/parts_special";
+        const string SpecialMeshesResource = "Parts/meshes_special";
         const string SampleModelResource = "Models/sample_house";
         const int NewBaseplateSize = 32;
 
@@ -55,13 +58,15 @@ namespace LEGOBuilder.App
 
             Palette.Install(ColorTable.FromJson(LoadText(ColorsResource)));
             Debug.Log($"색상표 {Palette.Current.All.Count}색 ({Palette.Current.Source})");
-            db = PartDb.FromJson(LoadText(PartsResource));
+            db = PartDb.FromJson(LoadText(PartsResource), LoadText(SpecialPartsResource));
             foreach (var w in db.Warnings) Debug.LogWarning($"부품 DB: {w}");
+            var meshes = MeshLibrary.FromJson(LoadText(SpecialMeshesResource));
+            Debug.Log($"부품 {db.Parts.Count}개 · 메시 {meshes.Names.Count}개");
             store = new ModelStore(System.IO.Path.Combine(Application.persistentDataPath, "Models"));
             var model = FirstModel();
 
             var transparent = LoadMaterial("Materials/Brick_Transparent");
-            bricks = new BrickRenderer(LoadMaterial("Materials/Brick_Opaque"), transparent);
+            bricks = new BrickRenderer(LoadMaterial("Materials/Brick_Opaque"), transparent, meshes);
             bricks.Load(model, db.Spec);
             ghosts = new GhostRenderer(bricks, transparent);
 

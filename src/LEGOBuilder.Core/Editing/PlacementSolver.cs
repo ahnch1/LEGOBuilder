@@ -33,7 +33,7 @@ public static class PlacementSolver
         var onBottom = hit.Normal.Y < -0.5f;
 
         Vector2 pivot;
-        if (hb != null && onTop && hb.R % 2 == 1 && hb.Part.Studs.Count > 0)
+        if (hb != null && onTop && hb.R % 2 == 1 && hb.Part.AllStuds.Any())
             pivot = NearestStud(hb, desired);
         else
             pivot = new Vector2(MathF.Round(desired.X), MathF.Round(desired.Y));
@@ -55,7 +55,7 @@ public static class PlacementSolver
         var best = new Vector2(b.X, b.Z);
         var bestD = float.PositiveInfinity;
         var pivot = new Vector3(b.X, 0f, b.Z);
-        foreach (var (i, j) in b.Part.Studs)
+        foreach (var (i, j) in b.Part.AllStuds)
         {
             var w = Placement.LocalToWorld(new Vector3(i, 0f, j), pivot, b.AngleDeg);
             var s = new Vector2(w.X, w.Z);

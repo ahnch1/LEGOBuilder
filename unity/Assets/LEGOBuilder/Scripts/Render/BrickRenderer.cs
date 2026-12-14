@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using LEGOBuilder.Core;
 using LEGOBuilder.Core.Colors;
 using LEGOBuilder.Core.Geometry;
@@ -12,8 +13,9 @@ using UnityEngine.Rendering;
 namespace LEGOBuilder.App.Render
 {
     /// <summary>
-    /// 모델 그리기: (부품, 색) 묶음마다 메시 1개 + 위치 행렬 목록 → Graphics.RenderMeshInstanced.
-    /// 메시는 부품마다 한 번만 만들고, 재질은 색마다 하나 (불투명 · 반투명 바탕 재질을 복제, 크롬 · 금속 · 펄 · 고무는 광택을 바꿈).
+    /// 모델 그리기: (부품 조각, 색) 묶음마다 메시 1개 + 위치 행렬 목록 → Graphics.RenderMeshInstanced.
+    /// 부품 = 조각 여러 개 (M6: 본체 · 색 슬롯 · 메시, Core 의 PartGeometry), 조각 행렬 = 블록 × 관절 자세 × 조각 위치.
+    /// 메시는 조각마다 한 번만 만들고, 재질은 색마다 하나 (불투명 · 반투명 바탕 재질을 복제, 크롬 · 금속 · 펄 · 고무는 광택을 바꿈).
     /// 반투명 (M3): 뒷면 먼저(큐 2999, 앞면 컬링) → 앞면(큐 3000), 묶음 안은 카메라에서 먼 것부터 그리도록 정렬, 그림자는 드리우지 않음.
     /// GameObject 를 만들지 않으므로 수천 개도 가볍다. 매 프레임 Draw() 를 불러야 보인다.
     /// </summary>
@@ -33,7 +35,8 @@ namespace LEGOBuilder.App.Render
         }
 
         readonly Material opaqueBase, transparentBase;
-        readonly Dictionary<string, Mesh> meshes = new Dictionary<string, Mesh>();
+        readonly Dictionary<string, List<(Mesh Mesh, PartPiece Piece)>> parts = new Dictionary<string, List<(Mesh, PartPiece)>>();
+        readonly MeshLibrary? meshLibrary;
         readonly Dictionary<string, Material> materials = new Dictionary<string, Material>();
         readonly List<Batch> batches = new List<Batch>();
         Mesh? baseplateMesh;
@@ -48,10 +51,11 @@ namespace LEGOBuilder.App.Render
         public bool ShowBaseplate { get; set; } = true;
         public int DrawCallsPerFrame { get; private set; }
 
-        public BrickRenderer(Material opaqueBase, Material transparentBase)
+        public BrickRenderer(Material opaqueBase, Material transparentBase, MeshLibrary? meshLibrary)
         {
             this.opaqueBase = opaqueBase;
             this.transparentBase = transparentBase;
+            this.meshLibrary = meshLibrary;
         }
 
         /// <summary>모델을 바꿔 끼움 (메시 · 재질 캐시는 유지). visible = 그릴 블록 (레이어 슬라이더)</summary>
@@ -62,27 +66,33 @@ namespace LEGOBuilder.App.Render
             foreach (var brick in model.Bricks)
             {
                 if (visible != null && !visible(brick)) continue;
-                var key = brick.Part.Id + "|" + ColorKey(brick.Color);
-                if (!byKey.TryGetValue(key, out var batch))
-                {
-                    batch = new Batch
-                    {
-                        Mesh = MeshFor(brick.Part, spec),
-                        Material = MaterialFor(brick.Color, back: false),
-                        BackMaterial = brick.Color.IsTransparent ? MaterialFor(brick.Color, back: true) : null,
-                        Transparent = brick.Color.IsTransparent,
-                        Radius = Mathf.Sqrt(brick.Part.W * brick.Part.W + brick.Part.D * brick.Part.D + brick.Part.Height * brick.Part.Height),
-                    };
-                    byKey.Add(key, batch);
-                    batches.Add(batch);
-                }
+                var part = brick.Part;
                 var pos = MeshConvert.ToUnity(brick.Pivot(spec));
                 var rot = Quaternion.Euler(0f, brick.AngleDeg, 0f);
-                batch.Matrices.Add(Matrix4x4.TRS(pos, rot, Vector3.one));
-                var center = pos + rot * new Vector3((brick.Part.W - 1) * 0.5f, brick.Part.Height * 0.5f, (brick.Part.D - 1) * 0.5f);
-                var size = Vector3.one * batch.Radius;
-                if (batch.Matrices.Count == 1) batch.Bounds = new Bounds(center, size);
-                else batch.Bounds.Encapsulate(new Bounds(center, size));
+                var brickMatrix = Matrix4x4.TRS(pos, rot, Vector3.one);
+                var center = pos + rot * new Vector3((part.W - 1) * 0.5f, part.Height * 0.5f, (part.D - 1) * 0.5f);
+                var size = Vector3.one * (Mathf.Sqrt(part.W * part.W + part.D * part.D + part.Height * part.Height) + (part.Bodies.Count > 0 ? 2f : 0f));
+                var index = 0;
+                foreach (var (mesh, local, slot) in Pieces(brick, spec))
+                {
+                    var color = brick.SlotColor(slot);
+                    var key = $"{part.Id}#{index++}|{ColorKey(color)}";
+                    if (!byKey.TryGetValue(key, out var batch))
+                    {
+                        batch = new Batch
+                        {
+                            Mesh = mesh,
+                            Material = MaterialFor(color, back: false),
+                            BackMaterial = color.IsTransparent ? MaterialFor(color, back: true) : null,
+                            Transparent = color.IsTransparent,
+                            Bounds = new Bounds(center, size),
+                        };
+                        byKey.Add(key, batch);
+                        batches.Add(batch);
+                    }
+                    batch.Matrices.Add(brickMatrix * local);
+                    batch.Bounds.Encapsulate(new Bounds(center, size));
+                }
             }
             sortedFrom = new Vector3(float.NaN, 0f, 0f);
             // 불투명을 먼저 (반투명은 큐 3000 이라 어차피 뒤에 그려지지만 목록도 맞춰 둠)
@@ -161,16 +171,28 @@ namespace LEGOBuilder.App.Render
             receiveShadows = true,
         };
 
-        /// <summary>부품 메시 (부품마다 한 번만 만듦, 고스트도 같이 씀)</summary>
-        public Mesh MeshFor(PartDef part, Spec spec)
+        /// <summary>
+        /// 블록의 조각들: 메시 · 블록 기준 행렬 (관절 자세 × 조각 위치) · 색 슬롯. 고스트도 같이 씀.
+        /// 메시는 부품마다 한 번만 만듦 (생성기 · 메시가 없으면 상자로 대신하고 경고 한 번).
+        /// </summary>
+        public IEnumerable<(Mesh Mesh, Matrix4x4 Local, string Slot)> Pieces(BrickInstance brick, Spec spec)
         {
-            var id = part.Id;
-            if (!meshes.TryGetValue(id, out var mesh))
+            var part = brick.Part;
+            if (!parts.TryGetValue(part.Id, out var list))
             {
-                mesh = MeshConvert.ToMesh(BoxStudsGenerator.ForPart(part, spec), id);
-                meshes.Add(id, mesh);
+                var warnings = new List<string>();
+                list = PartGeometry.Build(part, spec, meshLibrary, warnings)
+                    .Select((p, i) => (MeshConvert.ToMesh(p.Mesh, $"{part.Id}#{i}"), p)).ToList();
+                foreach (var w in warnings) Debug.LogWarning($"부품 메시: {w}");
+                parts.Add(part.Id, list);
             }
-            return mesh;
+            var pose = part.Joints.Count > 0 ? JointPose.BodyTransforms(part, brick.Joints) : null;
+            foreach (var (mesh, piece) in list)
+            {
+                var local = pose != null && pose.TryGetValue(piece.Body, out var body) ? MeshConvert.ToUnity(body) : Matrix4x4.identity;
+                if (piece.At != System.Numerics.Vector3.Zero) local *= Matrix4x4.Translate(MeshConvert.ToUnity(piece.At));
+                yield return (mesh, local, piece.Slot);
+            }
         }
 
         Material MaterialFor(LegoColor color, bool back)
@@ -208,10 +230,10 @@ namespace LEGOBuilder.App.Render
 
         public void Dispose()
         {
-            foreach (var m in meshes.Values) UnityEngine.Object.Destroy(m);
+            foreach (var list in parts.Values) foreach (var (m, _) in list) UnityEngine.Object.Destroy(m);
             foreach (var m in materials.Values) UnityEngine.Object.Destroy(m);
             if (baseplateMesh != null) UnityEngine.Object.Destroy(baseplateMesh);
-            meshes.Clear();
+            parts.Clear();
             materials.Clear();
             batches.Clear();
         }

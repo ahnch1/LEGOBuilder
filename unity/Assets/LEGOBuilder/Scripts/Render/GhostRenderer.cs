@@ -45,14 +45,13 @@ namespace LEGOBuilder.App.Render
 
         void Draw(Material m, BrickInstance brick, Spec spec, float scale)
         {
-            var mesh = bricks.MeshFor(brick.Part, spec);
             var rot = Quaternion.Euler(0f, brick.AngleDeg, 0f);
             var pivot = MeshConvert.ToUnity(brick.Pivot(spec));
             // 블록 가운데를 기준으로 키움 (피벗 기준이면 한쪽으로 밀림)
             var center = pivot + rot * new Vector3((brick.Part.W - 1) * 0.5f, brick.Part.Height * 0.5f, (brick.Part.D - 1) * 0.5f);
             var matrix = Matrix4x4.TRS(center, rot, Vector3.one * scale) * Matrix4x4.Translate(-(Quaternion.Inverse(rot) * (center - pivot)));
             var rp = new RenderParams(m) { shadowCastingMode = ShadowCastingMode.Off, receiveShadows = false };
-            Graphics.RenderMesh(rp, mesh, 0, matrix);
+            foreach (var (mesh, local, _) in bricks.Pieces(brick, spec)) Graphics.RenderMesh(rp, mesh, 0, matrix * local);
         }
 
         public void Dispose()

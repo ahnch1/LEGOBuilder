@@ -1,0 +1,153 @@
+using System.Globalization;
+using System.Numerics;
+
+namespace LEGOBuilder.Core.LDraw;
+
+/// <summary>LDraw 부품을 펼친 결과: 삼각형 (앱 좌표, 시계 방향 = 앞면) + 빼 둔 스터드 · 튜브 위치</summary>
+public sealed class LDrawMesh
+{
+    public List<Vector3> Vertices { get; } = new();
+    public List<(int A, int B, int C)> Faces { get; } = new();
+
+    /// <summary>stud*.dat 참조 (이름, 위치, 위 방향인지)</summary>
+    public List<(string File, Vector3 At, bool Up)> Studs { get; } = new();
+
+    /// <summary>BFC CERTIFY 가 없는 파일 (면 방향을 믿을 수 없음)</summary>
+    public List<string> Uncertified { get; } = new();
+    public List<string> Missing { get; } = new();
+}
+
+/// <summary>
+/// LDraw .dat 읽기 (계획서 6-4: ldraw_import 1~3 단계). 하위 파일(서브파트 · 프리미티브)을 재귀로 펼치고
+/// BFC(CERTIFY CCW/CW · INVERTNEXT · 음의 행렬식)를 반영해 삼각형 방향을 맞춤.
+/// 좌표: LDU ÷ 20, y 뒤집기 (LDraw 는 −y 가 위), 거울상이 되므로 삼각형 감김도 뒤집음 → 앱의 앞면 규약.
+/// stud*.dat 는 메시에서 빼고 위치만 기록 (스터드는 엔진이 그림, 폴리곤 절약).
+/// </summary>
+public sealed class LDrawPartReader
+{
+    const float Ldu = 20f;
+    readonly Func<string, string?> resolve;
+    readonly Dictionary<Vector3, int> vertexIndex = new();
+
+    /// <param name="resolve">파일 이름("s\3665s01.dat", "stud.dat" …) → 내용 (없으면 null)</param>
+    public LDrawPartReader(Func<string, string?> resolve) => this.resolve = resolve;
+
+    public LDrawMesh Read(string file)
+    {
+        var mesh = new LDrawMesh();
+        vertexIndex.Clear();
+        Walk(file, Matrix4x4.Identity, false, mesh, 0);
+        return mesh;
+    }
+
+    /// <summary>LDraw 라이브러리 폴더에서 찾기 (parts · p · parts/s · p/48 …, 대소문자 무시)</summary>
+    public static Func<string, string?> FolderResolver(string ldrawDir) => name =>
+    {
+        var rel = name.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
+        foreach (var dir in new[] { "parts", "p", "" })
+        {
+            var path = Path.Combine(ldrawDir, dir, rel);
+            if (File.Exists(path)) return File.ReadAllText(path);
+            var lower = Path.Combine(ldrawDir, dir, rel.ToLowerInvariant());
+            if (File.Exists(lower)) return File.ReadAllText(lower);
+        }
+        return null;
+    };
+
+    public static bool IsStud(string file)
+    {
+        var name = Path.GetFileName(file.Replace('\\', '/')).ToLowerInvariant();
+        return name.StartsWith("stud", StringComparison.Ordinal) && name.EndsWith(".dat", StringComparison.Ordinal);
+    }
+
+    void Walk(string file, Matrix4x4 m, bool inverted, LDrawMesh mesh, int depth)
+    {
+        if (depth > 32) return;
+        var text = resolve(file);
+        if (text == null) { mesh.Missing.Add(file); return; }
+
+        var certified = false;
+        var ccw = true;
+        var invertNext = false;
+        foreach (var raw in text.Split('\n'))
+        {
+            var t = raw.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+            if (t.Length == 0) continue;
+            switch (t[0])
+            {
+                case "0":
+                    if (t.Length >= 2 && t[1] == "BFC")
+                        foreach (var word in t.Skip(2))
+                            switch (word)
+                            {
+                                case "CERTIFY": certified = true; break;
+                                case "CW": ccw = false; break;
+                                case "CCW": ccw = true; break;
+                                case "INVERTNEXT": invertNext = true; break;
+                            }
+                    break;
+                case "1" when t.Length >= 15:
+                    var f = t.Skip(2).Take(12).Select(Num).ToArray();
+                    // LDraw: p' = [a b c; d e f; g h i]·p + (x y z) → 행 벡터 행렬
+                    var local = new Matrix4x4(f[3], f[6], f[9], 0, f[4], f[7], f[10], 0, f[5], f[8], f[11], 0, f[0], f[1], f[2], 1);
+                    var world = local * m;
+                    var sub = string.Join(" ", t.Skip(14));
+                    var inv = inverted ^ invertNext ^ (local.GetDeterminant() < 0);
+                    invertNext = false;
+                    if (IsStud(sub))
+                    {
+                        var at = Vector3.Transform(Vector3.Zero, world);
+                        var up = Vector3.TransformNormal(-Vector3.UnitY, world).Y < 0; // LDraw −y = 위
+                        mesh.Studs.Add((sub, Convert(at), up));
+                    }
+                    else Walk(sub, world, inv, mesh, depth + 1);
+                    break;
+                case "3" when t.Length >= 11:
+                    Face(mesh, m, t, 3, certified, ccw, inverted);
+                    invertNext = false;
+                    break;
+                case "4" when t.Length >= 14:
+                    Face(mesh, m, t, 4, certified, ccw, inverted);
+                    invertNext = false;
+                    break;
+            }
+        }
+        if (!certified) mesh.Uncertified.Add(file);
+    }
+
+    void Face(LDrawMesh mesh, Matrix4x4 m, string[] t, int n, bool certified, bool ccw, bool inverted)
+    {
+        var p = new int[n];
+        for (var k = 0; k < n; k++)
+        {
+            var v = new Vector3(Num(t[2 + 3 * k]), Num(t[3 + 3 * k]), Num(t[4 + 3 * k]));
+            p[k] = Vertex(mesh, Convert(Vector3.Transform(v, m)));
+        }
+        // LDraw 도 좌수계(−y 위, +z 앞)라 y 만 뒤집으면 거울상 → 감김을 한 번 뒤집어야 앱의 앞면 (cross(b−a, c−a) 바깥)
+        var flip = !((certified && !ccw) ^ inverted);
+        Add(mesh, p[0], p[1], p[2], flip);
+        if (n == 4) Add(mesh, p[0], p[2], p[3], flip);
+    }
+
+    static void Add(LDrawMesh mesh, int a, int b, int c, bool flip)
+    {
+        if (a == b || b == c || a == c) return;
+        mesh.Faces.Add(flip ? (a, c, b) : (a, b, c));
+    }
+
+    int Vertex(LDrawMesh mesh, Vector3 v)
+    {
+        var key = new Vector3(MathF.Round(v.X, 4), MathF.Round(v.Y, 4), MathF.Round(v.Z, 4));
+        if (!vertexIndex.TryGetValue(key, out var i))
+        {
+            i = mesh.Vertices.Count;
+            mesh.Vertices.Add(key);
+            vertexIndex[key] = i;
+        }
+        return i;
+    }
+
+    static Vector3 Convert(Vector3 ldu) => new(ldu.X / Ldu, -ldu.Y / Ldu, ldu.Z / Ldu);
+
+    static float Num(string s) => float.Parse(s, NumberStyles.Float, CultureInfo.InvariantCulture);
+}
