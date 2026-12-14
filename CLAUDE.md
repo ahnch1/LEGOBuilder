@@ -35,7 +35,9 @@
 - Unity 명령줄 (편집기가 열려 있지 않을 때): "C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe" -batchmode -quit -nographics -projectPath unity -executeMethod LEGOBuilder.App.EditorTools.BuildMenu.BuildWindows -logFile <로그>
   - 확인: Builds/Windows/LEGOBuilder.exe -batchmode -nographics -logFile <로그> → 로그에 "LEGOBuilder v0.1 시작"
 - Unity Hub 4 는 MSIX 앱 (C:\Program Files\WindowsApps), 명령줄로 에디터 목록을 못 봄 → 에디터 경로는 위 기본 경로
-- Android: 에디터에 Android Build Support 모듈 필요 (Hub › 설치 › 톱니바퀴 › 모듈 추가)
+- Android: 에디터의 Android Build Support (OpenJDK · SDK & NDK 포함, Unity 내장 것을 씀). 명령줄은 위와 같고 -buildTarget Android -executeMethod ...BuildMenu.BuildAndroid → Builds/Android/LEGOBuilder.apk
+  - 기기 설치: Unity 내장 adb (Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe) install -r unity\Builds\Android\LEGOBuilder.apk
+  - 빌드 중 unity/.utmp/ 임시 폴더가 생김 (저장소에 넣지 않음)
 
 ## 주의
 
