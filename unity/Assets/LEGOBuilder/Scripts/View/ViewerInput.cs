@@ -14,6 +14,7 @@ namespace LEGOBuilder.App.View
     ///   터치:   한 손가락 = 회전, 두 손가락 = 이동 + 벌리기/오므리기 확대
     ///   키:     1~7 = 시점(등각 · 정면 · 후면 · 좌 · 우 · 상 · 하), F = 전체 보기, P = 원근/직교
     /// 조금만 움직이고 뗀 것은 끌기가 아니라 클릭(탭) → Clicked (편집에 씀).
+    /// 상자 끌기 (M8 박스 선택): BoxMode 가 참이면 왼쪽 끌기 · 한 손가락 끌기는 회전 대신 BoxDrag (시작, 지금) → 뗄 때 BoxDone.
     /// 화면 버튼(HUD) 위에서 시작한 누름은 카메라 · 클릭에 주지 않음.
     /// </summary>
     public sealed class ViewerInput : MonoBehaviour
@@ -22,6 +23,13 @@ namespace LEGOBuilder.App.View
 
         /// <summary>클릭 · 탭 (화면 좌표, 아래가 0)</summary>
         public event Action<Vector2, Button>? Clicked;
+
+        /// <summary>상자 끌기 중 (시작, 지금 위치) · 끝 (시작, 끝). 화면 좌표, 아래가 0</summary>
+        public event Action<Vector2, Vector2>? BoxDrag, BoxDone;
+
+        /// <summary>참이면 왼쪽 끌기 = 상자 (선택 모드)</summary>
+        public Func<bool> BoxMode { get; set; } = () => false;
+        bool boxing;
 
         CameraRig rig = null!;
         Func<Vector2, bool> isOverUi = _ => false;
@@ -79,12 +87,22 @@ namespace LEGOBuilder.App.View
             if (anyHeld && pressAllowed && !dragging && (pos - pressPos).magnitude > DragThreshold) dragging = true;
 
             var delta = mouse.delta.ReadValue();
-            if (pressAllowed && dragging && delta != Vector2.zero)
+            if (pressAllowed && dragging && mouse.leftButton.isPressed && (boxing || BoxMode()))
+            {
+                boxing = true;
+                BoxDrag?.Invoke(pressPos, pos);
+            }
+            else if (pressAllowed && dragging && delta != Vector2.zero)
             {
                 if (mouse.leftButton.isPressed) rig.Orbit(delta);
                 else if (mouse.rightButton.isPressed || mouse.middleButton.isPressed) rig.Pan(delta);
             }
 
+            if (boxing && mouse.leftButton.wasReleasedThisFrame)
+            {
+                boxing = false;
+                BoxDone?.Invoke(pressPos, pos);
+            }
             if (pressAllowed && !dragging)
             {
                 if (mouse.leftButton.wasReleasedThisFrame) Clicked?.Invoke(pos, Button.Primary);
@@ -118,11 +136,15 @@ namespace LEGOBuilder.App.View
                 {
                     // 모두 뗌: 거의 안 움직였으면 탭
                     if (tapCandidate && !dragging) Clicked?.Invoke(pressPos, Button.Primary);
+                    if (boxing) BoxDone?.Invoke(pressPos, Pointer ?? pressPos);
+                    boxing = false;
                     tapCandidate = false;
                 }
                 if (count >= 2)
                 {
                     tapCandidate = false; // 두 손가락이 되면 탭 아님
+                    if (boxing) BoxDrag?.Invoke(pressPos, pressPos); // 상자 취소 (빈 상자)
+                    boxing = false;
                     lastCentroid = (touches[0].screenPosition + touches[1].screenPosition) * 0.5f;
                     lastPinch = Vector2.Distance(touches[0].screenPosition, touches[1].screenPosition);
                 }
@@ -136,7 +158,12 @@ namespace LEGOBuilder.App.View
                 var p = touches[0].screenPosition;
                 Pointer = p;
                 if (!dragging && (p - pressPos).magnitude > DragThreshold) dragging = true;
-                if (dragging) rig.Orbit(touches[0].delta);
+                if (dragging && (boxing || BoxMode()) && lastTouchCount == 1)
+                {
+                    boxing = true;
+                    BoxDrag?.Invoke(pressPos, p);
+                }
+                else if (dragging) rig.Orbit(touches[0].delta);
                 return;
             }
             var centroid = (touches[0].screenPosition + touches[1].screenPosition) * 0.5f;

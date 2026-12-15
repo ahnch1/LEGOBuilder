@@ -36,6 +36,16 @@ namespace LEGOBuilder.App
 
         static bool Flag(string name) => Array.IndexOf(Args, name) >= 0;
 
+        /// <summary>"1,2,-3" → 정수 배열 (없거나 틀리면 null)</summary>
+        static int[]? Ints(string name)
+        {
+            if (Arg(name) is not { } v) return null;
+            var parts = v.Split(',');
+            var result = new int[parts.Length];
+            for (var i = 0; i < parts.Length; i++) if (!int.TryParse(parts[i], out result[i])) return null;
+            return result;
+        }
+
         void ApplyCommandLine()
         {
             if (Arg("-lbImport") is { } import) exchange!.Import(import);
@@ -64,6 +74,7 @@ namespace LEGOBuilder.App
                 view!.SetTurntableSpeed(speed);
                 view.SetTurntable(true);
             }
+            if (Arg("-lbFree") is { } free) AppSettings.SetFreePlacement(free != "off", save: false); // 저장된 설정은 그대로
             if (Arg("-lbLayer") is { } layer && int.TryParse(layer, out var lim)) edit!.Editor.LayerLimit = lim;
             if (Arg("-lbShot") is { } shot) StartCoroutine(ScreenshotAndQuit(shot));
         }
@@ -84,6 +95,15 @@ namespace LEGOBuilder.App
                 if (kv.Length == 2 && float.TryParse(kv[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var deg))
                     edit!.SetJoint(kv[0], deg, false);
                 Debug.Log($"관절 {pair}: {edit!.Status}");
+            }
+            // M8 박스 선택: -lbBox x0,y0,x1,y1 (화면 좌표, 선택 모드) → -lbMove dx,dy,dz (스터드 · 플레이트) · -lbDeleteSel
+            if (Ints("-lbBox") is { Length: 4 } box)
+            {
+                var sel = GetComponent<SelectionTool>();
+                sel.SelectBox(new Vector2(box[0], box[1]), new Vector2(box[2], box[3]), false);
+                Debug.Log($"상자 선택: {sel.Selected.Count}개");
+                if (Ints("-lbMove") is { Length: 3 } mv) { sel.Move(mv[0], mv[1], mv[2]); Debug.Log($"옮기기: {edit!.Status}"); }
+                if (Flag("-lbDeleteSel")) { sel.Delete(); Debug.Log($"지우기: {edit!.Status}"); }
             }
             foreach (var ex in (Arg("-lbExport") ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
             {
@@ -113,7 +133,7 @@ namespace LEGOBuilder.App
             var ms = (Time.realtimeSinceStartup - start) * 1000f / frames;
             yield return new WaitForEndOfFrame();
             ScreenCapture.CaptureScreenshot(path);
-            Debug.Log($"스크린샷 {path} · 블록 {bricks?.BrickCount} · 그리기 호출 {bricks?.DrawCallsPerFrame} · 프레임 {ms:F1}ms ({1000f / ms:F0}fps)");
+            Debug.Log($"스크린샷 {path} · 블록 {bricks?.BrickCount} · 가린 스터드 {bricks?.HiddenStuds} · 그리기 호출 {bricks?.DrawCallsPerFrame} · 프레임 {ms:F1}ms ({1000f / ms:F0}fps)");
             yield return new WaitForSecondsRealtime(1f);
             Application.Quit();
         }

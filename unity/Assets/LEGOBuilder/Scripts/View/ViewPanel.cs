@@ -8,7 +8,8 @@ namespace LEGOBuilder.App.View
 {
     /// <summary>
     /// 보기 설정 창 (M5, 임시 IMGUI): 화면 버튼 "설정" 으로 열고 닫음.
-    /// 조명 프리셋 · 해 방향/높이/세기 · 그림자 품질 · 바닥판 · 턴테이블 속도.
+    /// 조명 프리셋 · 해 방향/높이/세기 · 그림자 품질 · 바닥판 · 턴테이블 속도 · 바퀴 돌리기,
+    /// 편집: 자유 모드 (공중에 뜬 블록 허용), PC: 창 크기 프리셋 · 전체 화면 (AppSettings 에 남음).
     /// </summary>
     public sealed class ViewPanel : MonoBehaviour
     {
@@ -17,7 +18,7 @@ namespace LEGOBuilder.App.View
 
         ViewOptions options = null!;
         Rect area;
-        GUIStyle? button, selected, label;
+        GUIStyle? button, selected, label, small, smallSelected;
         float scale = 1f;
 
         public bool IsOpen { get; set; }
@@ -38,10 +39,12 @@ namespace LEGOBuilder.App.View
             button ??= new GUIStyle(GUI.skin.button) { fontSize = 13, normal = { textColor = Color.white }, hover = { textColor = Color.white } };
             selected ??= new GUIStyle(button) { fontStyle = FontStyle.Bold, normal = { textColor = new Color(1f, 0.85f, 0.2f) }, hover = { textColor = new Color(1f, 0.85f, 0.2f) } };
             label ??= new GUIStyle(GUI.skin.label) { fontSize = 13, normal = { textColor = Color.white } };
+            small ??= new GUIStyle(button) { fontSize = 11, padding = new RectOffset(2, 2, 2, 2) };
+            smallSelected ??= new GUIStyle(selected) { fontSize = 11, padding = new RectOffset(2, 2, 2, 2) };
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 
             var sw = Screen.width / scale;
-            area = new Rect(Mathf.Max(8f, sw - W - 70f), 44f, W, 320f);
+            area = new Rect(Mathf.Max(8f, sw - W - 70f), 44f, W, AppSettings.HasWindow ? 410f : 350f);
             GUI.Box(area, GUIContent.none);
             GUI.Box(area, GUIContent.none);
             var y = area.y + 8f;
@@ -75,10 +78,30 @@ namespace LEGOBuilder.App.View
             if (GUI.Button(new Rect(x0 + 70f, y, 80f, RowH - 4f), options.JointMotion ? "켬" : "끔", options.JointMotion ? selected : button)) options.JointMotion = !options.JointMotion;
             y += RowH;
 
+            Label(x0, y, "자유 모드");
+            var free = AppSettings.FreePlacement;
+            if (GUI.Button(new Rect(x0 + 70f, y, 80f, RowH - 4f), free ? "켬" : "끔", free ? selected : button)) AppSettings.FreePlacement = !free;
+            GUI.Label(new Rect(x0 + 156f, y + 4f, inner - 156f, 22f), free ? "공중에도 놓기" : "받침 있어야 놓기", label);
+            y += RowH;
+
+            if (AppSettings.HasWindow)
+            {
+                Label(x0, y, "창 크기 (F11 전체 화면)");
+                y += RowH - 6f;
+                var sizes = AppSettings.WindowSizes;
+                var bw = (inner - sizes.Length * 3f) / (sizes.Length + 1);
+                for (var i = 0; i < sizes.Length; i++)
+                    if (GUI.Button(new Rect(x0 + i * (bw + 3f), y, bw, RowH - 4f), $"{sizes[i].x}×{sizes[i].y}", AppSettings.IsWindowSize(sizes[i]) ? smallSelected : small))
+                        AppSettings.SetWindow(sizes[i]);
+                if (GUI.Button(new Rect(x0 + sizes.Length * (bw + 3f), y, bw, RowH - 4f), "전체 화면", AppSettings.Fullscreen ? smallSelected : small))
+                    AppSettings.ToggleFullscreen();
+                y += RowH;
+            }
+
             if (GUI.Button(new Rect(x0, y + 4f, inner, RowH - 4f), "닫기", button)) IsOpen = false;
         }
 
-        void Label(float x, float y, string text) => GUI.Label(new Rect(x, y + 4f, 80f, 22f), text, label);
+        void Label(float x, float y, string text) => GUI.Label(new Rect(x, y + 4f, Mathf.Max(80f, text.Length * 12f), 22f), text, label);
 
         float Slider(float x, ref float y, string text, float value, float min, float max)
         {

@@ -12,13 +12,14 @@ using UnityEngine.InputSystem;
 
 namespace LEGOBuilder.App.Edit
 {
-    public enum EditMode { View, Place, Paint, Erase, Joint }
+    public enum EditMode { View, Place, Paint, Erase, Joint, Select }
 
     /// <summary>
     /// 직접 쌓기 (계획서 M2): 포인터 → 레이캐스트 → 고스트, 클릭으로 놓기 · 칠하기 · 지우기.
     ///   키: B 놓기, C 칠하기, X 지우기, V · Esc 보기, R / Shift+R 회전(45°), Delete 가리킨 블록 지우기,
     ///   Ctrl+Z 되돌리기, Ctrl+Y · Ctrl+Shift+Z 다시 하기, Ctrl+S 저장, PageDown / PageUp 레이어 (M4)
     ///   Ctrl+C 가리킨 블록 복사 (부품 · 색 · 회전 · 부위 색 · 관절 각도) → 놓기 모드, Ctrl+V 복사한 블록 놓기 모드로 (M8)
+    ///   S 선택 (M8 박스 선택: SelectionTool), 자유 모드를 끄면 공중에 뜬 자리는 고스트가 빨강
     ///   J 관절 (M7: 클릭한 관절 부품을 골라 JointPanel 에서 각도 · 슬롯 색)
     ///   마우스 오른쪽 클릭(끌지 않고) = 가리킨 블록 지우기 (보기 모드 빼고)
     /// 판정 · 모델 변경은 Core 의 ModelEditor 가 하고, 여기서는 입력과 그리기만.
@@ -119,15 +120,16 @@ namespace LEGOBuilder.App.Edit
             if (kb.cKey.wasPressedThisFrame) Mode = EditMode.Paint;
             if (kb.xKey.wasPressedThisFrame) Mode = EditMode.Erase;
             if (kb.jKey.wasPressedThisFrame) Mode = EditMode.Joint;
+            if (kb.sKey.wasPressedThisFrame) Mode = EditMode.Select;
             if (kb.vKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame) Mode = EditMode.View;
             if (kb.rKey.wasPressedThisFrame) Rotate(kb.shiftKey.isPressed ? -1 : 1);
-            if (kb.deleteKey.wasPressedThisFrame && hover?.Brick is { } b) Erase(b);
+            if (kb.deleteKey.wasPressedThisFrame && Mode != EditMode.Select && hover?.Brick is { } b) Erase(b);
         }
 
         /// <summary>클릭 · 탭 처리 (명령줄 -lbClick 도 이것을 부름)</summary>
         public void Click(Vector2 screenPos, ViewerInput.Button button)
         {
-            if (Mode == EditMode.View || !Ui.EditVisible || !TryHit(screenPos, out var hit)) return;
+            if (Mode == EditMode.View || Mode == EditMode.Select || !Ui.EditVisible || !TryHit(screenPos, out var hit)) return;
             if (button == ViewerInput.Button.Secondary)
             {
                 if (hit.Brick != null) Erase(hit.Brick);
@@ -141,6 +143,7 @@ namespace LEGOBuilder.App.Edit
                     if (placed) Recent.Use(CurrentColor);
                     Status = placed ? $"놓음: {Label(c.Brick)}"
                         : c.Brick.Y < 0 ? "바닥 아래에는 놓을 수 없음"
+                        : c.Floating ? "받침이 없어 놓을 수 없음 (설정에서 자유 모드를 켜면 공중에 놓을 수 있음)"
                         : $"겹쳐서 놓을 수 없음{(c.Blocker != null ? $" ({Label(c.Blocker)})" : "")}";
                     break;
                 case EditMode.Paint:
@@ -214,7 +217,9 @@ namespace LEGOBuilder.App.Edit
             if (editor.Remove(b)) Status = $"지움: {Label(b)}";
         }
 
-        bool TryHit(Vector2 screenPos, out RayHit hit)
+        public void SetStatus(string text) => Status = text;
+
+        public bool TryHit(Vector2 screenPos, out RayHit hit)
         {
             var ray = cam.ScreenPointToRay(screenPos);
             return editor.Raycast(MeshConvert.ToCore(ray.origin), MeshConvert.ToCore(ray.direction), out hit);

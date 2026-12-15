@@ -8,14 +8,14 @@ using UnityEngine;
 namespace LEGOBuilder.App.Edit
 {
     /// <summary>
-    /// 편집 패널 (M2 임시: IMGUI). 모드(보기 · 놓기 · 칠하기 · 지우기) · 회전, 둘째 줄 새로 · 샘플 · 열기 · 저장 · 되돌리기 · 다시 하기 (M4),
+    /// 편집 패널 (M2 임시: IMGUI). 모드(보기 · 놓기 · 칠하기 · 지우기 · 관절 · 선택) · 회전, 둘째 줄 새로 · 샘플 · 열기 · 저장 · 되돌리기 · 다시 하기 (M4),
     /// 오른쪽 레이어 슬라이더 (M4: 아래로 내리면 위층을 숨김),
     /// 왼쪽 부품 목록(종류별). 색 팔레트는 ColorPanel. 정식 UI 는 나중에 UI Toolkit 으로.
     /// </summary>
     public sealed class EditPanel : MonoBehaviour
     {
         static readonly (EditMode Mode, string Label)[] Modes =
-            { (EditMode.View, "보기 V"), (EditMode.Place, "놓기 B"), (EditMode.Paint, "칠하기 C"), (EditMode.Erase, "지우기 X"), (EditMode.Joint, "관절 J") };
+            { (EditMode.View, "보기 V"), (EditMode.Place, "놓기 B"), (EditMode.Paint, "칠하기 C"), (EditMode.Erase, "지우기 X"), (EditMode.Joint, "관절 J"), (EditMode.Select, "선택 S") };
 
         const float Top = 80f, Gap = 4f, H = 32f, ListW = 150f;
 

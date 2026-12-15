@@ -6,8 +6,8 @@ using LEGOBuilder.Core.Rules;
 
 namespace LEGOBuilder.Core.Editing;
 
-/// <summary>놓으려는 블록 (고스트). Valid 가 아니면 Blocker 와 부딪히거나 바닥 아래</summary>
-public sealed record PlacementCandidate(BrickInstance Brick, bool Valid, BrickInstance? Blocker);
+/// <summary>놓으려는 블록 (고스트). Valid 가 아니면 Blocker 와 부딪히거나 바닥 아래, 또는 Floating (자유 모드를 끄고 받침 없음)</summary>
+public sealed record PlacementCandidate(BrickInstance Brick, bool Valid, BrickInstance? Blocker, bool Floating = false);
 
 /// <summary>
 /// 레이캐스트 결과 → 놓을 자리 (계획서 4.1 격자 스냅).

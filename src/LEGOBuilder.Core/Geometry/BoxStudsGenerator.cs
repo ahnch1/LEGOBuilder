@@ -23,6 +23,15 @@ public static class BoxStudsGenerator
         return mesh;
     }
 
+    /// <summary>스터드 없는 본체만 (가려진 스터드 제거용: 보이는 스터드는 <see cref="Stud"/> 를 따로 그림)</summary>
+    public static MeshData Body(PartDef part, Spec spec)
+    {
+        var mesh = new MeshData();
+        var inset = spec.RenderInset;
+        AddBox(mesh, new Vector3(-0.5f + inset, 0f, -0.5f + inset), new Vector3(part.W - 0.5f - inset, part.Height, part.D - 0.5f - inset));
+        return mesh;
+    }
+
     /// <summary>바닥판: W×D 모든 칸에 스터드, 윗면이 y = 0 (본체는 y∈[−BaseplateH, 0])</summary>
     public static MeshData Baseplate(int w, int d, Spec spec, int segments = DefaultSegments)
     {

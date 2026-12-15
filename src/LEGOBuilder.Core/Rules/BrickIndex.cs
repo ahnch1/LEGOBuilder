@@ -151,7 +151,8 @@ public sealed class BrickIndex
 
     static int Cell(float v) => (int)MathF.Floor(v + 0.5f);
 
-    sealed class ReferenceComparer : IEqualityComparer<BrickInstance>
+    /// <summary>블록을 값이 아니라 참조로 구분 (값이 같은 record 도 다른 블록)</summary>
+    public sealed class ReferenceComparer : IEqualityComparer<BrickInstance>
     {
         public static readonly ReferenceComparer Instance = new();
         public bool Equals(BrickInstance? a, BrickInstance? b) => ReferenceEquals(a, b);

@@ -57,6 +57,7 @@ namespace LEGOBuilder.App
         {
             Debug.Log($"{AppInfo.Title} 시작");
             Application.targetFrameRate = 60;
+            AppSettings.ApplyStartup(Environment.GetCommandLineArgs().Any(a => a.StartsWith("-screen-", StringComparison.OrdinalIgnoreCase)));
 
             Palette.Install(ColorTable.FromJson(LoadText(ColorsResource)));
             Debug.Log($"색상표 {Palette.Current.All.Count}색 ({Palette.Current.Source})");
@@ -84,8 +85,9 @@ namespace LEGOBuilder.App
             exchange = gameObject.AddComponent<ExchangePanel>();
             var viewPanel = gameObject.AddComponent<ViewPanel>();
             var jointPanel = gameObject.AddComponent<JointPanel>();
+            var selection = gameObject.AddComponent<SelectionTool>();
             input = gameObject.AddComponent<ViewerInput>();
-            input.Init(rig, p => files.Contains(p) || exchange.Contains(p) || hud.Contains(p) || viewPanel.Contains(p) || panel.Contains(p) || colors.Contains(p) || jointPanel.Contains(p));
+            input.Init(rig, p => files.Contains(p) || exchange.Contains(p) || hud.Contains(p) || viewPanel.Contains(p) || panel.Contains(p) || colors.Contains(p) || jointPanel.Contains(p) || selection.Contains(p));
             input.KeysBlocked = () => files.IsOpen || exchange.IsOpen;
 
             edit = gameObject.AddComponent<EditController>();
@@ -93,6 +95,9 @@ namespace LEGOBuilder.App
             Palette.TryResolve("red", out var red);
             edit.Init(editor, cam, input, bricks, ghosts, firstPart, red);
             colors.Init(edit);
+            selection.Init(edit, input, ghosts, cam, colors);
+            editor.FreePlacement = AppSettings.FreePlacement;
+            AppSettings.FreePlacementChanged += free => editor.FreePlacement = free;
             files.Init(store, editor, db, Replace);
             exchange.Init(editor, db, meshes, Replace);
             edit.SaveRequested = files.ShowSave;
@@ -137,9 +142,11 @@ namespace LEGOBuilder.App
                 EditMode.Paint => $" · 칠하기: {EditController.ColorLabel(edit.CurrentColor)}",
                 EditMode.Erase => " · 지우기",
                 EditMode.Joint => edit.Selected is { } s ? $" · 관절: {EditController.Label(s)}" : " · 관절: 블록을 누르세요",
+                EditMode.Select => " · 선택: 끌어서 상자 (Shift 더하기) · 클릭 하나",
                 _ => "",
             };
-            return $"{AppInfo.Title} · {m.Name}{(editor.IsDirty ? "*" : "")} · 블록 {m.Bricks.Count}개{layer}{mode}{status}";
+            var free = edit != null && edit.Mode == EditMode.Place && !editor.FreePlacement ? " · 자유 모드 끔" : "";
+            return $"{AppInfo.Title} · {m.Name}{(editor.IsDirty ? "*" : "")} · 블록 {m.Bricks.Count}개{layer}{mode}{free}{status}";
         }
 
         /// <summary>시작 모델: -lbStress → 성능 모델, -lbModel → 보관함, 자동 저장 (-lbFresh · -lbShot 이 아니면), 없으면 샘플</summary>

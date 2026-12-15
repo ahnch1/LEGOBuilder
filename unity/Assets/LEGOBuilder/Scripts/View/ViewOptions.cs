@@ -12,7 +12,7 @@ namespace LEGOBuilder.App.View
     /// <summary>
     /// 감상 설정 (M5): 조명 프리셋 · 해 방향/높이/세기, 그림자 품질, 바닥판, 턴테이블, 감상 모드, 스크린샷.
     /// 키: L 조명 프리셋 바꾸기, T 턴테이블, H 감상 모드, F12 · K 스크린샷 (UI · 고스트 없이 PNG),
-    ///   N 바퀴 · 턴테이블 돌리기 (M7: 무한 회전 관절을 <see cref="JointMotionSpeed"/>°/초로, 저장 데이터는 그대로).
+    ///   F11 전체 화면 ↔ 창 (PC), N 바퀴 · 턴테이블 돌리기 (M7: 무한 회전 관절을 <see cref="JointMotionSpeed"/>°/초로, 저장 데이터는 그대로).
     /// 스크린샷 폴더: Windows = 사진\LEGOBuilder, 그 밖 = persistentDataPath/Screenshots.
     /// </summary>
     public sealed class ViewOptions : MonoBehaviour
@@ -101,6 +101,7 @@ namespace LEGOBuilder.App.View
                 SetPreset(LightingPreset.All[i]);
             }
             if (kb.f12Key.wasPressedThisFrame || kb.kKey.wasPressedThisFrame) TakeScreenshot();
+            if (kb.f11Key.wasPressedThisFrame && AppSettings.HasWindow) AppSettings.ToggleFullscreen();
         }
 
         static int IndexOf(LightingPreset p)

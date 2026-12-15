@@ -37,6 +37,13 @@ public readonly record struct Footprint(Vector2 Center, Vector2 Half, Vector2 Ax
         return (Center - ext, Center + ext);
     }
 
+    /// <summary>바닥 점 p 가 사각형 안 (margin 만큼 안쪽까지만)</summary>
+    public bool Contains(Vector2 p, float margin = 0f)
+    {
+        var d = p - Center;
+        return MathF.Abs(Vector2.Dot(d, AxisU)) <= Half.X - margin && MathF.Abs(Vector2.Dot(d, AxisV)) <= Half.Y - margin;
+    }
+
     /// <summary>바닥 사각형끼리 겹침 (높이 무시)</summary>
     public bool Overlaps2D(in Footprint o) =>
         !Separated(AxisU, o) && !Separated(AxisV, o) && !Separated(o.AxisU, o) && !Separated(o.AxisV, o);
