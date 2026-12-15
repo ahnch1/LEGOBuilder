@@ -35,18 +35,17 @@ namespace LEGOBuilder.App.View
         void OnGUI()
         {
             if (options == null || !IsOpen || Ui.Hidden) return;
-            scale = Screen.dpi > 0 ? Mathf.Clamp(Screen.dpi / 120f, 1f, 4f) : 1f;
-            button ??= new GUIStyle(GUI.skin.button) { fontSize = 13, normal = { textColor = Color.white }, hover = { textColor = Color.white } };
-            selected ??= new GUIStyle(button) { fontStyle = FontStyle.Bold, normal = { textColor = new Color(1f, 0.85f, 0.2f) }, hover = { textColor = new Color(1f, 0.85f, 0.2f) } };
-            label ??= new GUIStyle(GUI.skin.label) { fontSize = 13, normal = { textColor = Color.white } };
+            scale = Theme.Scale;
+            Theme.Begin();
+            button ??= new GUIStyle(GUI.skin.button) { fontSize = 13 };
+            selected ??= Theme.SelectedButton(button);
+            label ??= new GUIStyle(Theme.Label);
             small ??= new GUIStyle(button) { fontSize = 11, padding = new RectOffset(2, 2, 2, 2) };
             smallSelected ??= new GUIStyle(selected) { fontSize = 11, padding = new RectOffset(2, 2, 2, 2) };
-            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 
             var sw = Screen.width / scale;
-            area = new Rect(Mathf.Max(8f, sw - W - 70f), 44f, W, AppSettings.HasWindow ? 410f : 350f);
-            GUI.Box(area, GUIContent.none);
-            GUI.Box(area, GUIContent.none);
+            area = new Rect(Mathf.Max(8f, sw - W - 64f), Theme.ToolbarH + 8f, W, AppSettings.HasWindow ? 410f : 350f);
+            Theme.Window(area);
             var y = area.y + 8f;
             var x0 = area.x + 10f;
             var inner = W - 20f;

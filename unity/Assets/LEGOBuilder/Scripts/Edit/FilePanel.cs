@@ -77,7 +77,8 @@ namespace LEGOBuilder.App.Edit
         void OnGUI()
         {
             if (!IsOpen || View.Ui.Hidden) return;
-            scale = Screen.dpi > 0 ? Mathf.Clamp(Screen.dpi / 120f, 1f, 4f) : 1f;
+            scale = View.Theme.Scale;
+            View.Theme.Begin();
             label ??= new GUIStyle(GUI.skin.label) { fontSize = 14, wordWrap = true, normal = { textColor = Color.white } };
             title ??= new GUIStyle(label) { fontSize = 16, fontStyle = FontStyle.Bold };
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
@@ -88,8 +89,7 @@ namespace LEGOBuilder.App.Edit
             var w = Mathf.Min(460f, sw - 20f);
             var h = Mathf.Min(dialog == Dialog.Open ? 420f : 220f, sh - 20f);
             var r = new Rect((sw - w) / 2f, (sh - h) / 2f, w, h);
-            GUI.Box(r, GUIContent.none);
-            GUI.Box(r, GUIContent.none); // 두 번 그려 덜 투명하게
+            View.Theme.Window(r);
             GUILayout.BeginArea(new Rect(r.x + 14f, r.y + 10f, r.width - 28f, r.height - 20f));
             switch (dialog)
             {

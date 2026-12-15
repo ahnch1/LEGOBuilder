@@ -68,7 +68,7 @@ namespace LEGOBuilder.App.View
         /// <summary>화면에서 끈 만큼 중심 이동 (픽셀): 끈 점이 손가락을 따라가게</summary>
         public void Pan(Vector2 pixels)
         {
-            var worldPerPixel = 2f * VisibleHalfHeight(goalDistance) / Mathf.Max(1, Screen.height);
+            var worldPerPixel = 2f * VisibleHalfHeight(goalDistance) / Mathf.Max(1, cam.pixelHeight);
             var rot = Quaternion.Euler(goalPitch, goalYaw, 0f);
             goalTarget -= (rot * Vector3.right * pixels.x + rot * Vector3.up * pixels.y) * worldPerPixel;
         }

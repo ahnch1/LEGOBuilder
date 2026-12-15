@@ -1,83 +1,184 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using LEGOBuilder.App.Edit;
 using LEGOBuilder.Core.View;
 using UnityEngine;
 
 namespace LEGOBuilder.App.View
 {
     /// <summary>
-    /// 화면 버튼 (M1 임시: IMGUI). 시점 프리셋 · 전체 보기 · 원근/직교 + 모델 정보,
-    /// M5: 설정(보기 설정 창) · 감상 모드 · 턴테이블 · 스크린샷. 감상 모드에서는 편집 UI 가 숨고 이 버튼들과 정보 줄만.
-    /// 정식 UI(UI Toolkit, PC 왼쪽 패널 · 폰 아래 시트)는 M2 이후 교체.
+    /// 상단 그룹 툴바 (새 UI 3.1): 카메라/뷰 · 작업 모드 · 파일/프로젝트 · 도구 네 그룹을 카드로, 아이콘 + 글자 + 흐린 단축키.
+    /// 창이 좁으면 그룹이 다음 줄로. 오른쪽 끝에 앱 · 모델 이름.
+    /// 뷰포트 오른쪽 아래에 반투명 상태 줄 (새 UI 3.3). 감상 모드에서는 카메라 · 작업 모드 그룹만.
     /// </summary>
     public sealed class ViewerHud : MonoBehaviour
     {
-        static readonly ViewPreset[] Presets =
-            { ViewPreset.Iso, ViewPreset.Front, ViewPreset.Back, ViewPreset.Left, ViewPreset.Right, ViewPreset.Top, ViewPreset.Bottom };
+        /// <summary>툴바 버튼 하나: 글자 (리치 텍스트) · 강조 · 사용 가능 · 동작</summary>
+        readonly struct Item
+        {
+            public readonly string Text;
+            public readonly bool On, Enabled;
+            public readonly Action Act;
+            public Item(string text, Action act, bool on = false, bool enabled = true) => (Text, Act, On, Enabled) = (text, act, on, enabled);
+        }
+
+        const float RowH = 26f, Pad = 8f, CaptionH = 18f, GroupGap = 8f, ItemGap = 2f;
+
+        static readonly (ViewPreset Preset, string Icon)[] Presets =
+        {
+            (ViewPreset.Iso, "◈"), (ViewPreset.Front, "□"), (ViewPreset.Back, "■"), (ViewPreset.Left, "◁"),
+            (ViewPreset.Right, "▷"), (ViewPreset.Top, "△"), (ViewPreset.Bottom, "▽"),
+        };
 
         CameraRig rig = null!;
-        Func<string> info = () => "";
         ViewOptions options = null!;
         ViewPanel panel = null!;
-        readonly List<Rect> screenRects = new List<Rect>(); // 버튼 영역 (화면 픽셀, 위가 0)
-        GUIStyle? button, selected, label;
-        float scale = 1f;
+        EditController edit = null!;
+        Func<string> title = () => "", info = () => "";
+        Action onNew = () => { }, onSample = () => { }, onOpen = () => { }, onSave = () => { }, onExchange = () => { };
+        GUIStyle? status;
 
-        public void Init(CameraRig rig, Func<string> info, ViewOptions options, ViewPanel panel)
+        public void Init(CameraRig rig, ViewOptions options, ViewPanel panel, EditController edit, Func<string> title, Func<string> info,
+            Action onNew, Action onSample, Action onOpen, Action onSave, Action onExchange)
         {
-            (this.rig, this.info, this.options, this.panel) = (rig, info, options, panel);
+            (this.rig, this.options, this.panel, this.edit, this.title, this.info) = (rig, options, panel, edit, title, info);
+            (this.onNew, this.onSample, this.onOpen, this.onSave, this.onExchange) = (onNew, onSample, onOpen, onSave, onExchange);
         }
 
-        /// <summary>입력 위치(아래가 0인 화면 좌표)가 버튼 위인지</summary>
-        public bool Contains(Vector2 screenPos)
-        {
-            var p = new Vector2(screenPos.x, Screen.height - screenPos.y);
-            foreach (var r in screenRects) if (r.Contains(p)) return true;
-            return false;
-        }
+        /// <summary>입력 위치(아래가 0인 화면 좌표)가 툴바 위인지</summary>
+        public bool Contains(Vector2 screenPos) => rig != null && !Ui.Hidden && Theme.Hit(new Rect(0f, 0f, Theme.Width, Theme.ToolbarH), screenPos);
 
         void OnGUI()
         {
-            screenRects.Clear();
             if (rig == null || Ui.Hidden) return;
-            scale = Screen.dpi > 0 ? Mathf.Clamp(Screen.dpi / 120f, 1f, 4f) : 1f;
-            button ??= new GUIStyle(GUI.skin.button) { fontSize = 14, normal = { textColor = Color.white }, hover = { textColor = Color.white }, active = { textColor = Color.white } };
-            label ??= new GUIStyle(GUI.skin.label) { fontSize = 13, normal = { textColor = new Color(0.1f, 0.1f, 0.1f) } };
-            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+            Theme.Begin();
+            var groups = Groups();
+            var sw = Theme.Width;
 
-            const float w = 64f, h = 32f, gap = 4f, x0 = 8f;
-            var y = 8f;
-            var x = x0;
-            foreach (var preset in Presets)
+            // 그룹 배치 (넘치면 다음 줄)
+            var layout = new List<(Rect Box, int Index)>();
+            float x = Pad, y = Pad, lineH = 0f;
+            for (var i = 0; i < groups.Count; i++)
             {
-                if (Button(new Rect(x, y, w, h), ViewMath.Label(preset))) rig.SetPreset(preset);
-                x += w + gap;
+                var size = Measure(groups[i].Rows);
+                if (x > Pad && x + size.x > sw - Pad) { x = Pad; y += lineH + GroupGap; lineH = 0f; }
+                layout.Add((new Rect(x, y, size.x, size.y), i));
+                x += size.x + GroupGap;
+                lineH = Mathf.Max(lineH, size.y);
             }
-            // M5: 설정 · 감상 · 턴테이블 · 스크린샷
-            x += gap * 3;
-            if (Button(new Rect(x, y, w, h), "설정", panel.IsOpen)) panel.IsOpen = !panel.IsOpen;
-            x += w + gap;
-            if (Button(new Rect(x, y, w * 1.4f, h), Ui.Showcase ? "편집으로 H" : "감상 모드 H", Ui.Showcase)) options.SetShowcase(!Ui.Showcase);
-            x += w * 1.4f + gap;
-            if (Button(new Rect(x, y, w * 1.4f, h), "턴테이블 T", options.Turntable)) options.SetTurntable(!options.Turntable);
-            x += w * 1.4f + gap;
-            if (Button(new Rect(x, y, w * 1.4f, h), "스크린샷 K")) options.TakeScreenshot();
-            x = x0;
-            y += h + gap;
-            if (Button(new Rect(x, y, w * 1.5f, h), "전체 보기")) rig.Fit();
-            x += w * 1.5f + gap;
-            if (Button(new Rect(x, y, w * 1.5f, h), rig.Orthographic ? "직교 → 원근" : "원근 → 직교")) rig.ToggleProjection();
+            Theme.ToolbarH = y + lineH + Pad;
 
-            var infoRect = new Rect(x0, Screen.height / scale - 28f, Screen.width / scale - 16f, 24f);
-            GUI.Label(infoRect, info(), label);
+            Theme.Fill(new Rect(0f, 0f, sw, Theme.ToolbarH), Theme.Panel);
+            Theme.Fill(new Rect(0f, Theme.ToolbarH - 1f, sw, 1f), Theme.Border);
+            foreach (var (box, i) in layout) DrawGroup(box, groups[i].Caption, groups[i].Rows);
+
+            // 오른쪽 끝: 앱 · 모델 이름 (자리가 있으면)
+            var name = title();
+            var nameW = Theme.WidthOf(name, Theme.Muted);
+            var lastRight = 0f;
+            foreach (var (box, _) in layout) if (box.y < Pad + 1f) lastRight = Mathf.Max(lastRight, box.xMax);
+            if (lastRight + nameW + Pad * 3 < sw) GUI.Label(new Rect(sw - nameW - Pad * 2, Pad, nameW + 4f, 20f), name, Theme.Muted);
+
+            DrawStatus();
         }
 
-        bool Button(Rect r, string text, bool on = false)
+        List<(string Caption, List<List<Item>> Rows)> Groups()
         {
-            screenRects.Add(new Rect(r.x * scale, r.y * scale, r.width * scale, r.height * scale));
-            selected ??= new GUIStyle(button) { fontStyle = FontStyle.Bold, normal = { textColor = new Color(1f, 0.85f, 0.2f) }, hover = { textColor = new Color(1f, 0.85f, 0.2f) } };
-            return GUI.Button(r, text, on ? selected : button);
+            var camera = new List<List<Item>> { new List<Item>(), new List<Item>() };
+            for (var i = 0; i < Presets.Length; i++)
+            {
+                var (preset, icon) = Presets[i];
+                camera[i < 4 ? 0 : 1].Add(new Item($"{Theme.Hint(icon)} {ViewMath.Label(preset)}", () => rig.SetPreset(preset)));
+            }
+            camera.Add(new List<Item>
+            {
+                new Item($"{Theme.Hint("▣")} 전체 보기", rig.Fit),
+                new Item($"{Theme.Hint("↔")} {(rig.Orthographic ? "직교→원근" : "원근→직교")}", rig.ToggleProjection, rig.Orthographic),
+            });
+            var work = new List<List<Item>>
+            {
+                new List<Item> { new Item($"{Theme.Hint("▶")} {(Ui.Showcase ? "편집으로" : "감상 모드")} {Theme.Hint("(H)")}", () => options.SetShowcase(!Ui.Showcase), Ui.Showcase) },
+                new List<Item> { new Item($"{Theme.Hint("◎")} 턴테이블 {Theme.Hint("(T)")}", () => options.SetTurntable(!options.Turntable), options.Turntable) },
+                new List<Item>
+                {
+                    new Item($"{Theme.Hint("◉")} 스크린샷 {Theme.Hint("(K)")}", () => options.TakeScreenshot()),
+                    new Item($"{Theme.Hint("≡")} 설정", () => panel.IsOpen = !panel.IsOpen, panel.IsOpen),
+                },
+            };
+            var result = new List<(string, List<List<Item>>)> { ("카메라/뷰", camera), ("작업 모드", work) };
+            if (Ui.Showcase || edit == null) return result;
+
+            var editor = edit.Editor;
+            result.Add(("파일/프로젝트", new List<List<Item>>
+            {
+                new List<Item> { new Item($"{Theme.Hint("＋")} 새로", onNew), new Item($"{Theme.Hint("▤")} 샘플", onSample), new Item($"{Theme.Hint("↗")} 열기", onOpen) },
+                new List<Item> { new Item($"{Theme.Hint("↓")} 저장", onSave), new Item($"{Theme.Hint("⇔")} 가져오기 · 내보내기", onExchange) },
+                new List<Item> { new Item($"{Theme.Hint("←")} 되돌리기", edit.Undo, false, editor.CanUndo), new Item($"{Theme.Hint("→")} 다시 하기", edit.Redo, false, editor.CanRedo) },
+            }));
+            result.Add(("도구", new List<List<Item>>
+            {
+                new List<Item> { Mode(EditMode.View, "○", "보기", "V"), Mode(EditMode.Place, "■", "놓기", "B") },
+                new List<Item> { Mode(EditMode.Paint, "◆", "칠하기", "C"), Mode(EditMode.Erase, "×", "지우기", "X") },
+                new List<Item>
+                {
+                    Mode(EditMode.Joint, "∠", "관절", "J"), Mode(EditMode.Select, "□", "선택", "S"),
+                    new Item("−", () => edit.Rotate(-1)),
+                    new Item($"{Theme.Hint("⊙")} 회전 {edit.Rotation * 45}°", () => edit.Rotate(1)),
+                    new Item("+", () => edit.Rotate(1)),
+                },
+            }));
+            return result;
+        }
+
+        Item Mode(EditMode mode, string icon, string label, string key) =>
+            new Item($"{Theme.Hint(icon)} {label} {Theme.Hint($"({key})")}", () => edit.Mode = mode, edit.Mode == mode);
+
+        static float ItemW(Item item) => Theme.WidthOf(item.Text, Theme.Tool) + 2f;
+
+        static Vector2 Measure(List<List<Item>> rows)
+        {
+            var w = 0f;
+            foreach (var row in rows)
+            {
+                var rw = 0f;
+                foreach (var item in row) rw += ItemW(item) + ItemGap;
+                w = Mathf.Max(w, rw);
+            }
+            return new Vector2(w + Pad * 2 - ItemGap, CaptionH + rows.Count * RowH + Pad * 1.5f);
+        }
+
+        static void DrawGroup(Rect box, string caption, List<List<Item>> rows)
+        {
+            Theme.Fill(box, Theme.Card, 7f);
+            Theme.Frame(box, Theme.Border, 1f, 7f);
+            GUI.Label(new Rect(box.x + Pad + 2f, box.y + 5f, box.width, CaptionH), caption, Theme.Caption);
+            var y = box.y + CaptionH + Pad * 0.5f;
+            foreach (var row in rows)
+            {
+                var x = box.x + Pad;
+                foreach (var item in row)
+                {
+                    var w = ItemW(item);
+                    if (Theme.Button(new Rect(x, y, w, RowH - 2f), item.Text, item.On, item.Enabled)) item.Act();
+                    x += w + ItemGap;
+                }
+                y += RowH;
+            }
+        }
+
+        /// <summary>뷰포트 오른쪽 아래 반투명 상태 줄 (블록 수 · 지금 동작)</summary>
+        void DrawStatus()
+        {
+            var text = info();
+            if (text.Length == 0) return;
+            status ??= new GUIStyle(Theme.Muted) { alignment = TextAnchor.LowerRight, normal = { textColor = new Color(Theme.TextColor.r, Theme.TextColor.g, Theme.TextColor.b, 0.75f) } };
+            var vp = Theme.Viewport;
+            var r = new Rect(vp.x + 12f, vp.yMax - 26f, vp.width - 24f - 40f, 20f); // 오른쪽 40 = 레이어 슬라이더 자리
+            var size = status.CalcSize(new GUIContent(text));
+            var bg = new Rect(Mathf.Max(r.x, r.xMax - size.x - 10f), r.y - 2f, Mathf.Min(r.width, size.x + 14f), 22f);
+            Theme.Fill(bg, new Color(Theme.Bg.r, Theme.Bg.g, Theme.Bg.b, 0.55f), 5f);
+            GUI.Label(new Rect(r.x, r.y, r.width - 2f, r.height), text, status);
         }
     }
 }

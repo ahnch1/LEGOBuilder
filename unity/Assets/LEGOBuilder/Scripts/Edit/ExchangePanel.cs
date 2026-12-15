@@ -102,7 +102,8 @@ namespace LEGOBuilder.App.Edit
         void OnGUI()
         {
             if (!open || View.Ui.Hidden) return;
-            scale = Screen.dpi > 0 ? Mathf.Clamp(Screen.dpi / 120f, 1f, 4f) : 1f;
+            scale = View.Theme.Scale;
+            View.Theme.Begin();
             label ??= new GUIStyle(GUI.skin.label) { fontSize = 14, wordWrap = true, normal = { textColor = Color.white } };
             title ??= new GUIStyle(label) { fontSize = 16, fontStyle = FontStyle.Bold };
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
@@ -113,8 +114,7 @@ namespace LEGOBuilder.App.Edit
             var w = Mathf.Min(500f, sw - 20f);
             var h = Mathf.Min(460f, sh - 20f);
             var r = new Rect((sw - w) / 2f, (sh - h) / 2f, w, h);
-            GUI.Box(r, GUIContent.none);
-            GUI.Box(r, GUIContent.none);
+            View.Theme.Window(r);
             GUILayout.BeginArea(new Rect(r.x + 14f, r.y + 10f, r.width - 28f, r.height - 20f));
             GUILayout.Label("가져오기 · 내보내기", title);
             GUILayout.Label($"폴더: {Folder}", label);

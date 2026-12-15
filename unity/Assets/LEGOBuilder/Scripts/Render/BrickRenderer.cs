@@ -156,6 +156,9 @@ namespace LEGOBuilder.App.Render
             batch.Bounds.Encapsulate(bounds);
         }
 
+        /// <summary>색 재질 (썸네일 등 다른 그리기에서 같이 씀)</summary>
+        public Material MaterialFor(LegoColor color) => materials.For(color, back: false);
+
         Mesh BodyMesh(PartDef part, Spec spec)
         {
             if (!bodies.TryGetValue(part.Id, out var mesh))

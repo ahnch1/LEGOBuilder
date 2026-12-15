@@ -79,7 +79,10 @@ namespace LEGOBuilder.App
 
             var editor = new ModelEditor(model, db.Spec);
             var hud = gameObject.AddComponent<ViewerHud>();
-            var panel = gameObject.AddComponent<EditPanel>();
+            var panel = gameObject.AddComponent<BrickPanel>();
+            var layers = gameObject.AddComponent<LayerSlider>();
+            var thumbs = gameObject.AddComponent<PartThumbnails>();
+            gameObject.AddComponent<ViewportFrame>().Init(cam);
             var colors = gameObject.AddComponent<ColorPanel>();
             files = gameObject.AddComponent<FilePanel>();
             exchange = gameObject.AddComponent<ExchangePanel>();
@@ -87,8 +90,10 @@ namespace LEGOBuilder.App
             var jointPanel = gameObject.AddComponent<JointPanel>();
             var selection = gameObject.AddComponent<SelectionTool>();
             input = gameObject.AddComponent<ViewerInput>();
-            input.Init(rig, p => files.Contains(p) || exchange.Contains(p) || hud.Contains(p) || viewPanel.Contains(p) || panel.Contains(p) || colors.Contains(p) || jointPanel.Contains(p) || selection.Contains(p));
-            input.KeysBlocked = () => files.IsOpen || exchange.IsOpen;
+            // 뷰포트 밖 (툴바 · 왼쪽 패널 · 아래 바) 이거나 떠 있는 창 위면 3D 입력을 받지 않음
+            input.Init(rig, p => !Theme.Hit(Theme.Viewport, p) || files.Contains(p) || exchange.Contains(p) || hud.Contains(p) || viewPanel.Contains(p)
+                || panel.Contains(p) || layers.Contains(p) || colors.Contains(p) || jointPanel.Contains(p) || selection.Contains(p));
+            input.KeysBlocked = () => files.IsOpen || exchange.IsOpen || panel.Typing;
 
             edit = gameObject.AddComponent<EditController>();
             var firstPart = db.TryGet("brick_2x4", out var p24) ? p24 : db.Parts.First();
@@ -101,16 +106,20 @@ namespace LEGOBuilder.App
             files.Init(store, editor, db, Replace);
             exchange.Init(editor, db, meshes, Replace);
             edit.SaveRequested = files.ShowSave;
-            panel.Init(edit, colors, db.Parts,
-                onNew: () => files.ConfirmIfDirty("새로 만들기를", () => Replace(NewModel())),
-                onSample: () => files.ConfirmIfDirty("샘플 열기를", () => Replace(LoadSample())),
-                onOpen: files.ShowOpen, onSave: files.ShowSave, onExchange: exchange.Show);
+            thumbs.Init(bricks, db.Spec, cam, red);
+            panel.Init(edit, thumbs, db.Parts);
+            layers.Init(edit);
             SceneLighting.Setup(cam);
             view = gameObject.AddComponent<ViewOptions>();
             view.Init(rig, bricks, input, () => editor.Model.Name);
             viewPanel.Init(view);
             jointPanel.Init(edit, view);
-            hud.Init(rig, () => colors.Hover.Length > 0 ? colors.Hover : Info(editor), view, viewPanel);
+            hud.Init(rig, view, viewPanel, edit,
+                title: () => $"{AppInfo.Title} · {editor.Model.Name}{(editor.IsDirty ? "*" : "")}",
+                info: () => colors.Hover.Length > 0 ? colors.Hover : panel.Hover.Length > 0 ? panel.Hover : Info(editor),
+                onNew: () => files.ConfirmIfDirty("새로 만들기를", () => Replace(NewModel())),
+                onSample: () => files.ConfirmIfDirty("샘플 열기를", () => Replace(LoadSample())),
+                onOpen: files.ShowOpen, onSave: files.ShowSave, onExchange: exchange.Show);
             if (Arg("-lbShot") == null && Arg("-lbStress") == null) gameObject.AddComponent<AutoSaver>().Init(store, editor);
 
             ApplyCommandLine();
@@ -133,7 +142,7 @@ namespace LEGOBuilder.App
             var last = view != null && view.Status.Length > 0 ? view.Status
                 : exchange != null && exchange.Status.Length > 0 && (edit == null || edit.Status.Length == 0) ? exchange.Status
                 : files != null && files.Status.Length > 0 && (edit == null || edit.Status.Length == 0) ? files.Status : edit?.Status ?? "";
-            if (Ui.Showcase) return $"{m.Name} · 블록 {m.Bricks.Count}개 · {view?.Preset.Label} 조명{(last.Length > 0 ? $" · {last}" : "")}";
+            if (Ui.Showcase) return $"블록 {m.Bricks.Count}개 · {view?.Preset.Label} 조명{(last.Length > 0 ? $" · {last}" : "")}";
             var status = last.Length > 0 ? $" · {last}" : "";
             var layer = editor.LayerLimit is { } l ? $" · 층 {l} 아래만" : "";
             var mode = edit == null ? "" : edit.Mode switch
@@ -146,7 +155,7 @@ namespace LEGOBuilder.App
                 _ => "",
             };
             var free = edit != null && edit.Mode == EditMode.Place && !editor.FreePlacement ? " · 자유 모드 끔" : "";
-            return $"{AppInfo.Title} · {m.Name}{(editor.IsDirty ? "*" : "")} · 블록 {m.Bricks.Count}개{layer}{mode}{free}{status}";
+            return $"블록 {m.Bricks.Count}개{layer}{mode}{free}{status}";
         }
 
         /// <summary>시작 모델: -lbStress → 성능 모델, -lbModel → 보관함, 자동 저장 (-lbFresh · -lbShot 이 아니면), 없으면 샘플</summary>

@@ -68,6 +68,9 @@ namespace LEGOBuilder.App.Edit
         /// <summary>마지막 동작 결과 (화면 아래 안내)</summary>
         public string Status { get; private set; } = "";
 
+        /// <summary>블록을 놓을 때마다 (브릭 패널의 자주 쓰는 순)</summary>
+        public event Action<PartDef>? Placed;
+
         public void Init(ModelEditor editor, Camera cam, ViewerInput input, BrickRenderer bricks, GhostRenderer ghosts, PartDef part, LegoColor color)
         {
             (this.editor, this.cam, this.input, this.bricks, this.ghosts) = (editor, cam, input, bricks, ghosts);
@@ -140,7 +143,7 @@ namespace LEGOBuilder.App.Edit
                 case EditMode.Place:
                     var c = WithTemplate(editor.Preview(CurrentPart, Rotation, CurrentColor, hit));
                     var placed = editor.Place(c);
-                    if (placed) Recent.Use(CurrentColor);
+                    if (placed) { Recent.Use(CurrentColor); Placed?.Invoke(CurrentPart); }
                     Status = placed ? $"놓음: {Label(c.Brick)}"
                         : c.Brick.Y < 0 ? "바닥 아래에는 놓을 수 없음"
                         : c.Floating ? "받침이 없어 놓을 수 없음 (설정에서 자유 모드를 켜면 공중에 놓을 수 있음)"
@@ -231,20 +234,7 @@ namespace LEGOBuilder.App.Edit
         public static string ColorLabel(LegoColor c) => c.IsTransparent ? $"{c.Name} {Mathf.RoundToInt(c.A * 100)}%" : c.Name;
 
         /// <summary>"brick_2x4" → "브릭 2×4"</summary>
-        public static string PartLabel(PartDef p)
-        {
-            var kind = p.Type switch
-            {
-                "brick" => "브릭", "plate" => "플레이트", "tile" => "타일",
-                _ => p.Family switch
-                {
-                    "slope" => p.Id.StartsWith("slope33") ? "슬로프33°" : "슬로프45°",
-                    "inverted_slope" => "역슬로프", "pole" => "깃발기둥", "hinge" => "힌지",
-                    "turntable" => "턴테이블", "wheel" => "바퀴", _ => p.Family.Length > 0 ? p.Family : p.Type,
-                },
-            };
-            return $"{kind} {p.W}×{p.D}";
-        }
+        public static string PartLabel(PartDef p) => PartCatalog.Label(p);
 
         static readonly Color SelectColor = new Color(1f, 0.85f, 0.2f, 0.35f);
 

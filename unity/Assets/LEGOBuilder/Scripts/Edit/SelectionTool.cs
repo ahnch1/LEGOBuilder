@@ -167,13 +167,12 @@ namespace LEGOBuilder.App.Edit
             }
             if (selection.Count == 0) return;
 
-            button ??= new GUIStyle(GUI.skin.button) { fontSize = 13, normal = { textColor = Color.white }, hover = { textColor = Color.white } };
-            label ??= new GUIStyle(GUI.skin.label) { fontSize = 13, normal = { textColor = Color.white } };
-            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
-            var sw = Screen.width / scale;
-            panelRect = new Rect(Mathf.Max(8f, (sw - PanelW) * 0.5f), colors.Top - PanelH - 6f, PanelW, PanelH);
-            GUI.Box(panelRect, GUIContent.none);
-            GUI.Box(panelRect, GUIContent.none);
+            Theme.Begin();
+            button ??= new GUIStyle(GUI.skin.button) { fontSize = 13 };
+            label ??= new GUIStyle(Theme.Label);
+            var vp = Theme.Viewport;
+            panelRect = new Rect(Mathf.Max(vp.x + 8f, vp.center.x - PanelW * 0.5f), Mathf.Min(colors.Top, vp.yMax) - PanelH - 34f, PanelW, PanelH);
+            Theme.Window(panelRect);
             var x = panelRect.x + 8f;
             var y = panelRect.y + 4f;
             GUI.Label(new Rect(x, y + 3f, 90f, 22f), $"{selection.Count}개 고름", label);
