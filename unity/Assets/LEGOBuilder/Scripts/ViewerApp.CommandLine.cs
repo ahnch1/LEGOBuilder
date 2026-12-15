@@ -49,6 +49,11 @@ namespace LEGOBuilder.App
         void ApplyCommandLine()
         {
             if (Arg("-lbImport") is { } import) exchange!.Import(import);
+            if (Flag("-lbNew"))
+            {
+                if (NewModel.TryParse(Arg("-lbNew"), out var nw, out var nd)) Replace(NewModel.Create(nw, nd));
+                else newPanel!.Show();
+            }
             if (Arg("-lbView") is { } viewArg && Enum.TryParse<ViewPreset>(viewArg, true, out var preset))
             {
                 rig!.SetPreset(preset);

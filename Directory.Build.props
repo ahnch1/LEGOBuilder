@@ -6,10 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <!-- 프로그램 버전: 여기 한 곳만 고치면 Core DLL 버전 · 앱 표시 버전(AppInfo)이 바뀜 (Unity Player Settings 의 버전은 따로) -->
-    <Version>0.1</Version>
-    <AssemblyVersion>0.1.0.0</AssemblyVersion>
-    <FileVersion>0.1.0.0</FileVersion>
-    <InformationalVersion>0.1</InformationalVersion>
+    <Version>0.5</Version>
+    <AssemblyVersion>0.5.0.0</AssemblyVersion>
+    <FileVersion>0.5.0.0</FileVersion>
+    <InformationalVersion>0.5</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>LEGOBuilder</Product>
     <!-- NuGet 버전은 여기 한 곳에서만 관리 -->

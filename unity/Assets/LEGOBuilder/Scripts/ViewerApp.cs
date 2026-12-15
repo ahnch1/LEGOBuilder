@@ -24,7 +24,7 @@ namespace LEGOBuilder.App
     ///   -lbImport 파일.ldr (LDraw 모델 가져오기), -lbExport ldr|gltf|stl[=경로] (내보내기, 클릭 뒤), -lbExchange (가져오기 · 내보내기 창),
     ///   -lbMode view|place|paint|erase|joint, -lbJoint 관절=각도,… · -lbSlot 슬롯 (관절 모드 클릭으로 고른 블록에) · -lbSpin 각도 (바퀴 · 턴테이블 돌린 모습), -lbPart 부품id, -lbRot 0~7, -lbColor 색, -lbAlpha 0.1~1, -lbPointer x,y (포인터 고정), -lbClick (그 자리 클릭),
     ///   -lbLight day|studio|evening, -lbShadow off|low|medium|high, -lbShowcase, -lbTurntable 속도, -lbNoBaseplate,
-    ///   -lbSettings (보기 설정 창 열기), -lbCapture 파일.png (UI 없는 스크린샷, -lbShot 전에), -lbLayer n (레이어 상한), -lbSaveAs 이름 (클릭 뒤 보관함에 저장), -lbModel 이름 (보관함의 모델 열기), -lbFresh (자동 저장 무시하고 샘플), -lbShot 파일.png (찍고 종료, 자동 저장 안 함)
+    ///   -lbSettings (보기 설정 창 열기), -lbCapture 파일.png (UI 없는 스크린샷, -lbShot 전에), -lbLayer n (레이어 상한), -lbSaveAs 이름 (클릭 뒤 보관함에 저장), -lbModel 이름 (보관함의 모델 열기), -lbFresh (자동 저장 무시하고 샘플), -lbNew [가로x세로] (새로 만들기 창, 크기를 주면 바로 새 모델), -lbShot 파일.png (찍고 종료, 자동 저장 안 함)
     /// </summary>
     public sealed partial class ViewerApp : MonoBehaviour
     {
@@ -33,7 +33,6 @@ namespace LEGOBuilder.App
         const string SpecialPartsResource = "Parts/parts_special";
         const string SpecialMeshesResource = "Parts/meshes_special";
         const string SampleModelResource = "Models/sample_house";
-        const int NewBaseplateSize = 32;
 
         BrickRenderer? bricks;
         GhostRenderer? ghosts;
@@ -43,6 +42,7 @@ namespace LEGOBuilder.App
         EditController? edit;
         FilePanel? files;
         ExchangePanel? exchange;
+        NewModelPanel? newPanel;
         ViewOptions? view;
         PartDb db = null!;
         ModelStore store = null!;
@@ -86,14 +86,15 @@ namespace LEGOBuilder.App
             var colors = gameObject.AddComponent<ColorPanel>();
             files = gameObject.AddComponent<FilePanel>();
             exchange = gameObject.AddComponent<ExchangePanel>();
+            newPanel = gameObject.AddComponent<NewModelPanel>();
             var viewPanel = gameObject.AddComponent<ViewPanel>();
             var jointPanel = gameObject.AddComponent<JointPanel>();
             var selection = gameObject.AddComponent<SelectionTool>();
             input = gameObject.AddComponent<ViewerInput>();
             // 뷰포트 밖 (툴바 · 왼쪽 패널 · 아래 바) 이거나 떠 있는 창 위면 3D 입력을 받지 않음
-            input.Init(rig, p => !Theme.Hit(Theme.Viewport, p) || files.Contains(p) || exchange.Contains(p) || hud.Contains(p) || viewPanel.Contains(p)
+            input.Init(rig, p => !Theme.Hit(Theme.Viewport, p) || files.Contains(p) || exchange.Contains(p) || newPanel.Contains(p) || hud.Contains(p) || viewPanel.Contains(p)
                 || panel.Contains(p) || layers.Contains(p) || colors.Contains(p) || jointPanel.Contains(p) || selection.Contains(p));
-            input.KeysBlocked = () => files.IsOpen || exchange.IsOpen || panel.Typing;
+            input.KeysBlocked = () => files.IsOpen || exchange.IsOpen || newPanel.IsOpen || panel.Typing;
 
             edit = gameObject.AddComponent<EditController>();
             var firstPart = db.TryGet("brick_2x4", out var p24) ? p24 : db.Parts.First();
@@ -106,6 +107,7 @@ namespace LEGOBuilder.App
             files.Init(store, editor, db, Replace);
             exchange.Init(editor, db, meshes, Replace);
             edit.SaveRequested = files.ShowSave;
+            newPanel.Init(() => editor.IsDirty, (w, d) => Replace(NewModel.Create(w, d)));
             thumbs.Init(bricks, db.Spec, cam, red);
             panel.Init(edit, thumbs, db.Parts);
             layers.Init(edit);
@@ -117,7 +119,7 @@ namespace LEGOBuilder.App
             hud.Init(rig, view, viewPanel, edit,
                 title: () => $"{AppInfo.Title} · {editor.Model.Name}{(editor.IsDirty ? "*" : "")}",
                 info: () => colors.Hover.Length > 0 ? colors.Hover : panel.Hover.Length > 0 ? panel.Hover : Info(editor),
-                onNew: () => files.ConfirmIfDirty("새로 만들기를", () => Replace(NewModel())),
+                onNew: newPanel.Show,
                 onSample: () => files.ConfirmIfDirty("샘플 열기를", () => Replace(LoadSample())),
                 onOpen: files.ShowOpen, onSave: files.ShowSave, onExchange: exchange.Show);
             if (Arg("-lbShot") == null && Arg("-lbStress") == null) gameObject.AddComponent<AutoSaver>().Init(store, editor);
@@ -186,12 +188,6 @@ namespace LEGOBuilder.App
             var model = ModelLoader.Parse(LoadText(SampleModelResource), db);
             foreach (var w in model.Warnings) Debug.LogWarning($"모델: {w}");
             return model;
-        }
-
-        static BrickModel NewModel()
-        {
-            Palette.TryResolve("green", out var green);
-            return new BrickModel { Name = "새 모델", Baseplate = new Baseplate(NewBaseplateSize, NewBaseplateSize, green) };
         }
 
         /// <summary>새로 만들기 · 샘플 열기: 모델을 갈아 끼우고 카메라를 맞춤</summary>
