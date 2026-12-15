@@ -18,7 +18,38 @@ public sealed class MeshLibrary
     public string Source { get; private set; } = "";
     public IReadOnlyCollection<string> Names => meshes.Keys;
 
-    public bool TryGet(string name, out MeshData mesh) => meshes.TryGetValue(name, out mesh!);
+    /// <summary>
+    /// 묶음 파일 읽기 (앱이 정함): 묶음 이름 → 바이트 (없으면 null). "묶음/메시" 이름을 처음 찾을 때 그 묶음을 열고
+    /// 메시 하나만 풀어 노멀을 만들어 둠 (LDraw 부품 수천 개를 시작할 때 다 풀지 않음).
+    /// </summary>
+    public Func<string, byte[]?>? PackLoader { get; set; }
+
+    readonly Dictionary<string, MeshPack?> packs = new(StringComparer.Ordinal);
+
+    /// <summary>풀어 둔 메시 수 (묶음에서 꺼낸 것 포함)</summary>
+    public int LoadedCount => meshes.Count;
+
+    /// <summary>묶음에서 꺼낸 메시를 내려놓음 (다시 찾으면 다시 풂). 파일에서 읽은 메시는 그대로</summary>
+    public void Forget(string name)
+    {
+        if (name.IndexOf('/') > 0) meshes.Remove(name);
+    }
+
+    public bool TryGet(string name, out MeshData mesh)
+    {
+        if (meshes.TryGetValue(name, out mesh!)) return true;
+        var slash = name.IndexOf('/');
+        if (slash <= 0 || PackLoader == null) return false;
+        var packName = name.Substring(0, slash);
+        if (!packs.TryGetValue(packName, out var pack))
+        {
+            var bytes = PackLoader(packName);
+            packs[packName] = pack = bytes != null ? MeshPack.Read(bytes) : null;
+        }
+        if (pack == null || !pack.TryRead(name.Substring(slash + 1), out var v, out var f)) return false;
+        meshes[name] = mesh = Build(v, f);
+        return true;
+    }
 
     public static MeshLibrary FromJson(string json)
     {

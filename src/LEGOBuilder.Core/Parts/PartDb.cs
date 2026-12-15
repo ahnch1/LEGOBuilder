@@ -49,6 +49,7 @@ public sealed class PartDb
         if (root["parts"] is not JArray list) { warnings.Add($"{pack}: parts 없음"); return; }
         foreach (var token in list.OfType<JObject>())
         {
+            if ((bool?)token["patch"] == true) { Patch(token, pack); continue; }
             var part = ReadPart(token, pack, Spec);
             if (part.Id.Length == 0) { warnings.Add($"{pack}: id 없는 부품"); continue; }
             if (parts.TryGetValue(part.Id, out var old))
@@ -61,10 +62,28 @@ public sealed class PartDb
         }
     }
 
+    /// <summary>"patch": true 항목 = 앞 팩의 같은 id 부품에 분류 정보만 덧씀 (모양은 그대로)</summary>
+    void Patch(JObject o, string pack)
+    {
+        var id = (string?)o["id"] ?? "";
+        if (!parts.TryGetValue(id, out var old)) { warnings.Add($"{pack}: 덧쓸 부품 {id} 없음"); return; }
+        var updated = old with
+        {
+            Group = (string?)o["group"] ?? old.Group,
+            Era = (string?)o["era"] ?? old.Era,
+            Year = (int?)o["year"] ?? old.Year,
+            Series = (o["series"] as JArray)?.Select(t => (string)t!).ToList() ?? old.Series,
+            Exclusive = (string?)o["exclusive"] ?? old.Exclusive,
+        };
+        parts[id] = updated;
+        order[order.IndexOf(old)] = updated;
+    }
+
     static PartDef ReadPart(JObject o, string pack, Spec spec)
     {
         var hPlates = (int?)o["hPlates"] ?? 1;
         var bodies = (o["bodies"] as JArray)?.OfType<JObject>().Select(ReadBody).ToList() ?? new List<BodyDef>();
+        var (w, d) = ((int?)o["w"] ?? 1, (int?)o["d"] ?? 1);
         return new PartDef
         {
             Id = (string?)o["id"] ?? "",
@@ -72,11 +91,11 @@ public sealed class PartDb
             Family = (string?)o["family"] ?? "",
             Pack = (string?)o["pack"] ?? pack,
             Name = (string?)o["name"] ?? "",
-            W = (int?)o["w"] ?? 1,
-            D = (int?)o["d"] ?? 1,
+            W = w,
+            D = d,
             HPlates = hPlates,
             Height = (float?)o["height"] ?? hPlates * spec.PlateH,
-            Studs = Cells(o["studs"]),
+            Studs = (string?)(o["studs"] as JValue) == "all" ? AllCells(w, d) : Cells(o["studs"]),
             Sockets = Cells(o["sockets"]),
             Geom = o["geom"] is JObject g ? ReadGeom(g) : null,
             Bodies = bodies,
@@ -85,7 +104,21 @@ public sealed class PartDb
             ColorSlots = (o["colorSlots"] as JArray)?.Select(t => (string)t!).ToList() ?? new List<string>(),
             LDraw = (string?)o["ldraw"],
             Status = (string?)o["status"] ?? "",
+            Group = (string?)o["group"] ?? "",
+            Era = (string?)o["era"] ?? "",
+            Year = (int?)o["year"] ?? 0,
+            Series = (o["series"] as JArray)?.Select(t => (string)t!).ToList() ?? new List<string>(),
+            Exclusive = (string?)o["exclusive"],
+            LDrawOrigin = o["ldrawOrigin"] is JArray ? Vec3(o["ldrawOrigin"]) : null,
         };
+    }
+
+    static List<(int, int)> AllCells(int w, int d)
+    {
+        var list = new List<(int, int)>(w * d);
+        for (var i = 0; i < w; i++)
+            for (var j = 0; j < d; j++) list.Add((i, j));
+        return list;
     }
 
     static BodyDef ReadBody(JObject o) => new(

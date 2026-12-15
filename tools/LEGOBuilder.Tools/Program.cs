@@ -12,8 +12,12 @@ using Newtonsoft.Json.Linq;
 //       위치: 기본은 바닥(y 최소) = 0, x · z 는 위쪽 스터드 중 가장 작은 것 = (0, 0) (스터드가 없으면 경계 최소 = −0.5). dx,dy,dz 로 더 옮김
 //   categorize <ldraw폴더> <rebrickable폴더> <taxonomy.json> [missing.csv]
 //       LDraw 부품 (parts/*.dat) 을 Rebrickable 자료로 분류 (doc/Lego_Category.md): 앱 묶음 · 시대 · 공용/테마 전용 · 클래식 시리즈
+//   ldraw-pack <ldraw폴더> <taxonomy.json> <Resources/Parts 폴더> [최대삼각형]
+//       분류에서 쌓기용 부품을 골라 parts_ldraw.json + LDraw/ldraw_묶음.bytes (기존 parts_basic · parts_special 과 겹치면 분류만 덧씀)
 return args switch
 {
+    ["ldraw-pack", var dir, var taxonomy, var outDir] => LDrawPack.Run(dir, taxonomy, outDir, ExistingPacks(outDir), 40000),
+    ["ldraw-pack", var dir, var taxonomy, var outDir, var maxTris] => LDrawPack.Run(dir, taxonomy, outDir, ExistingPacks(outDir), int.Parse(maxTris, CultureInfo.InvariantCulture)),
     ["colors", var input, var output] => Colors(input, output),
     ["categorize", var ldraw, var rebrickable, var output] => Categorize(ldraw, rebrickable, output, null),
     ["categorize", var ldraw, var rebrickable, var output, var missing] => Categorize(ldraw, rebrickable, output, missing),
@@ -106,6 +110,9 @@ static int LDrawImport(string dir, string part, string name, string? into, strin
 
 static double R(float x) => Math.Round(x, 4);
 
+static string[] ExistingPacks(string partsDir) =>
+    new[] { "parts_basic.json", "parts_special.json" }.Select(f => Path.Combine(partsDir, f)).Where(File.Exists).ToArray();
+
 static int Categorize(string ldrawDir, string rebrickableDir, string output, string? missingPath)
 {
     var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -146,5 +153,6 @@ static int Usage()
     Console.Error.WriteLine("사용법: LEGOBuilder.Tools colors <LDConfig.ldr> <colors.json>");
     Console.Error.WriteLine("        LEGOBuilder.Tools ldraw-import <ldraw폴더> <부품.dat> <메시이름> [meshes.json] [dx,dy,dz]");
     Console.Error.WriteLine("        LEGOBuilder.Tools categorize <ldraw폴더> <rebrickable폴더> <taxonomy.json> [missing.csv]");
+    Console.Error.WriteLine("        LEGOBuilder.Tools ldraw-pack <ldraw폴더> <taxonomy.json> <Resources/Parts 폴더> [최대삼각형]");
     return 1;
 }

@@ -245,6 +245,23 @@ namespace LEGOBuilder.App.Render
             }
         }
 
+        /// <summary>
+        /// 부품 메시 캐시를 내려놓음 (썸네일만 찍고 모델에는 없는 부품: LDraw 부품 수천 개를 훑어도 메모리가 쌓이지 않게).
+        /// 지금 모델에 있는 부품이면 그대로 둠.
+        /// </summary>
+        public void ReleasePart(PartDef part)
+        {
+            if (loaded is { } l && l.Model.Bricks.Any(b => ReferenceEquals(b.Part, part))) return;
+            if (!parts.Remove(part.Id, out var list)) return;
+            foreach (var (m, _) in list) UnityEngine.Object.Destroy(m);
+            if (meshLibrary == null) return;
+            foreach (var body in part.AllBodies)
+            {
+                if (body.Geom?.Mesh is { } name) meshLibrary.Forget(name);
+                foreach (var m in body.Meshes) meshLibrary.Forget(m.Mesh);
+            }
+        }
+
         public void Dispose()
         {
             foreach (var list in parts.Values) foreach (var (m, _) in list) UnityEngine.Object.Destroy(m);

@@ -26,6 +26,21 @@ public sealed record PartDef
     public string? LDraw { get; init; }
     public string Status { get; init; } = "";
 
+    // ---- 분류 (data/ldraw_taxonomy.json → parts_ldraw.json, doc/Lego_Category.md) ----
+
+    /// <summary>앱 묶음 (PartGroups: brick · slope · plate · tile · technic …). 비면 Type · Family 로 정함 (PartCatalog.GroupOf)</summary>
+    public string Group { get; init; } = "";
+    /// <summary>시대: basic · transition · specialized · modern · unknown (비면 모름)</summary>
+    public string Era { get; init; } = "";
+    /// <summary>처음 나온 해 (Rebrickable 세트 기준, 0 = 모름)</summary>
+    public int Year { get; init; }
+    /// <summary>나온 클래식 시리즈 (1999년까지): Castle · Pirates · Space · Town</summary>
+    public IReadOnlyList<string> Series { get; init; } = Array.Empty<string>();
+    /// <summary>한 대분류 테마 전용이면 그 테마 이름 (80% 이상)</summary>
+    public string? Exclusive { get; init; }
+    /// <summary>LDraw 부품 원점의 로컬 위치 (모델 .ldr 가져오기 · 내보내기). null = 본체 윗면 가운데 (기본 블록 규약)</summary>
+    public System.Numerics.Vector3? LDrawOrigin { get; init; }
+
     public const string MainBody = "main";
 
     /// <summary>기본 블록 (box_studs 한 덩어리)</summary>

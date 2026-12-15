@@ -29,6 +29,12 @@ public sealed class LDrawPartReader
     readonly Func<string, string?> resolve;
     readonly Dictionary<Vector3, int> vertexIndex = new();
 
+    /// <summary>
+    /// stud*.dat 를 빼지 않고 메시에 넣을지 (파일, 앱 좌표 위치, 위 방향인지). null = 모두 뺌 (기본).
+    /// 엔진이 다시 그리는 윗면 스터드만 빼고 옆 · 아래 스터드 · 튜브는 모양으로 남길 때 씀.
+    /// </summary>
+    public Func<string, Vector3, bool, bool>? KeepStud { get; set; }
+
     /// <param name="resolve">파일 이름("s\3665s01.dat", "stud.dat" …) → 내용 (없으면 null)</param>
     public LDrawPartReader(Func<string, string?> resolve) => this.resolve = resolve;
 
@@ -94,13 +100,15 @@ public sealed class LDrawPartReader
                     var sub = string.Join(" ", t.Skip(14));
                     var inv = inverted ^ invertNext ^ (local.GetDeterminant() < 0);
                     invertNext = false;
+                    var stud = false;
                     if (IsStud(sub))
                     {
-                        var at = Vector3.Transform(Vector3.Zero, world);
+                        var at = Convert(Vector3.Transform(Vector3.Zero, world));
                         var up = Vector3.TransformNormal(-Vector3.UnitY, world).Y < 0; // LDraw −y = 위
-                        mesh.Studs.Add((sub, Convert(at), up));
+                        stud = KeepStud == null || !KeepStud(sub, at, up);
+                        if (stud) mesh.Studs.Add((sub, at, up));
                     }
-                    else Walk(sub, world, inv, mesh, depth + 1);
+                    if (!stud) Walk(sub, world, inv, mesh, depth + 1);
                     break;
                 case "3" when t.Length >= 11:
                     Face(mesh, m, t, 3, certified, ccw, inverted);

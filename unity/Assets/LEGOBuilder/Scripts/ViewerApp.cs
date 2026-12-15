@@ -33,6 +33,8 @@ namespace LEGOBuilder.App
         const string SpecialPartsResource = "Parts/parts_special";
         const string SpecialMeshesResource = "Parts/meshes_special";
         const string SampleModelResource = "Models/sample_house";
+        const string LDrawPartsResource = "Parts/parts_ldraw";
+        const string LDrawMeshFolder = "Parts/LDraw/";
 
         BrickRenderer? bricks;
         GhostRenderer? ghosts;
@@ -61,10 +63,13 @@ namespace LEGOBuilder.App
 
             Palette.Install(ColorTable.FromJson(LoadText(ColorsResource)));
             Debug.Log($"색상표 {Palette.Current.All.Count}색 ({Palette.Current.Source})");
+            var started = Time.realtimeSinceStartup;
             db = PartDb.FromJson(LoadText(PartsResource), LoadText(SpecialPartsResource));
+            if (Resources.Load<TextAsset>(LDrawPartsResource) is { } ldrawParts) db.AddPack(ldrawParts.text); // LDraw 에서 넣은 부품 (없어도 됨)
             foreach (var w in db.Warnings) Debug.LogWarning($"부품 DB: {w}");
             var meshes = MeshLibrary.FromJson(LoadText(SpecialMeshesResource));
-            Debug.Log($"부품 {db.Parts.Count}개 · 메시 {meshes.Names.Count}개");
+            meshes.PackLoader = LoadMeshPack;
+            Debug.Log($"부품 {db.Parts.Count}개 ({db.Packs.Count}팩) · 메시 {meshes.Names.Count}개 + LDraw 묶음 ({(Time.realtimeSinceStartup - started) * 1000f:0}ms)");
             store = new ModelStore(System.IO.Path.Combine(Application.persistentDataPath, "Models"));
             var model = FirstModel();
 
@@ -109,6 +114,7 @@ namespace LEGOBuilder.App
             edit.SaveRequested = files.ShowSave;
             newPanel.Init(() => editor.IsDirty, (w, d) => Replace(NewModel.Create(w, d)));
             thumbs.Init(bricks, db.Spec, cam, red);
+            thumbs.Keep = p => ReferenceEquals(p, edit.CurrentPart); // 놓기 고스트가 쓰는 부품 메시는 남김
             panel.Init(edit, thumbs, db.Parts);
             layers.Init(edit);
             SceneLighting.Setup(cam);
@@ -209,6 +215,17 @@ namespace LEGOBuilder.App
             var asset = Resources.Load<TextAsset>(resource);
             if (asset == null) throw new InvalidOperationException($"Resources/{resource} 없음");
             return asset.text;
+        }
+
+        /// <summary>LDraw 메시 묶음 (Resources/Parts/LDraw/묶음.bytes): 처음 쓸 때 한 번 읽고 에셋은 내려놓음 (바이트는 MeshPack 이 가짐)</summary>
+        static byte[]? LoadMeshPack(string pack)
+        {
+            var asset = Resources.Load<TextAsset>(LDrawMeshFolder + pack);
+            if (asset == null) { Debug.LogWarning($"메시 묶음 Resources/{LDrawMeshFolder}{pack} 없음"); return null; }
+            var bytes = asset.bytes;
+            Resources.UnloadAsset(asset);
+            Debug.Log($"메시 묶음 {pack} 읽음 ({bytes.Length / 1024} KB)");
+            return bytes;
         }
 
         static Material LoadMaterial(string resource)

@@ -49,7 +49,7 @@ public static class LDrawModelFile
     public static (Vector3 Pos, float Yaw) ToLDraw(BrickInstance b, Spec spec)
     {
         var p = b.Part;
-        var center = Placement.LocalToWorld(new Vector3((p.W - 1) * 0.5f, p.Height, (p.D - 1) * 0.5f), b.Pivot(spec), b.AngleDeg);
+        var center = Placement.LocalToWorld(Origin(p), b.Pivot(spec), b.AngleDeg);
         return (new Vector3(center.X * Ldu, -center.Y * Ldu, center.Z * Ldu), b.AngleDeg + BaseYaw(p));
     }
 
@@ -58,6 +58,9 @@ public static class LDrawModelFile
     /// 특수 부품 (M6) 은 LDraw 좌표 그대로 변환한 모양이라 0°.
     /// </summary>
     static float BaseYaw(PartDef p) => p.IsBasic && p.W < p.D ? -90f : 0f;
+
+    /// <summary>LDraw 부품 원점의 로컬 위치: 부품에 적힌 값 (LDraw 에서 변환한 부품), 없으면 본체 윗면 가운데</summary>
+    static Vector3 Origin(PartDef p) => p.LDrawOrigin ?? new Vector3((p.W - 1) * 0.5f, p.Height, (p.D - 1) * 0.5f);
 
     static string? FileOf(PartDef p) =>
         p.LDraw is { Length: > 0 } f && !f.Contains('+') && p.Joints.Count == 0 ? f.Trim().ToLowerInvariant() : null;
@@ -123,7 +126,7 @@ public static class LDrawModelFile
             var angle = Placement.AngleDeg(r);
             // 가운데 (윗면) → 피벗: 앱 y 는 위가 +
             var top = new Vector3(c.X, -c.Y, c.Z);
-            var pivot = top - Placement.RotateY(new Vector3((part.W - 1) * 0.5f, part.Height, (part.D - 1) * 0.5f), angle);
+            var pivot = top - Placement.RotateY(Origin(part), angle);
             placed.Add(new BrickInstance(part, pivot.X, (int)MathF.Round(pivot.Y / db.Spec.PlateH), pivot.Z, r, color));
         }
         if (offGrid > 0) warnings.Add($"45° 배수가 아닌 회전 {offGrid}개는 가까운 각도로");
