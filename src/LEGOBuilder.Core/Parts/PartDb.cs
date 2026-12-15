@@ -35,6 +35,19 @@ public sealed class PartDb
 
     public bool TryGet(string id, out PartDef part) => parts.TryGetValue(id, out part!);
 
+    /// <summary>
+    /// 앱이 만든 부품 넣기 · 바꾸기 (갤러리 피규어). 같은 id 가 있으면 그 자리에서 바꿈.
+    /// </summary>
+    public void AddPart(PartDef part)
+    {
+        if (parts.TryGetValue(part.Id, out var old)) order[order.IndexOf(old)] = part;
+        else order.Add(part);
+        parts[part.Id] = part;
+    }
+
+    /// <summary>모델 파일에 함께 저장된 피규어 정의 (JSON) → 부품. 앱이 정함 (없으면 모델의 피규어는 자리표시)</summary>
+    public Func<string, PartDef?>? FigureFactory { get; set; }
+
     public void AddPack(string json)
     {
         var root = JObject.Parse(json);

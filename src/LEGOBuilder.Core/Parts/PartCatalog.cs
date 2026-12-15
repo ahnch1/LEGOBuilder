@@ -68,6 +68,7 @@ public static class PartCatalog
         "plate" => "플레이트",
         "tile" => "타일",
         "ldraw" => CategoryLabel(GroupOf(p)),
+        "figure" => "피규어",
         _ => p.Family switch
         {
             "slope" => p.Id.StartsWith("slope33", StringComparison.Ordinal) ? "슬로프33°" : "슬로프45°",
@@ -80,7 +81,8 @@ public static class PartCatalog
         },
     };
 
-    static bool IsLDraw(PartDef p) => p.Type == "ldraw";
+    /// <summary>이름을 그대로 보여 주는 부품: LDraw 부품 (영어 이름) · 피규어 (갤러리 이름)</summary>
+    static bool IsLDraw(PartDef p) => p.Type is "ldraw" or "figure";
 
     /// <summary>"브릭 2×4", LDraw 부품은 영어 이름 ("Brick 1 x 4 with Studs on Side")</summary>
     public static string Label(PartDef p) => IsLDraw(p) ? p.Name : $"{KindLabel(p)} {p.W}×{p.D}";
@@ -90,6 +92,7 @@ public static class PartCatalog
     /// <summary>카드에 쓰는 짧은 이름: 기본 블록 "2x4", 특수 "슬로프45° 2x1", LDraw "1x4 with Studs on Side" (앞의 종류 낱말 빼고 크기 붙여서)</summary>
     public static string CardLabel(PartDef p)
     {
+        if (p.Type == "figure") return p.Name;
         if (IsLDraw(p))
         {
             var name = SizePattern.Replace(p.Name, "x"); // "1 x 1 x 3" → "1x1x3"
@@ -130,7 +133,7 @@ public static class PartCatalog
     public static List<PartDef> Filter(IEnumerable<PartDef> parts, PartFilter f, ICollection<string> favorites, IReadOnlyDictionary<string, int> usage)
     {
         var list = parts
-            .Where(p => p.Type != "placeholder" && Sections.Contains(GroupOf(p)))
+            .Where(p => p.Type != "placeholder" && p.Status != PartDef.Unlisted && Sections.Contains(GroupOf(p)))
             .Where(p => f.Category switch
             {
                 All => true,

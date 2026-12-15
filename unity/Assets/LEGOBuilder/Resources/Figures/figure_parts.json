@@ -1,0 +1,83 @@
+{
+  "format": "lego-figure-parts",
+  "version": 1,
+  "attribution": "Minifig part geometry converted from the LDraw Parts Library (www.ldraw.org), CC BY 4.0.",
+  "note": "LEGOBuilder.Tools figure-pack 로 만든 파일 (손으로 고치지 않음, 고칠 곳은 data/figure_options.json). 메시 = Resources/Parts/LDraw/ldraw_minifig.bytes",
+  "slots": {
+    "hair": [
+      {"id":"none","name":"민머리","top":0.0,"pieces":[]},
+      {"id":"3901","name":"남자 머리","top":5.152,"pieces":[{"mesh":"ldraw_minifig/hair_3901","role":"hair"}],"colors":{"hair":"reddish_brown"}},
+      {"id":"3625","name":"땋은 머리","top":5.186,"pieces":[{"mesh":"ldraw_minifig/hair_3625","role":"hair"}],"colors":{"hair":"black"}},
+      {"id":"98385","name":"스파이키 헤어","top":5.513,"pieces":[{"mesh":"ldraw_minifig/hair_98385","role":"hair"}],"colors":{"hair":"bright_light_orange"}},
+      {"id":"62711","name":"단발 머리","top":5.254,"pieces":[{"mesh":"ldraw_minifig/hair_62711","role":"hair"}],"colors":{"hair":"black"}},
+      {"id":"4485b","name":"캡 모자","top":5.395,"pieces":[{"mesh":"ldraw_minifig/hair_4485b","role":"hair"}],"colors":{"hair":"red"}},
+      {"id":"71015","name":"왕관","top":5.7,"pieces":[{"mesh":"ldraw_minifig/hair_71015","role":"hair"}],"colors":{"hair":"pearl_gold"}},
+      {"id":"3844","name":"기사 투구","top":5.65,"pieces":[{"mesh":"ldraw_minifig/hair_3844","role":"hair"}],"colors":{"hair":"light_bluish_grey"}},
+      {"id":"3842b","name":"우주 헬멧","top":5.184,"pieces":[{"mesh":"ldraw_minifig/hair_3842b","role":"hair"}],"colors":{"hair":"white"}},
+      {"id":"6131","name":"마법사 모자","top":5.845,"pieces":[{"mesh":"ldraw_minifig/hair_6131","role":"hair"}],"colors":{"hair":"dark_blue"}},
+      {"id":"3624","name":"경찰 모자","top":5.272,"pieces":[{"mesh":"ldraw_minifig/hair_3624","role":"hair"}],"colors":{"hair":"black"}},
+      {"id":"3878","name":"실크햇","top":5.6,"pieces":[{"mesh":"ldraw_minifig/hair_3878","role":"hair"}],"colors":{"hair":"black"}},
+      {"id":"3629","name":"카우보이 모자","top":5.6,"pieces":[{"mesh":"ldraw_minifig/hair_3629","role":"hair"}],"colors":{"hair":"reddish_brown"}},
+      {"id":"3833","name":"공사장 헬멧","top":5.35,"pieces":[{"mesh":"ldraw_minifig/hair_3833","role":"hair"}],"colors":{"hair":"yellow"}},
+      {"id":"2544","name":"해적 모자","top":5.416,"pieces":[{"mesh":"ldraw_minifig/hair_2544","role":"hair"}],"colors":{"hair":"black"}},
+      {"id":"30381","name":"후드","top":5.295,"pieces":[{"mesh":"ldraw_minifig/hair_30381","role":"hair"}],"colors":{"hair":"dark_green"}}
+    ],
+    "face": [
+      {"id":"3626bp01","name":"클래식 스마일","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp01","role":"head"},{"mesh":"ldraw_minifig/head_3626bp01_c0","color":0}]},
+      {"id":"3626bp02","name":"여성 얼굴","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp02","role":"head"},{"mesh":"ldraw_minifig/head_3626bp02_c0","color":0},{"mesh":"ldraw_minifig/head_3626bp02_c4","color":4}]},
+      {"id":"3626bp04","name":"선글라스","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp04","role":"head"},{"mesh":"ldraw_minifig/head_3626bp04_c0","color":0}]},
+      {"id":"3626bp05","name":"눈썹 미소","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp05","role":"head"},{"mesh":"ldraw_minifig/head_3626bp05_c0","color":0}]},
+      {"id":"3626bp0f","name":"진지한 표정","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp0f","role":"head"},{"mesh":"ldraw_minifig/head_3626bp0f_c0","color":0},{"mesh":"ldraw_minifig/head_3626bp0f_c15","color":15}]},
+      {"id":"3626bp03","name":"콧수염","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp03","role":"head"},{"mesh":"ldraw_minifig/head_3626bp03_c0","color":0}]},
+      {"id":"3626bp0c","name":"두꺼운 콧수염","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp0c","role":"head"},{"mesh":"ldraw_minifig/head_3626bp0c_c0","color":0}]},
+      {"id":"3626bp07","name":"주근깨","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp07","role":"head"},{"mesh":"ldraw_minifig/head_3626bp07_c0","color":0},{"mesh":"ldraw_minifig/head_3626bp07_c4","color":4}]},
+      {"id":"3626bp0i","name":"안경","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp0i","role":"head"},{"mesh":"ldraw_minifig/head_3626bp0i_c0","color":0},{"mesh":"ldraw_minifig/head_3626bp0i_c15","color":15},{"mesh":"ldraw_minifig/head_3626bp0i_c70","color":70},{"mesh":"ldraw_minifig/head_3626bp0i_c71","color":71}]},
+      {"id":"3626bp68","name":"사이버 바이저","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp68","role":"head"},{"mesh":"ldraw_minifig/head_3626bp68_c0","color":0},{"mesh":"ldraw_minifig/head_3626bp68_c4","color":4},{"mesh":"ldraw_minifig/head_3626bp68_c14","color":14},{"mesh":"ldraw_minifig/head_3626bp68_c80","color":80}]},
+      {"id":"3626bp63","name":"로봇","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626bp63","role":"head"},{"mesh":"ldraw_minifig/head_3626bp63_c80","color":80}]},
+      {"id":"3626b","name":"민얼굴","top":5.0,"pieces":[{"mesh":"ldraw_minifig/head_3626b","role":"head"}]}
+    ],
+    "torso": [
+      {"id":"973","name":"민무늬","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973","role":"torso"},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"red","arms":"red"}},
+      {"id":"973p0j","name":"후드 티","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p0j","role":"torso"},{"mesh":"ldraw_minifig/torso_973p0j_c0","color":0},{"mesh":"ldraw_minifig/torso_973p0j_c14","color":14},{"mesh":"ldraw_minifig/torso_973p0j_c15","color":15},{"mesh":"ldraw_minifig/torso_973p0j_c80","color":80},{"mesh":"ldraw_minifig/torso_973p0j_c85","color":85},{"mesh":"ldraw_minifig/torso_973p0j_c321","color":321},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"dark_bluish_grey","arms":"dark_bluish_grey"}},
+      {"id":"973p1f","name":"경찰 제복","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p1f","role":"torso"},{"mesh":"ldraw_minifig/torso_973p1f_c15","color":15},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"white","arms":"white"}},
+      {"id":"973p90","name":"우주복","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p90","role":"torso"},{"mesh":"ldraw_minifig/torso_973p90_c0","color":0},{"mesh":"ldraw_minifig/torso_973p90_c4","color":4},{"mesh":"ldraw_minifig/torso_973p90_c15","color":15},{"mesh":"ldraw_minifig/torso_973p90_c82","color":82},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"blue","arms":"blue"}},
+      {"id":"973p18","name":"정장","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p18","role":"torso"},{"mesh":"ldraw_minifig/torso_973p18_c0","color":0},{"mesh":"ldraw_minifig/torso_973p18_c15","color":15},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"white","arms":"black"}},
+      {"id":"973p4d","name":"기사 갑옷","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p4d","role":"torso"},{"mesh":"ldraw_minifig/torso_973p4d_c0","color":0},{"mesh":"ldraw_minifig/torso_973p4d_c1","color":1},{"mesh":"ldraw_minifig/torso_973p4d_c4","color":4},{"mesh":"ldraw_minifig/torso_973p4d_c14","color":14},{"mesh":"ldraw_minifig/torso_973p4d_c15","color":15},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"light_bluish_grey","arms":"light_bluish_grey"}},
+      {"id":"973p31","name":"해적 줄무늬","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p31","role":"torso"},{"mesh":"ldraw_minifig/torso_973p31_c0","color":0},{"mesh":"ldraw_minifig/torso_973p31_c4","color":4},{"mesh":"ldraw_minifig/torso_973p31_c15","color":15},{"mesh":"ldraw_minifig/torso_973p31_c82","color":82},{"mesh":"ldraw_minifig/torso_973p31_c484","color":484},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"white","arms":"white"}},
+      {"id":"973p36","name":"해적 선장","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p36","role":"torso"},{"mesh":"ldraw_minifig/torso_973p36_c2","color":2},{"mesh":"ldraw_minifig/torso_973p36_c14","color":14},{"mesh":"ldraw_minifig/torso_973p36_c15","color":15},{"mesh":"ldraw_minifig/torso_973p36_c484","color":484},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"dark_blue","arms":"dark_blue"}},
+      {"id":"973p1b","name":"멜빵 바지","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p1b","role":"torso"},{"mesh":"ldraw_minifig/torso_973p1b_c0","color":0},{"mesh":"ldraw_minifig/torso_973p1b_c1","color":1},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"white","arms":"white"}},
+      {"id":"973p21","name":"소방관","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p21","role":"torso"},{"mesh":"ldraw_minifig/torso_973p21_c4","color":4},{"mesh":"ldraw_minifig/torso_973p21_c14","color":14},{"mesh":"ldraw_minifig/torso_973p21_c15","color":15},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"black","arms":"black"}},
+      {"id":"973p2a","name":"요리사","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p2a","role":"torso"},{"mesh":"ldraw_minifig/torso_973p2a_c0","color":0},{"mesh":"ldraw_minifig/torso_973p2a_c4","color":4},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"white","arms":"white"}},
+      {"id":"973p24","name":"의사","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p24","role":"torso"},{"mesh":"ldraw_minifig/torso_973p24_c0","color":0},{"mesh":"ldraw_minifig/torso_973p24_c4","color":4},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"white","arms":"white"}},
+      {"id":"973p0b","name":"지퍼 재킷","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p0b","role":"torso"},{"mesh":"ldraw_minifig/torso_973p0b_c0","color":0},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"black","arms":"black"}},
+      {"id":"973p1d","name":"줄무늬 티","top":4.2,"pieces":[{"mesh":"ldraw_minifig/torso_973p1d","role":"torso"},{"mesh":"ldraw_minifig/torso_973p1d_c0","color":0},{"mesh":"ldraw_minifig/torso_973p1d_c1","color":1},{"mesh":"ldraw_minifig/arm_r_3818","role":"arms"},{"mesh":"ldraw_minifig/arm_l_3819","role":"arms"},{"mesh":"ldraw_minifig/hand_r_3820","role":"hands"},{"mesh":"ldraw_minifig/hand_l_3820","role":"hands"}],"colors":{"torso":"white","arms":"white"}}
+    ],
+    "legs": [
+      {"id":"plain","name":"기본 바지","top":2.55,"pieces":[{"mesh":"ldraw_minifig/hips_3815b","role":"hips"},{"mesh":"ldraw_minifig/legs_3816c","role":"legs"},{"mesh":"ldraw_minifig/legs_3817c","role":"legs"}]},
+      {"id":"short","name":"짧은 다리","top":2.55,"pieces":[{"mesh":"ldraw_minifig/hips_41879a","role":"legs"}]},
+      {"id":"pockets","name":"카고 팬츠","top":2.55,"pieces":[{"mesh":"ldraw_minifig/hips_3815bp0r","role":"hips"},{"mesh":"ldraw_minifig/hips_3815bp0r_c72","color":72},{"mesh":"ldraw_minifig/legs_3816cp0r","role":"legs"},{"mesh":"ldraw_minifig/legs_3816cp0r_c72","color":72},{"mesh":"ldraw_minifig/legs_3817cp0r","role":"legs"},{"mesh":"ldraw_minifig/legs_3817cp0r_c72","color":72}],"colors":{"hips":"dark_tan","legs":"dark_tan"}},
+      {"id":"armour","name":"갑옷 하의","top":2.55,"pieces":[{"mesh":"ldraw_minifig/hips_3815bp41","role":"hips"},{"mesh":"ldraw_minifig/hips_3815bp41_c300","color":300},{"mesh":"ldraw_minifig/legs_3816cp41","role":"legs"},{"mesh":"ldraw_minifig/legs_3816cp41_c87","color":87},{"mesh":"ldraw_minifig/legs_3816cp41_c300","color":300},{"mesh":"ldraw_minifig/legs_3817cp41","role":"legs"},{"mesh":"ldraw_minifig/legs_3817cp41_c87","color":87},{"mesh":"ldraw_minifig/legs_3817cp41_c300","color":300}],"colors":{"hips":"light_bluish_grey","legs":"light_bluish_grey"}},
+      {"id":"stripes","name":"작업복 바지","top":2.55,"pieces":[{"mesh":"ldraw_minifig/hips_3815b","role":"hips"},{"mesh":"ldraw_minifig/legs_3816cp71","role":"legs"},{"mesh":"ldraw_minifig/legs_3816cp71_c19","color":19},{"mesh":"ldraw_minifig/legs_3816cp71_c27","color":27},{"mesh":"ldraw_minifig/legs_3816cp71_c80","color":80},{"mesh":"ldraw_minifig/legs_3817cp71","role":"legs"},{"mesh":"ldraw_minifig/legs_3817cp71_c19","color":19},{"mesh":"ldraw_minifig/legs_3817cp71_c27","color":27},{"mesh":"ldraw_minifig/legs_3817cp71_c80","color":80}],"colors":{"hips":"dark_blue","legs":"dark_blue"}}
+    ],
+    "left": [
+      {"id":"none","name":"없음","top":0.0,"pieces":[]},
+      {"id":"3846","name":"방패","top":2.96,"pieces":[{"mesh":"ldraw_minifig/hand_l_3846","role":"left"}],"colors":{"left":"light_bluish_grey"}},
+      {"id":"3876","name":"둥근 방패","top":3.46,"pieces":[{"mesh":"ldraw_minifig/hand_l_3876","role":"left"}],"colors":{"left":"reddish_brown"}},
+      {"id":"3899","name":"머그컵","top":3.015,"pieces":[{"mesh":"ldraw_minifig/hand_l_3899","role":"left"}],"colors":{"left":"white"}},
+      {"id":"6124b","name":"마법 지팡이","top":4.855,"pieces":[{"mesh":"ldraw_minifig/hand_l_6124b","role":"left"}],"colors":{"left":"black"}},
+      {"id":"3962b","name":"무전기","top":4.084,"pieces":[{"mesh":"ldraw_minifig/hand_l_3962b","role":"left"}],"colors":{"left":"black"}},
+      {"id":"40359a","name":"황금 열쇠","top":2.564,"pieces":[{"mesh":"ldraw_minifig/hand_l_40359a","role":"left"}],"colors":{"left":"pearl_gold"}},
+      {"id":"3959","name":"횃불","top":3.378,"pieces":[{"mesh":"ldraw_minifig/hand_l_3959","role":"left"}],"colors":{"left":"reddish_brown"}}
+    ],
+    "right": [
+      {"id":"none","name":"없음","top":0.0,"pieces":[]},
+      {"id":"64567a","name":"광선검","top":5.189,"pieces":[{"mesh":"ldraw_minifig/hand_r_64567a","role":"right"},{"mesh":"ldraw_minifig/hand_r_30374x0_c36","color":36}],"colors":{"right":"light_bluish_grey"}},
+      {"id":"3847","name":"소드","top":4.367,"pieces":[{"mesh":"ldraw_minifig/hand_r_3847","role":"right"}],"colors":{"right":"light_bluish_grey"}},
+      {"id":"4006","name":"렌치","top":3.293,"pieces":[{"mesh":"ldraw_minifig/hand_r_4006","role":"right"}],"colors":{"right":"light_bluish_grey"}},
+      {"id":"64644","name":"망원경","top":2.613,"pieces":[{"mesh":"ldraw_minifig/hand_r_64644","role":"right"}],"colors":{"right":"black"}},
+      {"id":"3837","name":"삽","top":3.788,"pieces":[{"mesh":"ldraw_minifig/hand_r_3837","role":"right"}],"colors":{"right":"black"}},
+      {"id":"3899","name":"머그컵","top":3.015,"pieces":[{"mesh":"ldraw_minifig/hand_r_3899","role":"right"}],"colors":{"right":"white"}},
+      {"id":"3962b","name":"무전기","top":4.356,"pieces":[{"mesh":"ldraw_minifig/hand_r_3962b","role":"right"}],"colors":{"right":"black"}}
+    ]
+  }
+}

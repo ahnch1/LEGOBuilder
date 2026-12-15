@@ -22,6 +22,10 @@ public static class ModelWriter
         if (packs.Count > 0) root["packs"] = new JArray(packs);
         if (model.Baseplate is { } bp)
             root["baseplate"] = new JObject { ["w"] = bp.W, ["d"] = bp.D, ["c"] = bp.Color.FileName };
+        // 피규어: 정의를 함께 저장 (갤러리에 없는 컴퓨터에서도 열림)
+        var figures = model.Bricks.Where(b => !b.IsPlaceholder && b.Part.Figure != null).GroupBy(b => b.Part.Id).ToList();
+        if (figures.Count > 0)
+            root["figures"] = new JObject(figures.Select(g => new JProperty(g.Key, JObject.Parse(g.First().Part.Figure!))));
         root["bricks"] = new JArray(model.Bricks.Select(Brick));
         return Compact(root);
     }

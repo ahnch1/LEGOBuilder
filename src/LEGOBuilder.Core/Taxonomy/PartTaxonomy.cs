@@ -83,7 +83,7 @@ public static class PartTaxonomy
             Match = num == null ? "none" : match,
             Category = category,
             CategorySource = part != null ? "rebrickable" : "ldraw",
-            Group = PartGroups.ForRebrickable(category),
+            Group = PartGroups.For(category, h.Description),
             Year = year,
             Era = EraRules.Classify(year, category, baseMold ?? id),
             Themes = ThemeUsage.From(byRoot),

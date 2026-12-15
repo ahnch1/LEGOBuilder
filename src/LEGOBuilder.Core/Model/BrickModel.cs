@@ -22,7 +22,11 @@ public sealed record BrickInstance(PartDef Part, float X, int Y, float Z, int R,
     /// <summary>관절 각도 (도, 관절 id → 각도). null = 기본 자세 (M7)</summary>
     public IReadOnlyDictionary<string, float>? Joints { get; init; }
 
-    public LegoColor SlotColor(string slot) => Slots != null && Slots.TryGetValue(slot, out var c) ? c : Color;
+    /// <summary>슬롯 색: 블록의 슬롯 색 → 부품의 슬롯 기본 색 (피규어) → 블록 색</summary>
+    public LegoColor SlotColor(string slot) =>
+        Slots != null && Slots.TryGetValue(slot, out var c) ? c
+        : Part.SlotDefaults != null && Part.SlotDefaults.TryGetValue(slot, out var d) ? d
+        : Color;
 
     public float JointAngle(JointDef j) => j.Clamp(Joints != null && Joints.TryGetValue(j.Id, out var a) ? a : j.Default);
 

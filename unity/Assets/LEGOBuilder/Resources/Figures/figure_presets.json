@@ -1,0 +1,11 @@
+{
+  "format": "lego-figures",
+  "version": 1,
+  "note": "피규어 갤러리 기본 피규어 (doc/Figure gallery.md 3.4). 부위 id 는 figure_parts.json 의 선택지 id",
+  "figures": [
+    {"id":"preset_space","name":"우주 탐험가","parts":{"hair":"3842b","face":"3626bp01","torso":"973p90","legs":"plain","left":"3962b","right":"64644"},"colors":{"hair":"blue","head":"yellow","torso":"blue","arms":"blue","hands":"yellow","hips":"black","legs":"blue","left":"black","right":"black"}},
+    {"id":"preset_knight","name":"왕국 기사","parts":{"hair":"3844","face":"3626bp05","torso":"973p4d","legs":"armour","left":"3846","right":"3847"},"colors":{"hair":"light_bluish_grey","head":"yellow","torso":"light_bluish_grey","arms":"black","hands":"yellow","hips":"black","legs":"light_bluish_grey","left":"light_bluish_grey","right":"light_bluish_grey"}},
+    {"id":"preset_hipster","name":"스트릿 힙스터","parts":{"hair":"4485b","face":"3626bp04","torso":"973p0j","legs":"pockets","left":"3899","right":"none"},"colors":{"hair":"black","head":"yellow","torso":"dark_bluish_grey","arms":"dark_bluish_grey","hands":"yellow","hips":"dark_tan","legs":"dark_tan","left":"white","right":"light_bluish_grey"}},
+    {"id":"preset_agent","name":"시크릿 요원","parts":{"hair":"62711","face":"3626bp68","torso":"973p18","legs":"plain","left":"40359a","right":"3962b"},"colors":{"hair":"black","head":"yellow","torso":"white","arms":"black","hands":"yellow","hips":"black","legs":"black","left":"pearl_gold","right":"black"}}
+  ]
+}

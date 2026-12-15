@@ -2,7 +2,8 @@ namespace LEGOBuilder.Core.Taxonomy;
 
 /// <summary>
 /// 앱 부품 묶음: Rebrickable 분류 (part_categories.csv 이름) → 브릭 패널용 묶음 + 쌓기 모델러에 넣을지 (Build).
-/// 스티커 · 듀플로 · 모듈렉스 · 미니돌 · 비시스템 부품 등은 Build = false (스터드 쌓기와 맞지 않음).
+/// 스티커 · 쿼트로 · 프리모 · 모듈렉스 · 미니돌 · 비시스템 부품 등은 Build = false (스터드 쌓기와 맞지 않음).
+/// 듀플로는 따로 묶음 (이름이 "Duplo" 로 시작하면 분류와 상관없이 듀플로). 피규어 = 갤러리에 등록한 미니피규어 (Core.Figures, 부품 DB 팩에는 없음).
 /// Rebrickable 에 없는 LDraw 부품은 .dat 의 !CATEGORY (또는 설명 첫 낱말) 를 Rebrickable 분류로 바꿔서 씀.
 /// </summary>
 public static class PartGroups
@@ -22,11 +23,13 @@ public static class PartGroups
     public static readonly Group Vehicle = new("vehicle", "탈것", true);
     public static readonly Group Nature = new("nature", "동물 · 자연", true);
     public static readonly Group Decor = new("decor", "소품 · 기타", true);
+    public static readonly Group Duplo = new("duplo", "듀플로", true);
+    public static readonly Group Figure = new("figure", "피규어", true);
     public static readonly Group Minifig = new("minifig", "미니피규어", false);
     public static readonly Group Excluded = new("excluded", "제외", false);
 
     public static IReadOnlyList<Group> All { get; } = new[]
-        { Brick, Slope, Plate, Tile, Baseplate, WindowDoor, Panel, Hinge, Technic, Wheel, Vehicle, Nature, Decor, Minifig, Excluded };
+        { Brick, Slope, Plate, Tile, Baseplate, WindowDoor, Panel, Hinge, Technic, Wheel, Vehicle, Nature, Decor, Duplo, Figure, Minifig, Excluded };
 
     static readonly Dictionary<string, Group> ByRebrickable = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -52,7 +55,7 @@ public static class PartGroups
         ["Minifigs"] = Minifig, ["Minifig Accessories"] = Minifig, ["Minifig Heads"] = Minifig, ["Minifig Upper Body"] = Minifig,
         ["Minifig Lower Body"] = Minifig, ["Minifig Headwear"] = Minifig, ["Minifig Hipwear"] = Minifig, ["Minifig Neckwear"] = Minifig,
         ["Minifig Headwear Accessories"] = Minifig, ["Minifig Shields, Weapons, & Tools"] = Minifig,
-        ["Stickers"] = Excluded, ["Duplo, Quatro and Primo"] = Excluded, ["Large Buildable Figures"] = Excluded,
+        ["Stickers"] = Excluded, ["Duplo, Quatro and Primo"] = Duplo, ["Large Buildable Figures"] = Excluded,
         ["Belville, Scala and Fabuland"] = Excluded, ["Znap"] = Excluded, ["Clikits"] = Excluded, ["HO Scale"] = Excluded,
         ["Non-Buildable Figures (Duplo, Fabuland, etc)"] = Excluded, ["Minidoll Heads"] = Excluded, ["Minidoll Upper Body"] = Excluded,
         ["Minidoll Lower Body"] = Excluded, ["Modulex"] = Excluded, ["Non-System Parts"] = Excluded, ["Pen & Watch"] = Excluded,
@@ -87,6 +90,17 @@ public static class PartGroups
     /// <summary>Rebrickable 분류 → 앱 묶음 (모르는 분류 = 소품 · 기타)</summary>
     public static Group ForRebrickable(string? category) =>
         category != null && ByRebrickable.TryGetValue(category, out var g) ? g : Decor;
+
+    /// <summary>
+    /// 이름까지 보고 정함: "Duplo …" = 듀플로 (탈것 · 바닥판으로 분류된 듀플로 부품도), 듀플로 분류 안의 쿼트로 · 프리모 = 제외
+    /// </summary>
+    public static Group For(string? category, string? name)
+    {
+        var n = name?.TrimStart('~', '_', ' ') ?? "";
+        if (n.StartsWith("Duplo", StringComparison.OrdinalIgnoreCase)) return Duplo;
+        var g = ForRebrickable(category);
+        return g == Duplo ? Excluded : g;
+    }
 
     /// <summary>LDraw 분류 (!CATEGORY 또는 설명 첫 낱말) → Rebrickable 분류 이름 (모르면 "Other")</summary>
     public static string RebrickableForLDraw(string? ldrawCategory) =>

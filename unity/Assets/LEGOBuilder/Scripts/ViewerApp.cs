@@ -24,7 +24,8 @@ namespace LEGOBuilder.App
     ///   -lbImport 파일.ldr (LDraw 모델 가져오기), -lbExport ldr|gltf|stl[=경로] (내보내기, 클릭 뒤), -lbExchange (가져오기 · 내보내기 창),
     ///   -lbMode view|place|paint|erase|joint, -lbJoint 관절=각도,… · -lbSlot 슬롯 (관절 모드 클릭으로 고른 블록에) · -lbSpin 각도 (바퀴 · 턴테이블 돌린 모습), -lbPart 부품id, -lbRot 0~7, -lbColor 색, -lbAlpha 0.1~1, -lbPointer x,y (포인터 고정), -lbClick (그 자리 클릭),
     ///   -lbLight day|studio|evening, -lbShadow off|low|medium|high, -lbShowcase, -lbTurntable 속도, -lbNoBaseplate,
-    ///   -lbSettings (보기 설정 창 열기), -lbCapture 파일.png (UI 없는 스크린샷, -lbShot 전에), -lbLayer n (레이어 상한), -lbSaveAs 이름 (클릭 뒤 보관함에 저장), -lbModel 이름 (보관함의 모델 열기), -lbFresh (자동 저장 무시하고 샘플), -lbNew [가로x세로] (새로 만들기 창, 크기를 주면 바로 새 모델), -lbShot 파일.png (찍고 종료, 자동 저장 안 함)
+    ///   -lbSettings (보기 설정 창 열기), -lbCapture 파일.png (UI 없는 스크린샷, -lbShot 전에), -lbLayer n (레이어 상한), -lbSaveAs 이름 (클릭 뒤 보관함에 저장), -lbModel 이름 (보관함의 모델 열기), -lbFresh (자동 저장 무시하고 샘플), -lbNew [가로x세로] (새로 만들기 창, 크기를 주면 바로 새 모델),
+    ///   -lbFigure [피규어id] (피규어 갤러리 열기) · -lbFigureRandom n (랜덤 조합 n번), -lbShot 파일.png (찍고 종료, 자동 저장 안 함)
     /// </summary>
     public sealed partial class ViewerApp : MonoBehaviour
     {
@@ -45,6 +46,8 @@ namespace LEGOBuilder.App
         FilePanel? files;
         ExchangePanel? exchange;
         NewModelPanel? newPanel;
+        FigurePanel? figurePanel;
+        FigureLibrary figures = null!;
         ViewOptions? view;
         PartDb db = null!;
         ModelStore store = null!;
@@ -70,6 +73,7 @@ namespace LEGOBuilder.App
             var meshes = MeshLibrary.FromJson(LoadText(SpecialMeshesResource));
             meshes.PackLoader = LoadMeshPack;
             Debug.Log($"부품 {db.Parts.Count}개 ({db.Packs.Count}팩) · 메시 {meshes.Names.Count}개 + LDraw 묶음 ({(Time.realtimeSinceStartup - started) * 1000f:0}ms)");
+            figures = LoadFigures(); // 모델보다 먼저: 모델 파일의 피규어를 부품으로
             store = new ModelStore(System.IO.Path.Combine(Application.persistentDataPath, "Models"));
             var model = FirstModel();
 
@@ -95,11 +99,13 @@ namespace LEGOBuilder.App
             var viewPanel = gameObject.AddComponent<ViewPanel>();
             var jointPanel = gameObject.AddComponent<JointPanel>();
             var selection = gameObject.AddComponent<SelectionTool>();
+            figurePanel = gameObject.AddComponent<FigurePanel>();
+            var figurePreview = gameObject.AddComponent<FigurePreview>();
             input = gameObject.AddComponent<ViewerInput>();
             // 뷰포트 밖 (툴바 · 왼쪽 패널 · 아래 바) 이거나 떠 있는 창 위면 3D 입력을 받지 않음
-            input.Init(rig, p => !Theme.Hit(Theme.Viewport, p) || files.Contains(p) || exchange.Contains(p) || newPanel.Contains(p) || hud.Contains(p) || viewPanel.Contains(p)
+            input.Init(rig, p => !Theme.Hit(Theme.Viewport, p) || files.Contains(p) || exchange.Contains(p) || newPanel.Contains(p) || figurePanel.Contains(p) || hud.Contains(p) || viewPanel.Contains(p)
                 || panel.Contains(p) || layers.Contains(p) || colors.Contains(p) || jointPanel.Contains(p) || selection.Contains(p));
-            input.KeysBlocked = () => files.IsOpen || exchange.IsOpen || newPanel.IsOpen || panel.Typing;
+            input.KeysBlocked = () => files.IsOpen || exchange.IsOpen || newPanel.IsOpen || figurePanel.IsOpen || panel.Typing;
 
             edit = gameObject.AddComponent<EditController>();
             var firstPart = db.TryGet("brick_2x4", out var p24) ? p24 : db.Parts.First();
@@ -116,6 +122,10 @@ namespace LEGOBuilder.App
             thumbs.Init(bricks, db.Spec, cam, red);
             thumbs.Keep = p => ReferenceEquals(p, edit.CurrentPart); // 놓기 고스트가 쓰는 부품 메시는 남김
             panel.Init(edit, thumbs, db.Parts);
+            figurePreview.Init(bricks, db.Spec, cam);
+            figurePanel.Init(figures, figurePreview, thumbs, edit);
+            panel.OpenFigures = () => figurePanel.Show();
+            figures.Changed += () => panel.Refresh(db.Parts);
             layers.Init(edit);
             SceneLighting.Setup(cam);
             view = gameObject.AddComponent<ViewOptions>();
@@ -127,7 +137,7 @@ namespace LEGOBuilder.App
                 info: () => colors.Hover.Length > 0 ? colors.Hover : panel.Hover.Length > 0 ? panel.Hover : Info(editor),
                 onNew: newPanel.Show,
                 onSample: () => files.ConfirmIfDirty("샘플 열기를", () => Replace(LoadSample())),
-                onOpen: files.ShowOpen, onSave: files.ShowSave, onExchange: exchange.Show);
+                onOpen: files.ShowOpen, onSave: files.ShowSave, onExchange: exchange.Show, onFigures: () => figurePanel.Show());
             if (Arg("-lbShot") == null && Arg("-lbStress") == null) gameObject.AddComponent<AutoSaver>().Init(store, editor);
 
             ApplyCommandLine();
@@ -148,6 +158,7 @@ namespace LEGOBuilder.App
         {
             var m = editor.Model;
             var last = view != null && view.Status.Length > 0 ? view.Status
+                : figurePanel != null && figurePanel.Status.Length > 0 && (edit == null || edit.Status.Length == 0) ? figurePanel.Status
                 : exchange != null && exchange.Status.Length > 0 && (edit == null || edit.Status.Length == 0) ? exchange.Status
                 : files != null && files.Status.Length > 0 && (edit == null || edit.Status.Length == 0) ? files.Status : edit?.Status ?? "";
             if (Ui.Showcase) return $"블록 {m.Bricks.Count}개 · {view?.Preset.Label} 조명{(last.Length > 0 ? $" · {last}" : "")}";

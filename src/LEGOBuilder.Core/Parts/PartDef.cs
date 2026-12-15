@@ -8,7 +8,7 @@ namespace LEGOBuilder.Core.Parts;
 public sealed record PartDef
 {
     public string Id { get; init; } = "";
-    public string Type { get; init; } = "";       // brick · plate · tile · special · placeholder
+    public string Type { get; init; } = "";       // brick · plate · tile · special · ldraw · figure · placeholder
     public string Family { get; init; } = "";     // slope · inverted_slope · hinge · turntable · wheel · pole …
     public string Pack { get; init; } = "";
     public string Name { get; init; } = "";
@@ -25,6 +25,15 @@ public sealed record PartDef
     public IReadOnlyList<string> ColorSlots { get; init; } = Array.Empty<string>();
     public string? LDraw { get; init; }
     public string Status { get; init; } = "";
+
+    /// <summary>슬롯의 기본 색 (피규어: 부위 색 · 무늬 색). 블록에 슬롯 색이 없으면 이 색, 이것도 없으면 블록 색</summary>
+    public IReadOnlyDictionary<string, Colors.LegoColor>? SlotDefaults { get; init; }
+
+    /// <summary>피규어 부품이면 그 정의 (lego-figures 의 항목 하나, JSON 한 줄). 모델 파일에 함께 저장해 갤러리 없이도 열 수 있게 함</summary>
+    public string? Figure { get; init; }
+
+    /// <summary>Status 값: 부품 패널에 내놓지 않음 (갤러리에서 지운 피규어 · 모델 파일에만 있던 피규어)</summary>
+    public const string Unlisted = "unlisted";
 
     // ---- 분류 (data/ldraw_taxonomy.json → parts_ldraw.json, doc/Lego_Category.md) ----
 

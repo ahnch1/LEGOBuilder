@@ -1,0 +1,88 @@
+{
+  "note": "피규어 갤러리 부위 선택지 (손으로 고치는 파일). 도구: dotnet run --project tools/LEGOBuilder.Tools -- figure-pack \"doc/LDraw complete/ldraw\" data/figure_options.json unity/Assets/LEGOBuilder/Resources",
+  "help": {
+    "id": "LDraw 부품 번호 (parts 가 없으면 id.dat 하나를 이 부위의 기본 자리에)",
+    "parts": "\"파일:부위색[@자리]\" 목록. 자리 = hair · head · torso · arm_r · arm_l · hand_r · hand_l · hips · legs (생략하면 부위색과 같은 자리)",
+    "extra": "같은 자리에 붙이는 다른 부품 (LDraw 줄 형식: \"색 x y z a b c d e f g h i 파일\", 색 16 = 부위색)",
+    "m": "기본 자리 안에서 돌릴 때 3×3 행렬 (a b c d e f g h i, LDraw 순서), at = 위치 (LDU). 손 자리의 역행렬이면 몸 기준으로 똑바로 섬",
+    "color": "고를 때 부위 기본 색 (상체 = 몸통 · 팔, 하체 = 엉덩이 · 다리). colors 로 부위마다 따로 줄 수도 있음",
+    "상체": "팔 (3818 · 3819) 과 손 (3820) 은 도구가 붙임"
+  },
+  "slots": {
+    "hair": [
+      { "id": "none", "name": "민머리" },
+      { "id": "3901", "name": "남자 머리", "color": "reddish_brown" },
+      { "id": "3625", "name": "땋은 머리", "color": "black" },
+      { "id": "98385", "name": "스파이키 헤어", "color": "bright_light_orange" },
+      { "id": "62711", "name": "단발 머리", "color": "black" },
+      { "id": "4485b", "name": "캡 모자", "color": "red" },
+      { "id": "71015", "name": "왕관", "color": "pearl_gold" },
+      { "id": "3844", "name": "기사 투구", "color": "light_bluish_grey" },
+      { "id": "3842b", "name": "우주 헬멧", "color": "white" },
+      { "id": "6131", "name": "마법사 모자", "color": "dark_blue" },
+      { "id": "3624", "name": "경찰 모자", "color": "black" },
+      { "id": "3878", "name": "실크햇", "color": "black" },
+      { "id": "3629", "name": "카우보이 모자", "color": "reddish_brown" },
+      { "id": "3833", "name": "공사장 헬멧", "color": "yellow" },
+      { "id": "2544", "name": "해적 모자", "color": "black" },
+      { "id": "30381", "name": "후드", "color": "dark_green" }
+    ],
+    "face": [
+      { "id": "3626bp01", "name": "클래식 스마일" },
+      { "id": "3626bp02", "name": "여성 얼굴" },
+      { "id": "3626bp04", "name": "선글라스" },
+      { "id": "3626bp05", "name": "눈썹 미소" },
+      { "id": "3626bp0f", "name": "진지한 표정" },
+      { "id": "3626bp03", "name": "콧수염" },
+      { "id": "3626bp0c", "name": "두꺼운 콧수염" },
+      { "id": "3626bp07", "name": "주근깨" },
+      { "id": "3626bp0i", "name": "안경" },
+      { "id": "3626bp68", "name": "사이버 바이저" },
+      { "id": "3626bp63", "name": "로봇" },
+      { "id": "3626b", "name": "민얼굴" }
+    ],
+    "torso": [
+      { "id": "973", "name": "민무늬", "color": "red" },
+      { "id": "973p0j", "name": "후드 티", "color": "dark_bluish_grey" },
+      { "id": "973p1f", "name": "경찰 제복", "color": "white", "colors": { "arms": "white" } },
+      { "id": "973p90", "name": "우주복", "color": "blue" },
+      { "id": "973p18", "name": "정장", "color": "white", "colors": { "arms": "black" } },
+      { "id": "973p4d", "name": "기사 갑옷", "color": "light_bluish_grey" },
+      { "id": "973p31", "name": "해적 줄무늬", "color": "white" },
+      { "id": "973p36", "name": "해적 선장", "color": "dark_blue" },
+      { "id": "973p1b", "name": "멜빵 바지", "color": "white" },
+      { "id": "973p21", "name": "소방관", "color": "black" },
+      { "id": "973p2a", "name": "요리사", "color": "white" },
+      { "id": "973p24", "name": "의사", "color": "white" },
+      { "id": "973p0b", "name": "지퍼 재킷", "color": "black" },
+      { "id": "973p1d", "name": "줄무늬 티", "color": "white" }
+    ],
+    "legs": [
+      { "id": "plain", "name": "기본 바지", "parts": ["3815b:hips", "3816c:legs", "3817c:legs"] },
+      { "id": "short", "name": "짧은 다리", "parts": ["41879a:legs@hips"] },
+      { "id": "pockets", "name": "카고 팬츠", "parts": ["3815bp0r:hips", "3816cp0r:legs", "3817cp0r:legs"], "color": "dark_tan" },
+      { "id": "armour", "name": "갑옷 하의", "parts": ["3815bp41:hips", "3816cp41:legs", "3817cp41:legs"], "color": "light_bluish_grey" },
+      { "id": "stripes", "name": "작업복 바지", "parts": ["3815b:hips", "3816cp71:legs", "3817cp71:legs"], "color": "dark_blue" }
+    ],
+    "left": [
+      { "id": "none", "name": "없음" },
+      { "id": "3846", "name": "방패", "color": "light_bluish_grey", "m": [0.985, -0.17, 0, 0.1202, 0.6964, 0.707, -0.1202, -0.6964, 0.707] },
+      { "id": "3876", "name": "둥근 방패", "color": "reddish_brown", "m": [0.985, -0.17, 0, 0.1202, 0.6964, 0.707, -0.1202, -0.6964, 0.707] },
+      { "id": "3899", "name": "머그컵", "color": "white" },
+      { "id": "6124b", "name": "마법 지팡이", "color": "black" },
+      { "id": "3962b", "name": "무전기", "color": "black" },
+      { "id": "40359a", "name": "황금 열쇠", "color": "pearl_gold" },
+      { "id": "3959", "name": "횃불", "color": "reddish_brown" }
+    ],
+    "right": [
+      { "id": "none", "name": "없음" },
+      { "id": "64567a", "name": "광선검", "color": "light_bluish_grey", "extra": ["36 0 0 0 1 0 0 0 -1 0 0 0 -1 30374.dat"] },
+      { "id": "3847", "name": "소드", "color": "light_bluish_grey" },
+      { "id": "4006", "name": "렌치", "color": "light_bluish_grey" },
+      { "id": "64644", "name": "망원경", "color": "black" },
+      { "id": "3837", "name": "삽", "color": "black" },
+      { "id": "3899", "name": "머그컵", "color": "white" },
+      { "id": "3962b", "name": "무전기", "color": "black" }
+    ]
+  }
+}

@@ -9,6 +9,9 @@ public sealed class LDrawMesh
     public List<Vector3> Vertices { get; } = new();
     public List<(int A, int B, int C)> Faces { get; } = new();
 
+    /// <summary>면마다 LDraw 색 번호 (Faces 와 같은 순서). <see cref="LDrawPartReader.MainColor"/> = 부품 본래 색 (16 상속)</summary>
+    public List<int> FaceColors { get; } = new();
+
     /// <summary>stud*.dat 참조 (이름, 위치, 위 방향인지)</summary>
     public List<(string File, Vector3 At, bool Up)> Studs { get; } = new();
 
@@ -26,6 +29,9 @@ public sealed class LDrawMesh
 public sealed class LDrawPartReader
 {
     const float Ldu = 20f;
+
+    /// <summary>LDraw 의 "본래 색" (16): 부품을 놓는 쪽이 정하는 색. 24 (모서리 색) 도 이것으로 봄</summary>
+    public const int MainColor = 16;
     readonly Func<string, string?> resolve;
     readonly Dictionary<Vector3, int> vertexIndex = new();
 
@@ -42,7 +48,7 @@ public sealed class LDrawPartReader
     {
         var mesh = new LDrawMesh();
         vertexIndex.Clear();
-        Walk(file, Matrix4x4.Identity, false, mesh, 0);
+        Walk(file, Matrix4x4.Identity, false, MainColor, mesh, 0);
         return mesh;
     }
 
@@ -66,7 +72,7 @@ public sealed class LDrawPartReader
         return name.StartsWith("stud", StringComparison.Ordinal) && name.EndsWith(".dat", StringComparison.Ordinal);
     }
 
-    void Walk(string file, Matrix4x4 m, bool inverted, LDrawMesh mesh, int depth)
+    void Walk(string file, Matrix4x4 m, bool inverted, int color, LDrawMesh mesh, int depth)
     {
         if (depth > 32) return;
         var text = resolve(file);
@@ -108,14 +114,14 @@ public sealed class LDrawPartReader
                         stud = KeepStud == null || !KeepStud(sub, at, up);
                         if (stud) mesh.Studs.Add((sub, at, up));
                     }
-                    if (!stud) Walk(sub, world, inv, mesh, depth + 1);
+                    if (!stud) Walk(sub, world, inv, Color(t[1], color), mesh, depth + 1);
                     break;
                 case "3" when t.Length >= 11:
-                    Face(mesh, m, t, 3, certified, ccw, inverted);
+                    Face(mesh, m, t, 3, certified, ccw, inverted, Color(t[1], color));
                     invertNext = false;
                     break;
                 case "4" when t.Length >= 14:
-                    Face(mesh, m, t, 4, certified, ccw, inverted);
+                    Face(mesh, m, t, 4, certified, ccw, inverted, Color(t[1], color));
                     invertNext = false;
                     break;
             }
@@ -123,7 +129,11 @@ public sealed class LDrawPartReader
         if (!certified) mesh.Uncertified.Add(file);
     }
 
-    void Face(LDrawMesh mesh, Matrix4x4 m, string[] t, int n, bool certified, bool ccw, bool inverted)
+    /// <summary>줄의 색: 16 · 24 · 읽을 수 없는 값 (직접 색 0x2RRGGBB 등) = 위에서 물려받은 색</summary>
+    static int Color(string text, int inherited) =>
+        int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var c) && c != MainColor && c != 24 ? c : inherited;
+
+    void Face(LDrawMesh mesh, Matrix4x4 m, string[] t, int n, bool certified, bool ccw, bool inverted, int color)
     {
         var p = new int[n];
         for (var k = 0; k < n; k++)
@@ -133,14 +143,15 @@ public sealed class LDrawPartReader
         }
         // LDraw 도 좌수계(−y 위, +z 앞)라 y 만 뒤집으면 거울상 → 감김을 한 번 뒤집어야 앱의 앞면 (cross(b−a, c−a) 바깥)
         var flip = !((certified && !ccw) ^ inverted);
-        Add(mesh, p[0], p[1], p[2], flip);
-        if (n == 4) Add(mesh, p[0], p[2], p[3], flip);
+        Add(mesh, p[0], p[1], p[2], flip, color);
+        if (n == 4) Add(mesh, p[0], p[2], p[3], flip, color);
     }
 
-    static void Add(LDrawMesh mesh, int a, int b, int c, bool flip)
+    static void Add(LDrawMesh mesh, int a, int b, int c, bool flip, int color)
     {
         if (a == b || b == c || a == c) return;
         mesh.Faces.Add(flip ? (a, c, b) : (a, b, c));
+        mesh.FaceColors.Add(color);
     }
 
     int Vertex(LDrawMesh mesh, Vector3 v)

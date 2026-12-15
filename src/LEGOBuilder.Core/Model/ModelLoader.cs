@@ -26,6 +26,7 @@ public static class ModelLoader
         foreach (var pack in (root["packs"] as JArray ?? new JArray()).Select(t => (string?)t))
             if (pack != null && !db.Packs.Contains(pack)) warnings.Add($"팩 '{pack}' 이 없음 (그 팩의 부품은 자리표시)");
 
+        ReadFigures(root["figures"], db, warnings);
         var model = new BrickModel { Name = (string?)root["name"] ?? "", Baseplate = ReadBaseplate(root["baseplate"], warnings) };
         model.Warnings.AddRange(warnings);
 
@@ -39,6 +40,19 @@ public static class ModelLoader
             }
         }
         return model;
+    }
+
+    /// <summary>"figures": { 부품id: 피규어 정의 } → DB 에 없는 피규어만 부품으로 넣음 (부품 패널에는 내놓지 않음)</summary>
+    static void ReadFigures(JToken? token, PartDb db, List<string> warnings)
+    {
+        if (token is not JObject figures) return;
+        foreach (var p in figures.Properties())
+        {
+            if (db.TryGet(p.Name, out _) || p.Value is not JObject def) continue;
+            var part = db.FigureFactory?.Invoke(def.ToString(Newtonsoft.Json.Formatting.None));
+            if (part == null) { warnings.Add($"피규어 '{p.Name}' 을 만들 수 없음 → 자리표시"); continue; }
+            db.AddPart(part with { Id = p.Name, Status = PartDef.Unlisted });
+        }
     }
 
     static Baseplate? ReadBaseplate(JToken? token, List<string> warnings)

@@ -72,6 +72,7 @@ namespace LEGOBuilder.App
             if (Arg("-lbShadow") is { } shadow && Enum.TryParse<ShadowLevel>(shadow, true, out var sq)) view!.SetShadows(sq);
             if (Flag("-lbShowcase")) view!.SetShowcase(true);
             if (Flag("-lbExchange")) exchange!.Show();
+            ApplyFigureCommandLine();
             if (Flag("-lbSettings")) GetComponent<ViewPanel>().IsOpen = true;
             if (Arg("-lbFilter") is { } filter) GetComponent<BrickPanel>().SetFilter(filter);
             if (Flag("-lbNoBaseplate")) view!.SetBaseplate(false);

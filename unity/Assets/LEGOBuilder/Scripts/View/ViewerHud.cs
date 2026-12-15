@@ -36,14 +36,14 @@ namespace LEGOBuilder.App.View
         ViewPanel panel = null!;
         EditController edit = null!;
         Func<string> title = () => "", info = () => "";
-        Action onNew = () => { }, onSample = () => { }, onOpen = () => { }, onSave = () => { }, onExchange = () => { };
+        Action onNew = () => { }, onSample = () => { }, onOpen = () => { }, onSave = () => { }, onExchange = () => { }, onFigures = () => { };
         GUIStyle? status;
 
         public void Init(CameraRig rig, ViewOptions options, ViewPanel panel, EditController edit, Func<string> title, Func<string> info,
-            Action onNew, Action onSample, Action onOpen, Action onSave, Action onExchange)
+            Action onNew, Action onSample, Action onOpen, Action onSave, Action onExchange, Action onFigures)
         {
             (this.rig, this.options, this.panel, this.edit, this.title, this.info) = (rig, options, panel, edit, title, info);
-            (this.onNew, this.onSample, this.onOpen, this.onSave, this.onExchange) = (onNew, onSample, onOpen, onSave, onExchange);
+            (this.onNew, this.onSample, this.onOpen, this.onSave, this.onExchange, this.onFigures) = (onNew, onSample, onOpen, onSave, onExchange, onFigures);
         }
 
         /// <summary>입력 위치(아래가 0인 화면 좌표)가 툴바 위인지</summary>
@@ -113,7 +113,7 @@ namespace LEGOBuilder.App.View
             result.Add(("파일/프로젝트", new List<List<Item>>
             {
                 new List<Item> { new Item($"{Theme.Hint("＋")} 새로", onNew), new Item($"{Theme.Hint("▤")} 샘플", onSample), new Item($"{Theme.Hint("↗")} 열기", onOpen) },
-                new List<Item> { new Item($"{Theme.Hint("↓")} 저장", onSave), new Item($"{Theme.Hint("⇔")} 가져오기 · 내보내기", onExchange) },
+                new List<Item> { new Item($"{Theme.Hint("↓")} 저장", onSave), new Item($"{Theme.Hint("⇔")} 가져오기 · 내보내기", onExchange), new Item($"{Theme.Hint("☺")} 피규어", onFigures) },
                 new List<Item> { new Item($"{Theme.Hint("←")} 되돌리기", edit.Undo, false, editor.CanUndo), new Item($"{Theme.Hint("→")} 다시 하기", edit.Redo, false, editor.CanRedo) },
             }));
             result.Add(("도구", new List<List<Item>>

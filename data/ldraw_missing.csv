@@ -3925,79 +3925,175 @@ no_ldraw,32074c02,"Launcher, Technic Competition Cannon, Round Bottom with Black
 no_ldraw,5415,"Brick Wedged, Curved 1 x 4 with Stud Notch Left",Bricks Wedged,80
 no_ldraw,5414,"Brick Wedged, Curved 1 x 4 with Stud Notch Right",Bricks Wedged,79
 no_ldraw,6901,"Plant, Sunflower 2 x 2 with 16 Petals",Plants & Trees,78
+no_ldraw,31005,Primo Brick 1 x 1 with Round Rattle [Plain],"Duplo, Quatro and Primo",70
 no_ldraw,70012,Rubber Band Medium (Square Cross Section) Thin Cut,"String, Bands and Reels",69
+no_ldraw,51269,Duplo Shovel / Spade with 'D' Handle,"Duplo, Quatro and Primo",67
 no_ldraw,7302,Brick Curved 3 x 1 x 2/3,Bricks Curved,67
 no_ldraw,3324ac01,Hinge Plate 2 x 9 with Hole Close to Hinge [Complete Assembly],"Hinges, Arms and Turntables",62
+no_ldraw,31042,Duplo Kettle with Closed Handles 2 x 2 x 1.5,"Duplo, Quatro and Primo",61
+no_ldraw,2318c01,Duplo Siren / Flashing Light - Trans-Dark Blue,"Duplo, Quatro and Primo",60
 no_ldraw,71155,Net 10 x 10 Square,"String, Bands and Reels",60
 no_ldraw,5489,Brick Round 2 x 2 D. Tube with 45° Elbow and Axle Holes (Crossholes) at Each End [LONG],Bricks Round and Cones,59
 no_ldraw,37829,"Animal, Dinosaur, Raptor, Baby [Plain]",Animals / Creatures,58
 no_ldraw,62930,Light Brick 2 x 3 x 1 1/3 with Dark Bluish Gray Base [Yellow LED],Electronics,57
 no_ldraw,5058,"Plant, Leaves Stacked 4 x 5 x 1 2/3",Plants & Trees,53
 no_ldraw,5903,"Plant, Flower, Tulip",Plants & Trees,51
+no_ldraw,74864,Duplo Toolo Tool Screwdriver,"Duplo, Quatro and Primo",51
+no_ldraw,31041,"Duplo Teapot / Coffeepot, Indented Base","Duplo, Quatro and Primo",50
 no_ldraw,7b,Tyre Smooth Small Dually,Wheels and Tyres,49
 no_ldraw,18852,"Animal, Rabbit / Bunny, Baby Sitting [Plain]",Animals / Creatures,48
+no_ldraw,31168,Duplo Fire / Grass / Ice 1 x 4 x 2,"Duplo, Quatro and Primo",48
 no_ldraw,20105,"Launcher, Weapon Crossbow Shooter",Projectiles / Launchers,46
+no_ldraw,84195,"Duplo Plant, Flower with 1 Top Studs","Duplo, Quatro and Primo",46
 no_ldraw,6801,Brick Curved 1 x 6,Bricks Curved,45
 no_ldraw,16542,Minifig Simple Hose Nozzle with 35L Black String,"String, Bands and Reels",43
 no_ldraw,24183,"Animal, Hamster [Plain]",Animals / Creatures,42
+no_ldraw,13355,Duplo Plate 2 x 3 with 4 Studs and Hinge,"Duplo, Quatro and Primo",41
 no_ldraw,5717,"Animal Body Part / Plant, Tail / Neck / Branch / Trunk, Middle Section with Pin Holes",Animal / Creature Body Parts,41
 no_ldraw,40145,Turntable 2 x 2 x 1,"Hinges, Arms and Turntables",40
+no_ldraw,47509,Duplo Wrench,"Duplo, Quatro and Primo",40
 no_ldraw,65630,Wheel 14.4 mm with Bar,Wheels and Tyres,40
+no_ldraw,45896,Duplo Sleeping Bag / Baby Pouch [Plain],"Duplo, Quatro and Primo",39
+no_ldraw,58498c01,Duplo Hose with Rubber End and Light Bluish Gray Nozzle,"Duplo, Quatro and Primo",39
 no_ldraw,7052,"Bar, Curved U-Shape 2 x 3","Bars, Ladders and Fences",39
 no_ldraw,3933a,"Wedge, Plate 8 x 4 Wing Left without Underside Stud Notch",Plates Wedged,38
 no_ldraw,3934a,Wedge Plate 8 x 4 Wing Right without Stud Notch,Plates Wedged,38
+no_ldraw,6411,Duplo Plant Tree Trunk Segment Base,"Duplo, Quatro and Primo",38
 no_ldraw,78169,Tile Remover Key Diamond [DOTS],Tools,38
+no_ldraw,27383,Duplo Cone / Ice Cup,"Duplo, Quatro and Primo",36
+no_ldraw,24911c01,Duplo Car Base 4 x 8 with Four Black Wheels and Yellow Hubs,"Duplo, Quatro and Primo",35
 no_ldraw,69901,"Animal, Dog Pup [Plain]",Animals / Creatures,35
 no_ldraw,71082,"Storage Bin Lid, Dacta, 19 x 24",Gear Parts,35
 no_ldraw,73767,Attachment Ring (DOTS),"String, Bands and Reels",35
+no_ldraw,74847,Duplo Toolo Arm 2 x 6 with Triangular Set Screw and Clip Ends,"Duplo, Quatro and Primo",35
+no_ldraw,3966,Duplo Brick 2 x 2 Pin on Side,"Duplo, Quatro and Primo",34
+no_ldraw,4886,"Duplo Bed, Bunk","Duplo, Quatro and Primo",33
 no_ldraw,54190,"Storage Bin Lid, Dacta [For New Style Trays]",Gear Parts,33
 no_ldraw,70158,Rubber Band Large [Square Cross Section],"String, Bands and Reels",33
 no_ldraw,74503,Wire 12V / 4.5V with Two Leads [Undetermined Length],Electronics,33
+no_ldraw,31070,Duplo Brick Round 2 x 2 with Radiating Bars (Camp Fire / Nest),"Duplo, Quatro and Primo",32
+no_ldraw,2224,Duplo Ladder 8 Rung,"Duplo, Quatro and Primo",31
+no_ldraw,2278pr0001,"Duplo Animal Giraffe Baby, Loose Spot Print","Duplo, Quatro and Primo",31
 no_ldraw,4368,Technic Crank Disc,"Technic Steering, Suspension and Engine",31
 no_ldraw,4369,Technic Piston,"Technic Steering, Suspension and Engine",31
 no_ldraw,5306bc162,"Wire with Brick 2 x 2 x 2/3 Pair, 162L",Electronics,31
 no_ldraw,56823c100,String Cord Thin (0.5mm) 100cm,"String, Bands and Reels",31
+no_ldraw,16265,Duplo Wrench with Handles,"Duplo, Quatro and Primo",30
 no_ldraw,5174,Brick Curved Inverted 2 x 4 Double,Bricks Curved,30
 no_ldraw,6929,"Brick Wedged, Curved 4 x 2 with Stud Notch Right",Bricks Wedged,30
 no_ldraw,6930,"Brick Wedged, Curved 4 x 2 with Stud Notch Left",Bricks Wedged,30
 no_ldraw,71156,Rubber Band Medium (Square Cross Section),"String, Bands and Reels",30
+no_ldraw,89158,Duplo Plant Vine with Leaves and Two End Anti-Studs,"Duplo, Quatro and Primo",30
+no_ldraw,13247,Duplo Food French Bread Loaves with Short Side Extensions,"Duplo, Quatro and Primo",29
 no_ldraw,35032c,"Wave / Power Burst / Flame, Bolt Small with Bar Ends",Energy Effects,29
 no_ldraw,49757,"Key Chain, Chrome Chain and Ring with 2 x 4 Brick",Bricks Special,29
 no_ldraw,5306bc020,"Wire with Brick 2 x 2 x 2/3 Pair, 20L",Electronics,29
 no_ldraw,56823c75,String Cord Thin (0.5mm) 75cm,"String, Bands and Reels",29
 no_ldraw,57051,"Train Wheel RC Train, Metal Axle 5 x 100 LDU",Transportation - Land,29
+no_ldraw,31102pr0001,Duplo Animal Cat with White Stripes and Paws Print,"Duplo, Quatro and Primo",28
 no_ldraw,50163,"Technic Turntable Large Type 2, 24/56 Tooth with Black Outside Gear Section [Complete Assembly]",Technic Gears,28
 no_ldraw,6331,Brick Round 1 x 1 with 3 Bars,Bricks Round and Cones,28
+no_ldraw,4376,Duplo Radar Array,"Duplo, Quatro and Primo",27
+no_ldraw,4550,Duplo Train Steam Engine Cow Catcher,"Duplo, Quatro and Primo",27
+no_ldraw,6504,Duplo Video Camera,"Duplo, Quatro and Primo",27
+no_ldraw,75725pr0001,"Duplo Animal Horse with One Stud and Moveable Head, Eyes Print","Duplo, Quatro and Primo",27
 no_ldraw,16606pat0001,"Animal, Dog, Husky with Marbled Dark Bluish Gray Ears and Back Pattern",Animals / Creatures,26
+no_ldraw,6295,Duplo Toolo Arm with Fake Pulley and Hook,"Duplo, Quatro and Primo",26
+no_ldraw,6414,Duplo Fire Hydrant,"Duplo, Quatro and Primo",26
 no_ldraw,7101,Technic Panel Fairing 2 x 5 x 1,Technic Panels,26
 no_ldraw,799c800,"Vehicle, Steering Gear 2 x 4 [Complete Assembly]",Wheels and Tyres,26
+no_ldraw,11197,Duplo Brick 2 x 6 x 2 Curved with 2 x 2 Cutout on Bottom,"Duplo, Quatro and Primo",25
+no_ldraw,24806,Duplo Camera,"Duplo, Quatro and Primo",25
+no_ldraw,47423,Duplo Container Box 4 x 4 with Studs on Corners,"Duplo, Quatro and Primo",25
+no_ldraw,6284c01,Duplo Toolo Brick 2 x 2 with Angled Bracket with Forks and 2 Screws,"Duplo, Quatro and Primo",25
+no_ldraw,74957,Duplo Toolo Brick 2 x 2 with Holes and Clip on Bottom,"Duplo, Quatro and Primo",25
 no_ldraw,7532,"Brick Round, Quarter 1 x 1",Bricks Round and Cones,25
+no_ldraw,16434,Duplo Food Fruit Pyramid,"Duplo, Quatro and Primo",24
+no_ldraw,2223,Duplo Ladder Stand,"Duplo, Quatro and Primo",24
+no_ldraw,31193,Duplo Ball Tube Exit Door,"Duplo, Quatro and Primo",24
 no_ldraw,5306bc015,"Wire with Brick 2 x 2 x 2/3 Pair, 15L",Electronics,24
+no_ldraw,6425c03,Duplo Hose with Yellow Nozzle and Stud Holder,"Duplo, Quatro and Primo",24
+no_ldraw,6426c01,Duplo Hose 11L with Stud Holder and Black Hose,"Duplo, Quatro and Primo",24
 no_ldraw,98876,"Cockpit 4 x 2 x 3 with Pin Hole, and 2 Clips",Plates Special,24
 no_ldraw,18868c01,Function Brick Round 4 x 4 x 2/3 with 4 Studs and Trans Orange Bottom Pattern (Generic for Gadgets),Electronics,23
+no_ldraw,2218c01,Duplo Car with 2 x 2 Studs and Yellow Base and Hubs,"Duplo, Quatro and Primo",23
 no_ldraw,54187,"Storage Bin, Dacta, Medium [New Style]",Gear Parts,23
+no_ldraw,6290,Duplo Toolo Wheel with Connector Pin,"Duplo, Quatro and Primo",23
+no_ldraw,6352,Duplo Rotor 3 Blade for Small Helicopter Body (Propeller),"Duplo, Quatro and Primo",23
+no_ldraw,6502pr0002,"Duplo Animal Elephant Baby Standing, Round Eye Print","Duplo, Quatro and Primo",23
 no_ldraw,7096,"Plant, Leaf/Petal 4 x 6 x 1 1 / 3",Plants & Trees,23
+no_ldraw,74201c01,Duplo Motorcycle,"Duplo, Quatro and Primo",23
+no_ldraw,2275c01pr0003,Duplo Animal Tiger Cub on Green Base,"Duplo, Quatro and Primo",22
+no_ldraw,31605c01,Primo Wheel Base 1 x 2 with Hitches and Yellow Wheels,"Duplo, Quatro and Primo",22
+no_ldraw,3967,"Duplo Fence 1 x 5 x 1 1/2, Interlocking","Duplo, Quatro and Primo",22
+no_ldraw,41169c01,"Duplo Winch Drum Narrow with White String and Black Thin Hook with Stud Case, Fixed","Duplo, Quatro and Primo",22
+no_ldraw,4662,Duplo Hook,"Duplo, Quatro and Primo",22
+no_ldraw,4909pr0002,Duplo Mirror with Silver Print,"Duplo, Quatro and Primo",22
 no_ldraw,5151,"Plant, Fern 3 x 4 x 2",Plants & Trees,22
 no_ldraw,5256,Brick Round 2 x 2 Special with Roots,Plants & Trees,22
 no_ldraw,5466,"Door 1 x 4 x 6 with Window, Wood Structure, Tight Window Hold",Windows and Doors,22
+no_ldraw,6461,Duplo Building Wall 2 x 6 x 6 with 3 Cupboards,"Duplo, Quatro and Primo",22
+no_ldraw,75726,Duplo Animal Pig / Piglet on Green Base,"Duplo, Quatro and Primo",22
+no_ldraw,89278,Duplo Food Bananas,"Duplo, Quatro and Primo",22
+no_ldraw,12592c02,Duplo Car Base 2 x 4 with Fixed Axles - 27.5 Yellow Wheels and Black Tires,"Duplo, Quatro and Primo",21
+no_ldraw,18918,Duplo Cake Swirl Decoration with Top Stud,"Duplo, Quatro and Primo",21
+no_ldraw,2164,Duplo Umbrella without Stop Ring,"Duplo, Quatro and Primo",21
+no_ldraw,2222,Duplo Crane Base 2 x 2 with Hook Holder,"Duplo, Quatro and Primo",21
+no_ldraw,2276pr0001,Duplo Animal Hippo Baby With Eyes Print,"Duplo, Quatro and Primo",21
+no_ldraw,4009pr0001,"Duplo Animal Horse/Pony, Eyes Solid Black","Duplo, Quatro and Primo",21
+no_ldraw,42026,Duplo Plate 2 x 2 with Tow Rope Holder Arms,"Duplo, Quatro and Primo",21
+no_ldraw,4559c01,Duplo Train Chassis 2 x 6 with Red Train Wheels and Moveable Hook,"Duplo, Quatro and Primo",21
+no_ldraw,4654,Duplo Winch Stand,"Duplo, Quatro and Primo",21
 no_ldraw,6175,"Animal, Cat, Standing [Plain]",Animals / Creatures,21
 no_ldraw,6243pr0001,"Animal Body Part, Dog Head 2 x 4 x 2 1/3 with Dog Head Print",Animal / Creature Body Parts,21
+no_ldraw,6279,Duplo Toolo Arm 2 x 6 with Triangular Screw at Both Ends,"Duplo, Quatro and Primo",21
+no_ldraw,89398,Duplo Rear Spoiler 2 x 4 x 1 / 2 [Plain],"Duplo, Quatro and Primo",21
+no_ldraw,92937c01,"Duplo Pram (Baby Carriage, Stroller) with Yellow Wheels - Complete Assembly","Duplo, Quatro and Primo",21
+no_ldraw,2292c01,Duplo Wheelbarrow with Yellow Wheels,"Duplo, Quatro and Primo",20
+no_ldraw,2292c02,Duplo Wheelbarrow with Thin Black Wheels,"Duplo, Quatro and Primo",20
+no_ldraw,31071,Duplo Rock Cave 4 x 4 x 6,"Duplo, Quatro and Primo",20
+no_ldraw,31184c01,Duplo Toolo Brick 2 x 4 with Holes on Sides and Top and 1 Screw in Top,"Duplo, Quatro and Primo",20
+no_ldraw,35088,Duplo Playground Slide Curved Right 90°,"Duplo, Quatro and Primo",20
 no_ldraw,40384,"Animal Body Part, Dinosaur, Head, Small",Animal / Creature Body Parts,20
+no_ldraw,47424,Duplo Truck Base with Molded Engine 5 x 9,"Duplo, Quatro and Primo",20
 no_ldraw,49555,"Brick Magnet, 4 x 4",Magnets and Holders,20
 no_ldraw,52979,Windscreen 6 x 6 x 3 Dome with Dual 2 Fingers,Windscreens and Fuselage,20
 no_ldraw,5649,"Brick Round Corner 4 x 4 x 1 with Bottom Cut Outs, No Studs, Flat Top",Bricks Round and Cones,20
+no_ldraw,6293,Duplo Toolo Cabin Bottom,"Duplo, Quatro and Primo",20
+no_ldraw,6310,Duplo Toolo Digger Bucket with 3 Teeth,"Duplo, Quatro and Primo",20
+no_ldraw,75721pr0001,"Duplo Animal Cow, Baby (Calf) with Spots Print","Duplo, Quatro and Primo",20
 no_ldraw,86148,"Brick Wedged, Sloped 4 x 4 Triple with 3 Ridges on Slope",Bricks Wedged,20
+no_ldraw,14013c01,Duplo Winch Drum Narrow Ridged with String and Black Hook,"Duplo, Quatro and Primo",19
 no_ldraw,16768pat0001,Bar 4L with Flame Protrusions and Marbled Trans-Yellow Pattern,Energy Effects,19
+no_ldraw,2281pr0002,"Duplo Animal Monkey, Earth Orange Face and Ears, Eyes Looking Left","Duplo, Quatro and Primo",19
+no_ldraw,2284pr0001,Duplo Animal Alligator,"Duplo, Quatro and Primo",19
+no_ldraw,23230pr0002,Duplo Food Carrots with Bright Green Leaves,"Duplo, Quatro and Primo",19
+no_ldraw,31062,Duplo Log Bridge,"Duplo, Quatro and Primo",19
 no_ldraw,36934,Bicycle Frame,Transportation - Land,19
+no_ldraw,51547,Duplo Train Cab / Tender Base 4 x 4 x 1.5,"Duplo, Quatro and Primo",19
+no_ldraw,54528pr0006,Duplo Animal Lion Cub with Raised Paw and Black Nose and Semi-circular Eyes Print,"Duplo, Quatro and Primo",19
+no_ldraw,6294,Duplo Toolo Scoop 6 x 4 x 3,"Duplo, Quatro and Primo",19
 no_ldraw,6981,Chain 2L with Bars,"String, Bands and Reels",19
+no_ldraw,71341,Duplo Backpack with Armholes,"Duplo, Quatro and Primo",19
+no_ldraw,75021pr0001,"Duplo Animal Chicken / Hen, Tail, Smooth Red Comb, on Green Base","Duplo, Quatro and Primo",19
+no_ldraw,75720pr0001,Duplo Animal Cow with Black Spots Print,"Duplo, Quatro and Primo",19
 no_ldraw,7741,"Plant, Leaf Weeping Willow",Plants & Trees,19
+no_ldraw,89465,Duplo Plate 4 x 4 with 4 Center Studs and Hinge,"Duplo, Quatro and Primo",19
 no_ldraw,98165,"Animal Body Part, Dinosaur, Raptor Body [Plain]",Animal / Creature Body Parts,19
+no_ldraw,99771,Duplo Skirt [Plain],"Duplo, Quatro and Primo",19
 no_ldraw,upn0032,"Storage Bin, Dacta, Small",Gear Parts,19
 no_ldraw,11302pat0001,"Large Figure Weapon Accessory, Flame / Lightning Bolt with Axle Hole with Marbled Trans-Yellow Pattern",Energy Effects,18
 no_ldraw,15744,Ornate Carriage Wheel [43.2mm],Wheels and Tyres,18
 no_ldraw,194c02,Minifig Hose Nozzle Simple with 13L Green String,"String, Bands and Reels",18
+no_ldraw,2275c01pr0001,Duplo Animal Lion Cub on Base,"Duplo, Quatro and Primo",18
+no_ldraw,31088,Duplo Tipper Bucket Bed,"Duplo, Quatro and Primo",18
+no_ldraw,31350c01,Duplo Toolo Wheel with Action Wheeler Screw,"Duplo, Quatro and Primo",18
+no_ldraw,3965,Duplo Propeller / Windmill 8 Blade Fan 6 x 6,"Duplo, Quatro and Primo",18
+no_ldraw,54528pr0004,Duplo Animal Tiger Cub with Raised Paw and Black Fur Stripes on Face and Back Print,"Duplo, Quatro and Primo",18
 no_ldraw,54821pat0002,"Projectile, Large Figure Weapon, Zamor Sphere / Ball with Marbled Trans-Bright Green Pattern",Projectiles / Launchers,18
 no_ldraw,5532,Brick Round Corner 5 x 5 Macaroni with 1/3 Inner Side,Bricks Round and Cones,18
+no_ldraw,6468,Duplo Door / Window Pane 1 x 3 x 4,"Duplo, Quatro and Primo",18
+no_ldraw,6514,Duplo Swing Seat,"Duplo, Quatro and Primo",18
 no_ldraw,80487,"Insect Accessory, Spider Web, Dome Shaped with Bar, Clips",Animal / Creature Accessories,18
 no_ldraw,88738,"Technic Turntable Large Type 4 Top, 60 Tooth",Technic Gears,18
 no_ldraw,98071,"Animal Body Part, Dinosaur, Raptor Leg, Left, with Pin [Plain]",Animal / Creature Body Parts,18
@@ -4005,119 +4101,268 @@ no_ldraw,98072,"Animal Body Part, Dinosaur, Raptor Leg, Right, with Pin [Plain]"
 no_ldraw,98162,"Animal Body Part, Dinosaur, Tyrannosaurus Rex / Indominus Rex / Carnotaurus Leg, Left, with Pin [Plain]",Animal / Creature Body Parts,18
 no_ldraw,98163,"Animal Body Part, Dinosaur, Tyrannosaurus Rex Leg, Right, with Pin [Plain]",Animal / Creature Body Parts,18
 no_ldraw,12708pr0001,Dome Hemisphere [Bauble Half] with White Dots Print,Bricks Round and Cones,17
+no_ldraw,29988,Duplo Blanket 5 x 6,"Duplo, Quatro and Primo",17
+no_ldraw,31101pr0001,Duplo Animal Dog with Black Spots Print (Spot),"Duplo, Quatro and Primo",17
+no_ldraw,4572,Duplo Shovel (Old Style),"Duplo, Quatro and Primo",17
 no_ldraw,5975,"Creature Body Part, Dragon, Head",Animal / Creature Body Parts,17
+no_ldraw,6288c01,"Duplo Toolo Brick 2 x 5 with 8 Side Screw Sockets, Swivel Bracket End and Clip End","Duplo, Quatro and Primo",17
+no_ldraw,6460,Duplo Building Wall 2 x 6 x 6 With Window,"Duplo, Quatro and Primo",17
 no_ldraw,6958,Cloud / Dust with 4 x 8 with Bars,Energy Effects,17
 no_ldraw,7205,"Brick Round, Curved Double 1 x 4 with Stud Notch Right",Bricks Round and Cones,17
 no_ldraw,7206,"Brick Round, Curved Double 1 x 4 with Stud Notch Left",Bricks Round and Cones,17
+no_ldraw,75020,"Duplo Animal Chicken / Hen / Rooster, Tail, Lobe Comb, on Green Base","Duplo, Quatro and Primo",17
+no_ldraw,16598,"Duplo Door / Window, Castle","Duplo, Quatro and Primo",16
+no_ldraw,31077,Duplo Truck Cabin Enclosed with Clear Windows,"Duplo, Quatro and Primo",16
+no_ldraw,4012pr0001,"Duplo Animal Sheep, with Solid Black Eyes (Old Style)","Duplo, Quatro and Primo",16
+no_ldraw,40553,Duplo Trophy Cup with Number 1 in Shield - Open Handles,"Duplo, Quatro and Primo",16
+no_ldraw,40637,Duplo Brick 2 x 2 Digger Bucket Arm Holder,"Duplo, Quatro and Primo",16
+no_ldraw,4580c01,Duplo Train Chassis with Yellow Drive Rod and Red Wheels,"Duplo, Quatro and Primo",16
 no_ldraw,47334,"Launcher, Large Figure Weapon, Kanoka Disk Launcher (Vahki)",Projectiles / Launchers,16
+no_ldraw,58057pr0003,"Duplo Animal Dog Large Paws with Black Ears and Tail and Spots, Eyes Looking Left Print","Duplo, Quatro and Primo",16
 no_ldraw,5924,Brick Round Corner 2 x 2 x 1,Bricks Round and Cones,16
+no_ldraw,6285,"Duplo Toolo Brick with Screw 2 x 2, with Angled Arm with Clip","Duplo, Quatro and Primo",16
+no_ldraw,6353,Duplo Helicopter Skids Small,"Duplo, Quatro and Primo",16
+no_ldraw,64150pr0001,"Duplo Animal Bear Cub, New Style","Duplo, Quatro and Primo",16
+no_ldraw,6424,Duplo Stretcher,"Duplo, Quatro and Primo",16
+no_ldraw,6434,"Duplo Animal Orca, Plain (Dolphin)","Duplo, Quatro and Primo",16
+no_ldraw,6496,Duplo Swing Frame,"Duplo, Quatro and Primo",16
 no_ldraw,65521,"Fairing, Motorcycle Frame, Vintage no Front Mudguard",Transportation - Land,16
 no_ldraw,70682,"Vehicle Body, Motorcycle / Quadricycle Frame",Transportation - Land,16
+no_ldraw,75084,"Duplo Water Container, 2 x 3 Studs on Top","Duplo, Quatro and Primo",16
+no_ldraw,75722,"Duplo Animal Pig, Adult","Duplo, Quatro and Primo",16
+no_ldraw,75723pr0001,Duplo Animal Horse/Foal without Spots,"Duplo, Quatro and Primo",16
+no_ldraw,90482pr0002,Duplo Animal Penguin with White and Yellow Chest Print,"Duplo, Quatro and Primo",16
 no_ldraw,upn0038,"Storage Bin, Dacta, Medium",Gear Parts,16
+no_ldraw,10563,Duplo Container Box 2 x 4 x 2 Door with Handle,"Duplo, Quatro and Primo",15
+no_ldraw,10888,Duplo Turntable 2 x 2,"Duplo, Quatro and Primo",15
+no_ldraw,12592c01,Duplo Car Base 2 x 4 with Fixed Axles - 27.5 Silver Wheels and Black Tires,"Duplo, Quatro and Primo",15
 no_ldraw,2149,Wave / Lightning with Axle Hole,Energy Effects,15
+no_ldraw,24911c03,Duplo Car Base 4 x 8 with Four Black Wheels and White Hubs,"Duplo, Quatro and Primo",15
 no_ldraw,30160,"Brick Magnet, 2 x 4",Magnets and Holders,15
+no_ldraw,31196c01,Duplo Toolo Cockpit 4 x 6,"Duplo, Quatro and Primo",15
+no_ldraw,31445,Duplo Animal Fish with Thin Tail and Large Tail Fin,"Duplo, Quatro and Primo",15
+no_ldraw,3982,Duplo Wagon Body with Sides,"Duplo, Quatro and Primo",15
+no_ldraw,40909,Duplo Balloons,"Duplo, Quatro and Primo",15
+no_ldraw,4905,"Duplo Saucepan, Round Bottom, Smooth Handle","Duplo, Quatro and Primo",15
 no_ldraw,54189,"Storage Bin, Dacta, Large (New Style)",Gear Parts,15
+no_ldraw,64123,Duplo Hydraulic Arm (40636 / 64123),"Duplo, Quatro and Primo",15
+no_ldraw,6489pr0001,Duplo Telephone on Brick 2 x 2 with Silver and Red Buttons Print,"Duplo, Quatro and Primo",15
+no_ldraw,65110,Duplo Tile 2 x 4 with Cushion Pattern,"Duplo, Quatro and Primo",15
 no_ldraw,71094,Storage Bin Lid,Gear Parts,15
 no_ldraw,733,"Brick 10 x 10 without Bottom Tubes, without Cross Supports",Bricks,15
+no_ldraw,74844,Duplo Toolo Arm 2 x 11 with Triangular Set Screw End,"Duplo, Quatro and Primo",15
+no_ldraw,74867,"Duplo Toolo Brick 2 x 8 with 10 Side Screw Sockets, Swivel Bracket End and Clip End","Duplo, Quatro and Primo",15
 no_ldraw,7905,"Plant, Round 1 x 3 - 1 Leaf",Plants & Trees,15
+no_ldraw,92002,Duplo Umbrella / Parasol Top with Axle Hole [Plain],"Duplo, Quatro and Primo",15
+no_ldraw,11854pr0001,Duplo Candle with Yellow Flame Print,"Duplo, Quatro and Primo",14
+no_ldraw,13535,Duplo Boat 4 x 7,"Duplo, Quatro and Primo",14
+no_ldraw,18115pr0002,Duplo Animal Squirrel with Black and White Eyes on Tan Face Print,"Duplo, Quatro and Primo",14
+no_ldraw,19663,"Duplo Ladder with Base Locking Ring, Short (Fire)","Duplo, Quatro and Primo",14
+no_ldraw,26249,Duplo Door / Window,"Duplo, Quatro and Primo",14
 no_ldraw,2856c01,"Technic Turntable Large Type 1, 56 Tooth [Complete Assembly]",Technic Gears,14
 no_ldraw,30516,Turntable 4 x 4 Locking Grooved Base,"Hinges, Arms and Turntables",14
 no_ldraw,30556,"Launcher, Vehicle Racer",Projectiles / Launchers,14
+no_ldraw,31008,Primo Vehicle Wagon without Tow Hitches,"Duplo, Quatro and Primo",14
+no_ldraw,31025,Duplo Loading Chute / Silo with 2 x 4 Base Bricks,"Duplo, Quatro and Primo",14
+no_ldraw,31026,Duplo Loading Chute / Silo Sliding Door Panel / Lid,"Duplo, Quatro and Primo",14
+no_ldraw,31113,Duplo Brick 8 x 8,"Duplo, Quatro and Primo",14
+no_ldraw,31165,Duplo Boat / Canoe 2 x 8,"Duplo, Quatro and Primo",14
+no_ldraw,31169,Duplo Horse Harness,"Duplo, Quatro and Primo",14
+no_ldraw,31189,Duplo Tricycle with 4 Studs,"Duplo, Quatro and Primo",14
 no_ldraw,37597c150,String Cord Medium Thickness (1mm) 150cm,"String, Bands and Reels",14
+no_ldraw,4011pr0001,"Duplo Animal Pig, Short, Solid Black Eyes (Old Style)","Duplo, Quatro and Primo",14
+no_ldraw,4907,Duplo Oven Range with 2 Top Studs,"Duplo, Quatro and Primo",14
+no_ldraw,51268,Duplo Axe / Tomahawk with Round Handle and Solid Bottom,"Duplo, Quatro and Primo",14
 no_ldraw,54821pat0006,"Projectile, Large Figure Weapon, Zamor Sphere / Ball with Marbled Yellow Pattern",Projectiles / Launchers,14
 no_ldraw,57555,"Projectile, Large Figure Weapon, Ammo, Squid",Projectiles / Launchers,14
+no_ldraw,6472,Duplo Stove 2 x 4 x 2 1/2 with 4 Studs and Burner,"Duplo, Quatro and Primo",14
 no_ldraw,6683,"Wheel 11 x 8 with Center Groove, One Smooth Side",Wheels and Tyres,14
 no_ldraw,6822,"Brick Round, Curved Double 3 x 2 Beveled with Stud Notch Left",Bricks Round and Cones,14
 no_ldraw,6823,"Brick Round, Curved Double 3 x 2 Beveled with Stud Notch Right",Bricks Round and Cones,14
 no_ldraw,7035,Car Base 4 x 14,Bricks Special,14
+no_ldraw,72134,"Duplo Brick Special 2 x 2 x 2, Star","Duplo, Quatro and Primo",14
 no_ldraw,72534,Flag 8 x 5 [Plain],"Flags, Banners and Signs",14
 no_ldraw,737ac01,Plate Special 2 x 4 with Train Coupler Open with Magnet Short Cylinder Red,Magnets and Holders,14
 no_ldraw,7443,"Animal, Snail",Animals / Creatures,14
+no_ldraw,75723pr0005,Duplo Animal Horse/Foal with Large Brown Spots Print,"Duplo, Quatro and Primo",14
 no_ldraw,766c96,"Wire with 2-Prong Connectors, 12V / 4.5V 96L",Electronics,14
+no_ldraw,85347,Duplo Engine Block 2 x 2,"Duplo, Quatro and Primo",14
+no_ldraw,86594,Duplo Toolo Turntable 4 x 4 Base with Yellow Top Plate,"Duplo, Quatro and Primo",14
 no_ldraw,upn0258c12,"Hose, Classic 4mm D. 12L",Tubes and Hoses,14
+no_ldraw,11249,Duplo Treasure Chest Opening 2 x 3 x 3 with Detailed Lid Ends,"Duplo, Quatro and Primo",13
+no_ldraw,12592c05,Duplo Car Base 2 x 4 with Fixed Axles - 27.5 White Wheels and Black Tires,"Duplo, Quatro and Primo",13
 no_ldraw,15440,Plate Special 2 x 2 with Curved Minifig Head Holder,Plates Special,13
+no_ldraw,17865pr0001,Duplo Animal Cat / Kitten Sitting with Gray Nose and Chest Print,"Duplo, Quatro and Primo",13
 no_ldraw,18592,Propeller 3 Blade 13 Diameter,Transportation - Sea and Air,13
+no_ldraw,19084,Duplo Animal Fish with Thick Tail and Small Tail Fin,"Duplo, Quatro and Primo",13
 no_ldraw,194c04,Minifig Hose Nozzle Simple with 13L Black String,"String, Bands and Reels",13
 no_ldraw,22487,"Launcher, Weapon Gun / Blaster / Shooter",Projectiles / Launchers,13
+no_ldraw,2259c01pr0001,"Duplo Animal Giraffe Adult, Loose Spot Print","Duplo, Quatro and Primo",13
+no_ldraw,31180,Duplo Barrel,"Duplo, Quatro and Primo",13
+no_ldraw,35735,Duplo Teapot [Plain],"Duplo, Quatro and Primo",13
+no_ldraw,4009pr0002,"Duplo Animal Horse/Pony, Black & White Eyes Print","Duplo, Quatro and Primo",13
+no_ldraw,40639,Duplo Backhoe Tractor Cabin,"Duplo, Quatro and Primo",13
+no_ldraw,40643,Duplo Digger Bucket Arm,"Duplo, Quatro and Primo",13
+no_ldraw,40644,"Duplo Digger Bucket Arm Holder, Pivot Joint","Duplo, Quatro and Primo",13
+no_ldraw,4575,Duplo Car with 2 x 4 Studs Bed and Running Boards,"Duplo, Quatro and Primo",13
+no_ldraw,47451,Duplo Trailer with Frame and 2 x 4 Studs,"Duplo, Quatro and Primo",13
+no_ldraw,47548,Duplo Fence 1 x 10 x 2 Extended Bottom [Clip and Bar Ends],"Duplo, Quatro and Primo",13
+no_ldraw,48036,Duplo Treasure Chest 2 x 4 x 3,"Duplo, Quatro and Primo",13
+no_ldraw,51383,Duplo Building Roof Support,"Duplo, Quatro and Primo",13
+no_ldraw,51385,"Duplo Roof Section 8 x 8 x 8, with Door Opening","Duplo, Quatro and Primo",13
+no_ldraw,54246,Duplo Food Steak,"Duplo, Quatro and Primo",13
 no_ldraw,56823c30,String Cord Thin (0.5mm) 30cm,"String, Bands and Reels",13
+no_ldraw,58057pr0001,Duplo Animal Dog Large Paws with Brown Ears and Tail and Spots,"Duplo, Quatro and Primo",13
 no_ldraw,6230,Tyre Smooth Small with White Hollow Fixed Center (Space Shuttle Wheel),Wheels and Tyres,13
+no_ldraw,6281c01,"Duplo Toolo Arm 2 x 10 with Angled Arm, with End Clip","Duplo, Quatro and Primo",13
+no_ldraw,64146pr0001,"Duplo Animal Giraffe Baby, New Style","Duplo, Quatro and Primo",13
+no_ldraw,6473,Duplo Sink,"Duplo, Quatro and Primo",13
 no_ldraw,6826,Brick Curved Inverted 2 x 2,Bricks Curved,13
 no_ldraw,69871,"Tile Remover Key, Heart [DOTS]",Tools,13
 no_ldraw,7188pat0001,"Animal, Bird, Pigeon with Black Eyes, Beak, Feathers Pattern",Animals / Creatures,13
+no_ldraw,71981,"Duplo Tread, Thick Cleats","Duplo, Quatro and Primo",13
+no_ldraw,73352,Duplo Support / Column 2 x 8 x 6,"Duplo, Quatro and Primo",13
 no_ldraw,737ac02,Plate Special 2 x 4 with Train Coupler Open with Magnet Short Cylinder Blue,Magnets and Holders,13
+no_ldraw,74657c01pr0001,Duplo Animal Tiger Adult Standing,"Duplo, Quatro and Primo",13
 no_ldraw,7512,"Brick Curved Inverted 2 x 2 x 1, Corner",Bricks Round and Cones,13
+no_ldraw,75723pr0002,Duplo Animal Horse/Foal with Large White Spots,"Duplo, Quatro and Primo",13
 no_ldraw,759532,"Storage Case Divider, 13.5 x 5.5cm",Gear Parts,13
 no_ldraw,7784,Technic Axle 4.5 with Stop,Technic Axles,13
+no_ldraw,86601,"Duplo Toolo, Propeller, 3 Blades","Duplo, Quatro and Primo",13
+no_ldraw,87960pr0001,"Duplo Animal Lion Adult Male, Reddish Brown Mane, Squarish Eyes Print","Duplo, Quatro and Primo",13
+no_ldraw,92938,Duplo Wheelbarrow with Thick Black Wheels,"Duplo, Quatro and Primo",13
 no_ldraw,98068,"Animal Body Part, Dinosaur, Raptor / Dilophosaurus Arm / Leg, Left [Plain]",Animal / Creature Body Parts,13
 no_ldraw,98069,"Animal Body Part, Dinosaur, Raptor / Dilophosaurus Arm / Leg, Right [Plain]",Animal / Creature Body Parts,13
 no_ldraw,upn0262,Train Signal Post,Transportation - Land,13
 no_ldraw,upn0387,Train Signal Circuit-Breaker Bar,Transportation - Land,13
 no_ldraw,11302pat0003,"Large Figure Weapon Accessory, Flame / Lightning Bolt with Axle Hole with Marbled Trans-Light Blue Pattern",Energy Effects,12
+no_ldraw,14094,Duplo Dump Truck Bed 4 x 4 x 2 (Tipper),"Duplo, Quatro and Primo",12
 no_ldraw,1578,"Plant, Vine with Bar and Bar Hole",Plants & Trees,12
+no_ldraw,2269pr0001,Duplo Animal Lion Adult Female with Movable Head,"Duplo, Quatro and Primo",12
+no_ldraw,2318c02,Duplo Siren / Flashing Light - Trans-Orange,"Duplo, Quatro and Primo",12
+no_ldraw,23742,Duplo Round Rock / Bush / Space Crater 4 x 4 x 1.5 with 2 x 2 Hole,"Duplo, Quatro and Primo",12
 no_ldraw,23924,"String Cord with End Towball, 50.3cm / 63L","String, Bands and Reels",12
+no_ldraw,31164,Duplo Plant Cactus,"Duplo, Quatro and Primo",12
+no_ldraw,31300c03,Duplo Train Wagon Base 4 x 8 with Light Bluish Gray Wheels and Moveable Hook,"Duplo, Quatro and Primo",12
+no_ldraw,31351,Duplo Toolo Tyre with Cars Tread Design,"Duplo, Quatro and Primo",12
+no_ldraw,32896,"Duplo Skirt Satin, Knee Length","Duplo, Quatro and Primo",12
 no_ldraw,36273,"Vehicle Body, Scooter Base",Transportation - Land,12
+no_ldraw,38834pr0001,Duplo Animal Tiger Adult New Style,"Duplo, Quatro and Primo",12
+no_ldraw,41195c01,"Duplo Flashlight, 2 x 2 Base with Trans-Neon Orange Light","Duplo, Quatro and Primo",12
 no_ldraw,45799,Technic Bush RC Car Wheel Flexible,Wheels and Tyres,12
+no_ldraw,4657,Duplo Boat Helm Support,"Duplo, Quatro and Primo",12
+no_ldraw,4658,Duplo Boat Helm,"Duplo, Quatro and Primo",12
+no_ldraw,48125c03,Duplo Truck Semi-Tractor Cab with Dark Bluish Gray Base,"Duplo, Quatro and Primo",12
+no_ldraw,49989pr0001,"Duplo Animal Bear, Sitting, Black Eyes and Nose Print","Duplo, Quatro and Primo",12
 no_ldraw,5102c19,"Hose, Pneumatic 4mm D. 19L / 15.2cm",Tubes and Hoses,12
+no_ldraw,51265,Duplo Garbage Can [Dustbin],"Duplo, Quatro and Primo",12
 no_ldraw,52672pat0001,"Animal, Dog, Ghost with Trans-Clear Marble",Animals / Creatures,12
 no_ldraw,5274,Windscreen 6 x 8 x 2 Curved,Windscreens and Fuselage,12
 no_ldraw,5306bc069,"Wire with Brick 2 x 2 x 2/3 Pair, 69L",Electronics,12
 no_ldraw,5306c01,Wire with Brick 2 x 2 x 2/3 and Train Track Contacts,Electronics,12
+no_ldraw,53920pr0002,Duplo Animal Lion Adult Female with Head Turned Left,"Duplo, Quatro and Primo",12
+no_ldraw,54043,Duplo Cannon Ball 1/2 with Axle Connector,"Duplo, Quatro and Primo",12
 no_ldraw,5978,"Creature Body Part, Dragon, Tail",Animal / Creature Body Parts,12
 no_ldraw,5997,Technic Steering Arm 3 x 1 with Towball Socket,"Technic Steering, Suspension and Engine",12
 no_ldraw,6017,Mini Ghost / Bell-Shaped Flower,Plants & Trees,12
 no_ldraw,6244pr0001,"Animal Body Part, Horse Head 2 x 6 x 4 1/2 with Black Mane Print",Animal / Creature Body Parts,12
+no_ldraw,6406b,"Duplo Train Crossing Gate / Barrier, with Small Handle and White Stripes","Duplo, Quatro and Primo",12
+no_ldraw,6469,"Duplo Door, Cabinet 3 x 3.5","Duplo, Quatro and Primo",12
+no_ldraw,6662c01,Duplo Toolo Arm Turning with Set Screw End,"Duplo, Quatro and Primo",12
 no_ldraw,6667,Vehicle Base 3 x 9 (Formula 1 CMF),Transportation - Land,12
 no_ldraw,6813,"Suspension Mount with Fender, Formula 1",Transportation - Land,12
 no_ldraw,69869c02,"Vehicle Base, Motorcycle Chassis with Orange Flywheel",Mechanical,12
+no_ldraw,74864c02,Duplo Toolo Tool Wrench,"Duplo, Quatro and Primo",12
 no_ldraw,7547,Brick Curved 4 x 2 Double,Bricks Curved,12
+no_ldraw,75580,"Duplo Animal Killer Whale/Orca, Adult","Duplo, Quatro and Primo",12
+no_ldraw,75940,Duplo Dinosaur Tyrannosaurus Rex Baby with Yellow Spots Print,"Duplo, Quatro and Primo",12
 no_ldraw,7665,Plate Special 2 x 6 with 2 x 5 Studs and Door Stops on Top,Plates Special,12
 no_ldraw,7906,"Brick Round, Curved Triple 1 x 3 x 1",Bricks Round and Cones,12
+no_ldraw,89157,Duplo Plant Vine 13L with Studs on Ends,"Duplo, Quatro and Primo",12
+no_ldraw,89406pr0001,Duplo Animal Rabbit,"Duplo, Quatro and Primo",12
 no_ldraw,98057,"Animal Body Part, Dinosaur, Tyrannosaurus Rex Lower Jaw [Plain]",Animal / Creature Body Parts,12
 no_ldraw,98058,"Animal Body Part, Dinosaur, Tyrannosaurus Rex Arm / Leg, Left, Small [Plain]",Animal / Creature Body Parts,12
 no_ldraw,98059,"Animal Body Part, Dinosaur, Tyrannosaurus Rex Arm / Leg, Right, Small [Plain]",Animal / Creature Body Parts,12
+no_ldraw,dupupn0125,Duplo Car Base 4 x 8 x 1/3 with Old Style Closed Hitch End,"Duplo, Quatro and Primo",12
 no_ldraw,upn0004,"Packaging Lid Clip, Bionicle",Gear Parts,12
 no_ldraw,upn0401,"Plant, Tree Flat Pine Painted with Hollow Base",Plants & Trees,12
+no_ldraw,11929,Duplo Animal Turtle with Green Back,"Duplo, Quatro and Primo",11
 no_ldraw,14728c100,String Cord Medium Thickness 100cm,"String, Bands and Reels",11
 no_ldraw,15354,"Creature, Jumper Base",Animal / Creature Body Parts,11
 no_ldraw,15355,"Creature, Jumper Top",Animal / Creature Body Parts,11
+no_ldraw,2130,"Duplo Trailer, Open Bars, Animal Transporter","Duplo, Quatro and Primo",11
+no_ldraw,2212,Duplo Building Staircase,"Duplo, Quatro and Primo",11
+no_ldraw,2235c01,Duplo Car with 1 x 2 Studs with Yellow Base,"Duplo, Quatro and Primo",11
+no_ldraw,31182,Duplo Lasso,"Duplo, Quatro and Primo",11
+no_ldraw,4010pr0001,"Duplo Animal Cow, Solid Black Eyes (Old Style)","Duplo, Quatro and Primo",11
+no_ldraw,42029,Duplo Plate 2 x 4 with Round Tube Holder,"Duplo, Quatro and Primo",11
+no_ldraw,4653c02,"Duplo Winch Drum, Yellow Hook Short with Cross Bar, String","Duplo, Quatro and Primo",11
+no_ldraw,47440c01,Duplo Truck Pickup Flatbed with Dark Bluish Gray Base,"Duplo, Quatro and Primo",11
+no_ldraw,4860c03,Duplo Roofpie﻿ce Slope 30 4 x 4 Shingle﻿d with a Red Base﻿﻿,"Duplo, Quatro and Primo",11
+no_ldraw,4888,"Duplo Couch / Sofa 2 x 6, with Two Studs","Duplo, Quatro and Primo",11
 no_ldraw,49579pr0001,"Animal, Dolphin, Baby with Black Eyes",Animals / Creatures,11
 no_ldraw,501a,"Motor, Train Base, 12V Modern Type I with 2 Round Contact Holes",Electronics,11
 no_ldraw,5443,Technic Axle Connector 5L with One Side Frictionless,Technic Connectors,11
 no_ldraw,5446pat0001,"Projectile, Koopa Troopa Shell with Lever with Bright Green Top Pattern",Projectiles / Launchers,11
 no_ldraw,5446pat0002,"Projectile, Koopa Troopa Shell with Lever with Red Top Pattern",Projectiles / Launchers,11
+no_ldraw,54651pr0001,"Duplo Animal Penguin, with White Only, Chest Print","Duplo, Quatro and Primo",11
 no_ldraw,55819,Brick Separator 4 Studs Wide,Tools,11
 no_ldraw,57523c01,"Launcher, Large Figure Weapon Cannon, Cordak Blaster",Projectiles / Launchers,11
 no_ldraw,57556,"Launcher, Large Figure Weapon, Squid Ammo Launcher",Projectiles / Launchers,11
 no_ldraw,60207,Braille Brick 2 x 4 with 2 Studs ⠑,Bricks Special,11
 no_ldraw,60226,Braille Brick 2 x 4 with 3 Studs ⠇,Bricks Special,11
 no_ldraw,6250,"Animal, Dog, Raised Paw [Plain]",Animals / Creatures,11
+no_ldraw,6459,Duplo Building Wall with Door Frame,"Duplo, Quatro and Primo",11
+no_ldraw,6467,Duplo Door 1 x 4 x 4,"Duplo, Quatro and Primo",11
+no_ldraw,6511,"Duplo Staircase, Curved with Drawer Slots","Duplo, Quatro and Primo",11
+no_ldraw,6663c01,Duplo Toolo Arm Turning with Clip End,"Duplo, Quatro and Primo",11
 no_ldraw,69869c01,"Vehicle Base, Motorcycle Chassis with Light Bluish Gray Flywheel",Mechanical,11
 no_ldraw,69902pr0001,"Animal, Cat, Kitten Sitting with Dark Pink Nose, White Face and Paws Print",Animals / Creatures,11
+no_ldraw,70675,"Duplo Equipment, Broom / Brush, Short Bristles","Duplo, Quatro and Primo",11
 no_ldraw,70931,"Electric Adapter / Transformer, 120V 60Hz, Train Speed Regulator 9V",Electronics,11
 no_ldraw,70943c01,"Mech Leg, Right, with Black Pin",Transportation - Land,11
 no_ldraw,70946c01,"Mech Leg, Left, with Black Pin",Transportation - Land,11
 no_ldraw,71845,Antenna (RC Receiver) with Yellow Tip,Electronics,11
 no_ldraw,72362,"Creature Body Part, Dragon Head Upper Jaw [Plain]",Animal / Creature Body Parts,11
 no_ldraw,75522,"Fairing, Motorcycle, Dirt Bike with 1 x 2 Studs",Transportation - Land,11
+no_ldraw,75596,Primo Animal Elephant,"Duplo, Quatro and Primo",11
 no_ldraw,80017,"Creature Body Part, Dragon Head Lower Jaw with Pointy Chin",Animal / Creature Body Parts,11
+no_ldraw,dupupn0012,Duplo Chair with Rail Back and No Studs,"Duplo, Quatro and Primo",11
+no_ldraw,1376pr0001,Duplo Animal Horse with One Stud and Raised Hoof with White Blaze Print,"Duplo, Quatro and Primo",10
 no_ldraw,15090,"Animal Body Part, Hand / Paw with Stud on Top, Bar on Side and 3 Bar Holders on Bottom",Animal / Creature Body Parts,10
+no_ldraw,2033,Duplo Ladder (Fire),"Duplo, Quatro and Primo",10
+no_ldraw,23146,Duplo Fishing Rod and Hook with Red Line,"Duplo, Quatro and Primo",10
+no_ldraw,23233,Duplo Food Corn [Plain],"Duplo, Quatro and Primo",10
 no_ldraw,2652pr0001,"Animal, Cat, Chubby with Orange Spots, Olive Green Eyes, Grumpy Print (Churro)",Animals / Creatures,10
+no_ldraw,27370pr0005,Duplo Animal Bird with White Chest and Orange Beak Print,"Duplo, Quatro and Primo",10
+no_ldraw,31032,Duplo Plough,"Duplo, Quatro and Primo",10
+no_ldraw,31045pr0001,Duplo Dinosaur Brachiosaurus Baby with Orange Spots Print,"Duplo, Quatro and Primo",10
+no_ldraw,31287c01,Duplo Food Cake with White Frosting,"Duplo, Quatro and Primo",10
+no_ldraw,31287c03,Duplo Food Cake with Trans Dark Pink Frosting,"Duplo, Quatro and Primo",10
 no_ldraw,3215,"Creature, Baby Dragon [Plain]",Animals / Creatures,10
 no_ldraw,32176,"Packaging, Case, Lid, Throwbot / Slizer 'Flying'",Gear Parts,10
 no_ldraw,32194,"Packaging, Case, Bottom, Throwbot / Slizer 'Flying'",Gear Parts,10
 no_ldraw,35456,"Launcher, Net Shooter Canister",Projectiles / Launchers,10
 no_ldraw,35457,"Launcher Firing Pin, Net Shooter",Projectiles / Launchers,10
 no_ldraw,41179,Rim 30 mm with 4 Pin Holes,Wheels and Tyres,10
+no_ldraw,42030,Duplo Hose Flexible 11L with Grabber Hand Ends and Middle Stud,"Duplo, Quatro and Primo",10
 no_ldraw,45573,"Technic Spike Connector Flexible with Four Holes, Raised Center",Technic Connectors,10
 no_ldraw,45574,Technic Spike Connector Flexible with Four Holes Perpendicular,Technic Connectors,10
+no_ldraw,4567c02,"Duplo Turntable Base, 2 x 4 Plate with Ladder Holder","Duplo, Quatro and Primo",10
 no_ldraw,47304,"Launcher, Large Figure Weapon, Kanoka Disk Launcher (Matoran)",Projectiles / Launchers,10
+no_ldraw,4820cc01,Duplo Trailer with Frame with Large Reinforcement,"Duplo, Quatro and Primo",10
+no_ldraw,4885,Duplo Chair with 1 Stud,"Duplo, Quatro and Primo",10
+no_ldraw,4904,"Duplo Teapot / Coffeepot, Round Base","Duplo, Quatro and Primo",10
 no_ldraw,49576pr0001,"Animal, Turtle, Baby with Olive Green Hearts",Animals / Creatures,10
 no_ldraw,5057,Brick Round 3 x 3 D. Tube with 45° Elbow and Axle Holes (Crossholes) at Each End,Bricks Round and Cones,10
 no_ldraw,5102,"Hose, Pneumatic 4mm D.",Tubes and Hoses,10
+no_ldraw,51714,"Duplo Sword, Thick","Duplo, Quatro and Primo",10
 no_ldraw,54605,Light Brick 2 x 4 [Red LED],Electronics,10
 no_ldraw,54821pat0007,"Projectile, Large Figure Weapon, Zamor Sphere / Ball with Marbled White Pattern",Projectiles / Launchers,10
 no_ldraw,5500,Ghost Effect with Bar,Energy Effects,10
+no_ldraw,55436,Duplo Crane Arm (Full Assembly),"Duplo, Quatro and Primo",10
 no_ldraw,5844,Brick Arch 1 x 4 x 2 1/3 Curved Top,Bricks Curved,10
+no_ldraw,58498c02,Duplo Hose with Rubber End and Black Nozzle,"Duplo, Quatro and Primo",10
 no_ldraw,60190,Braille Brick 2 x 4 with 2 Studs ⠃,Bricks Special,10
 no_ldraw,60191,Braille Brick 2 x 4 with 2 Studs ⠉,Bricks Special,10
 no_ldraw,60192,Braille Brick 2 x 4 with 3 Studs ⠙,Bricks Special,10
@@ -4126,295 +4371,50 @@ no_ldraw,60229,Braille Brick 2 x 4 with 3 Studs ⠕,Bricks Special,10
 no_ldraw,60230,Braille Brick 2 x 4 with 4 Studs ⠏,Bricks Special,10
 no_ldraw,60243,Braille Brick 2 x 4 with 5 Studs ⠽,Bricks Special,10
 no_ldraw,60305,Braille Brick 2 x 4 with 2 Studs ⠡,Bricks Special,10
+no_ldraw,60770,Duplo Fire Extinguisher,"Duplo, Quatro and Primo",10
+no_ldraw,60777,Duplo Container Oil Drum 2 x 2 x 2,"Duplo, Quatro and Primo",10
+no_ldraw,6410,Duplo Plant Vine 13L (Duplo Length) without Studs,"Duplo, Quatro and Primo",10
+no_ldraw,6477,"Duplo Chair with 4 Studs, Curved Back and Feet","Duplo, Quatro and Primo",10
+no_ldraw,6502pr0001,"Duplo Animal Elephant Baby Standing, Angular Eye Print","Duplo, Quatro and Primo",10
+no_ldraw,65114,Duplo Musical Instrument Guitar,"Duplo, Quatro and Primo",10
 no_ldraw,65548,Braille Brick 2 x 4 with 3 Studs ⠪,Bricks Special,10
 no_ldraw,65549,Braille Brick 2 x 4 with 4 Studs ⠺,Bricks Special,10
 no_ldraw,65550,Braille Brick 2 x 4 with 3 Studs ⠲,Bricks Special,10
 no_ldraw,65702,Plate Special Round 4 x 4 with Melting Drops/Icing on Sides,Plates Special,10
+no_ldraw,6669c01,Duplo Toolo Propeller Small with Yellow Center Screw,"Duplo, Quatro and Primo",10
 no_ldraw,67243,Aircraft Fuselage Curved Forward 8 x 12 x 2 Bottom,Windscreens and Fuselage,10
 no_ldraw,6955,"Cable, Curved Flexible with Bars on Each End","Bars, Ladders and Fences",10
 no_ldraw,70844pr0001,"Animal, Mouse with Yellow Shirt Print",Animals / Creatures,10
 no_ldraw,71831,"String, Elastic Thin [Undetermined Length]","String, Bands and Reels",10
 no_ldraw,7711,Container Box 2 x 2 x 1 1/3 with Hinge,Containers,10
 no_ldraw,7712,"Lid for Box 2 x 2, Hinged",Containers,10
+no_ldraw,84194,Duplo Plant Bush / Tree Top / Rock Pile with 4 Studs,"Duplo, Quatro and Primo",10
 no_ldraw,853917pencil,"Pencil, LEGO Logo in Circle",Gear Parts,10
+no_ldraw,86599,Duplo Toolo Brick 4 x 6 with Holes on Sides and Top and 3 Screws in Top,"Duplo, Quatro and Primo",10
+no_ldraw,87322,Duplo Building Wall 2 x 2 x 6 with Drawer Slots on One Side and Eight Hinges on the Other,"Duplo, Quatro and Primo",10
+no_ldraw,89879pr0001,"Duplo Animal Elephant Baby Walking, Left Front Foot Forward","Duplo, Quatro and Primo",10
 no_ldraw,901956,"Sorting Tray, DOTS, Lid",Gear Parts,10
 no_ldraw,901957,"Sorting Tray, DOTS, 7 Compartment",Gear Parts,10
+no_ldraw,94901,Duplo Wheelchair,"Duplo, Quatro and Primo",10
 no_ldraw,11568pr0006,"Animal, Squirrel with Brown Eyes, Black Nose with Heart",Animals / Creatures,9
 no_ldraw,13695,"Animal Body Part, Skull, Cattle",Animal / Creature Body Parts,9
+no_ldraw,18806,Duplo Container Box 2 x 4 x 2 with Open Sides,"Duplo, Quatro and Primo",9
 no_ldraw,19000,Helicopter Body 4 x 14 x 5 with Top Pin,Transportation - Sea and Air,9
+no_ldraw,2177pr0001,Duplo Animal Elephant with Eyes Print,"Duplo, Quatro and Primo",9
+no_ldraw,21997,"Duplo Digger Bucket Small with Locking Ring, 4 Teeth","Duplo, Quatro and Primo",9
+no_ldraw,2257pr0001,"Duplo Animal Hippo, Adult","Duplo, Quatro and Primo",9
+no_ldraw,2299c01pr0001,"Duplo Animal Dog, Scottish Terrier / Scottie on Green Base","Duplo, Quatro and Primo",9
+no_ldraw,23990,Duplo Watering Can,"Duplo, Quatro and Primo",9
 no_ldraw,24111pr0001,"Animal, Dog, Pug, Standing with Blue Eyes, Black Face and Ears, and Pink Nose Print",Animals / Creatures,9
 no_ldraw,27986pr0001,"Animal, Dog, Small Sitting with Collar and Star Tag Print (Dash)",Animals / Creatures,9
 no_ldraw,3007mia,Minitalia Brick 2 x 8 with Bottom X Supports,Bricks,9
 no_ldraw,30600,Brick Curved 2 x 2 x 1 with Wings [Plain],Bricks Curved,9
 no_ldraw,30649,Windscreen 8 x 4 x 5 Curved with 2 Fingers,Windscreens and Fuselage,9
-no_ldraw,35074pr0002,"Animal, Bird, Feet Joined, Bright Light Orange Beak, Magenta Body, Orange Eyes Print",Animals / Creatures,9
-no_ldraw,40144,Turntable Holder with Axle,"Hinges, Arms and Turntables",9
-no_ldraw,43362c01,"Motor, 9V Mini [Lightweight New Style]",Electronics,9
-no_ldraw,4518c,Forklift Mast Wide 1 x 2 Hinge Plate Locking with Rubber Belt Holder,Transportation - Land,9
-no_ldraw,45707b,"Forklift Forks, Wide Reinforced [with Rubber Belt Holder]",Transportation - Land,9
-no_ldraw,4774c02,"Sound Brick, Round, 9V 2 x 2 x 1 1/3 with Two Space Noises",Electronics,9
-no_ldraw,49418,"Animal Body Part, Dinosaur, Dilophosaurus / Gallimimus Lower Jaw with Teeth [Plain]",Animal / Creature Body Parts,9
-no_ldraw,5123,Aircraft Fuselage Curved Forward 6 x 8 Bottom with 2 Pin Holes,Windscreens and Fuselage,9
-no_ldraw,5253,Wheel Smooth 24 x 14mm with Pin Hole,Wheels and Tyres,9
-no_ldraw,53834,"Vehicle Track, Train Rail Ramp 8 x 12",Transportation - Land,9
-no_ldraw,54572,"Storage / Sorting Tray, Dacta, 13 Cups [For New Style Storage Bins]",Gear Parts,9
-no_ldraw,5690,Brick Round 2 x 2 Dome Top with 2 Ears,Bricks Round and Cones,9
-no_ldraw,57359,"Hinge 1 x 3 Triangle with Two Pins, 1 Locking Finger, Squared Pin Holes","Hinges, Arms and Turntables",9
-no_ldraw,5995,Technic Beam 1 x 2 with Towball Straight,Technic Beams Special,9
-no_ldraw,60220,Braille Brick 2 x 4 with 3 Studs ⠋,Bricks Special,9
-no_ldraw,60222,Braille Brick 2 x 4 with 3 Studs ⠓,Bricks Special,9
-no_ldraw,60223,Braille Brick 2 x 4 with 2 Studs ⠊,Bricks Special,9
-no_ldraw,60224,Braille Brick 2 x 4 with 3 Studs ⠚,Bricks Special,9
-no_ldraw,60225,Braille Brick 2 x 4 with 2 Studs ⠅,Bricks Special,9
-no_ldraw,60227,Braille Brick 2 x 4 with 3 Studs ⠍,Bricks Special,9
-no_ldraw,60228,Braille Brick 2 x 4 with 4 Studs ⠝,Bricks Special,9
-no_ldraw,60231,Braille Brick 2 x 4 with 5 Studs ⠟,Bricks Special,9
-no_ldraw,60232,Braille Brick 2 x 4 with 4 Studs ⠗,Bricks Special,9
-no_ldraw,60233,Braille Brick 2 x 4 with 3 Studs ⠎,Bricks Special,9
-no_ldraw,60234,Braille Brick 2 x 4 with 4 Studs ⠞,Bricks Special,9
-no_ldraw,60238,Braille Brick 2 x 4 with 3 Studs ⠥,Bricks Special,9
-no_ldraw,60239,Braille Brick 2 x 4 with 4 Studs ⠧,Bricks Special,9
-no_ldraw,60240,Braille Brick 2 x 4 with 4 Studs ⠭,Bricks Special,9
-no_ldraw,60244,Braille Brick 2 x 4 with 4 Studs ⠵,Bricks Special,9
-no_ldraw,60294,Braille Brick 2 x 4 with 4 Studs ⠶,Bricks Special,9
-no_ldraw,60295,Braille Brick 2 x 4 with 4 Studs ⠼,Bricks Special,9
-no_ldraw,60297,Braille Brick 2 x 4 with 2 Studs ⠤,Bricks Special,9
-no_ldraw,65186,"Brick Special 4 x 10 x 1 With 2 Wedges, Pin Holes, 4 x 2 Recessed Center",Bricks Special,9
-no_ldraw,70376,Technic Cable Holder,Technic Special,9
-no_ldraw,71093,"Storage Bin, Dacta, Large",Gear Parts,9
-no_ldraw,7217,Brick Curved 1 x 8 x 1 2/3,Bricks Curved,9
-no_ldraw,7510,Technic Brick Special 1 x 2 with Ball Socket Wide,Technic Special,9
-no_ldraw,759533,"Storage Case Divider, 6.5 x 5.5cm",Gear Parts,9
-no_ldraw,76923,"Creature Body Part, Dragon Head Lower Jaw with 6 Studs on Top, Spike, Teeth [Plain]",Animal / Creature Body Parts,9
-no_ldraw,78611,Boat / Rubber Raft / Dinghy 6 x 12,Transportation - Sea and Air,9
-no_ldraw,7907,Plate Round Corners 3 x 3 with Side Stud,Plates Round Curved and Dishes,9
-no_ldraw,7908,"Brick Round, Curved Inverted 3 x 3",Bricks Round and Cones,9
-no_ldraw,79898pat0004,"Creature Body Part, Wing, Crystalized with Marbled Pearl Gold Pattern",Animal / Creature Body Parts,9
-no_ldraw,8442,Plate Special 2 x 2 with Round Cutouts on Sides,Plates Special,9
-no_ldraw,902221,"Sorting Tray, DOTS, 9 Compartment",Gear Parts,9
-no_ldraw,902222,"Sorting Tray, DOTS, Lid",Gear Parts,9
-no_ldraw,92534pat0001,Sphere with Opal Trans-Clear Core,Projectiles / Launchers,9
-no_ldraw,flex08c05,Technic Flex Cable 5L,Technic Special,9
-no_ldraw,upn0006,Baseplate 4 x 20,Baseplates,9
-no_ldraw,100559pat0001pr0002,"Animal, Dog, Dachshund with Vibrant Yellow Harness Pattern, Black Eyes Print (Pickle)",Animals / Creatures,8
-no_ldraw,111539,Nintendo DS Game Case,Gear Parts,8
-no_ldraw,14728c30,String Cord Medium Thickness 30cm,"String, Bands and Reels",8
-no_ldraw,15091,Rock Panel 2 x 4 x 3 with Fractures (Chima Icecage),Rock,8
-no_ldraw,15679pr0001,"Animal, Fish with Small Eyes, Medium Blue Dorsal and Tail Fin and Blue Stripes on Top Print (Flounder / Fabius)",Animals / Creatures,8
-no_ldraw,15679pr0002,"Animal, Fish with Large Eyes, Medium Blue Dorsal and Tail Fin and Blue Stripes on Top Print (Flounder / Fabius)",Animals / Creatures,8
-no_ldraw,1703,"Animal Body Part, Horse Head (Toy Horse) [Plain]",Animal / Creature Body Parts,8
-no_ldraw,28740,"Motor, Train Base, Powered Up",Electronics,8
-no_ldraw,28782,Windscreen 6 x 6 x 2,Windscreens and Fuselage,8
-no_ldraw,30143pr0001,"Animal Body Part, Camel Head 3 x 7 x 5 1/3 with Eyes and Nose Print",Animal / Creature Body Parts,8
-no_ldraw,3298mia,Minitalia Slope 33° 3 x 2 with Bottom X Supports,Bricks Sloped,8
-no_ldraw,36970a,Ring 14 mm Inside Diameter [For Humans],Tools,8
-no_ldraw,36970b,Ring 16 mm Inside Diameter [For Humans],Tools,8
-no_ldraw,38106pr0002,"Animal, Chameleon, Standing, Hole on Top and Tail with Brown Eyes Print (Pascal)",Animals / Creatures,8
-no_ldraw,3861mi,Minitalia Door 1 x 4 x 5 with 9 Panes,Windows and Doors,8
-no_ldraw,40002c20,"Cable, Fiber Optics, Wide 20L / 16.0cm",Electronics,8
-no_ldraw,41733,Sports Soccer Goalie Stick Holder Base,Plates Special,8
-no_ldraw,41819c01,Sports Field Section 8 x 16 with Horizontal Slot and Black Sliding Holder [Complete Assembly],Baseplates,8
-no_ldraw,5272pat0001,"Animal, Bird, Raven with Open Wings and Black Marbled Pattern",Animals / Creatures,8
-no_ldraw,5382,"Brick Wedged, Curved 4 x 8 No Top Studs",Bricks Wedged,8
-no_ldraw,61927a,Technic Linear Actuator with Dark Bluish Gray Ends [Original Version],Technic Special,8
-no_ldraw,6201,"Animal, Dog, Standing [Plain]",Animals / Creatures,8
-no_ldraw,64700,Container Lid for Part 86501,Containers,8
-no_ldraw,65468f,"Plant, Flower, 7 Petals on Pin",Plants & Trees,8
-no_ldraw,65556,Braille Brick 2 x 4 with 2 Studs ⠨,Bricks Special,8
-no_ldraw,67051pr0003,"Animal, Crab, Sebastian with Eyebrows Print",Animals / Creatures,8
-no_ldraw,67337,"Animal, Stingray [Plain]",Animals / Creatures,8
-no_ldraw,71793,"Cable, Serial, for IR Transmitter Tower",Electronics,8
-no_ldraw,7202,Dome 6 x 3 x 3 Half,Bricks Round and Cones,8
-no_ldraw,7323,Panel 2 x 8 x 4 with Curved Sides,Panels,8
-no_ldraw,7534,"Brick Round, Curved 1 x 2 with Side Stud, Bar",Bricks Round and Cones,8
-no_ldraw,77864pr0001,"Animal, Monkey / Ape / Orangutan, One Arm Out, with Light Nougat Face Print",Animals / Creatures,8
-no_ldraw,7944,Technic Beam Special 1 x 3 Thin with Trapezoid Frame,Technic Beams Special,8
-no_ldraw,84307pr0002,"Animal, Salamander with Black Eyes, Dark Orange Spots Print (Popcorn)",Animals / Creatures,8
-no_ldraw,87941,"Launcher Base, Air Blast [Racers]",Projectiles / Launchers,8
-no_ldraw,87943,"Launcher, Air Blast Pump [Racers]",Projectiles / Launchers,8
-no_ldraw,88496,"Launcher, Air Blast Injector [Racers]",Projectiles / Launchers,8
-no_ldraw,98085,"Animal Body Part, Dinosaur, Pteranodon Body, 4 Studs, 6 Clips [Plain]",Animal / Creature Body Parts,8
-no_ldraw,98087,"Animal Body Part, Dinosaur, Pteranodon Jaw Bottom with Pin [Flexible Plastic]",Animal / Creature Body Parts,8
-no_ldraw,98496,"Animal, Bear with 2 Studs on Back [Plain]",Animals / Creatures,8
-no_ldraw,upn0015,"Storage Box, Wooden with Red Sliding Top",Gear Parts,8
-no_ldraw,upn0274c02,"Motor, Train, 12V 12 x 4 x 3 1/3 Type I with Two Side Holes",Electronics,8
-no_ldraw,upn0404,"Plant, Tree Flat Oak Painted with Hollow Base",Plants & Trees,8
-no_ldraw,11241pr0005,"Animal, Horse / Foal with Gray Eye Shadow, Gray Eyes, Black Pupils, Eye Lashes Print",Animals / Creatures,7
-no_ldraw,19861pr0001,"Creature, Ghost, Skreemer Mask with Mouth Open with Pointed Teeth and Green Tongue Print",Animals / Creatures,7
-no_ldraw,3166,"Wheel Arch, Mudguard 10 x 4 x 2/3",Transportation - Land,7
-no_ldraw,32306,Technic Wheel Holder 7 x 3,Technic Special,7
-no_ldraw,35750pr0001,"Animal Body Part, Bird, Chicken 1 x 1 with Cube Head with Face Print",Animal / Creature Body Parts,7
-no_ldraw,35775,"Rotor, Spinner, 10 Diameter","Hinges, Arms and Turntables",7
-no_ldraw,3665a,Brick Sloped Inverted 45° 2 x 1 [Old Type with Small Stud Hole],Bricks Sloped,7
-no_ldraw,3753,"Animal, Bird, Owl, Baby [Plain]",Animals / Creatures,7
-no_ldraw,3770,"Creature Body Part, Dragon Head Upper Jaw, Hollow Eyes, Spikes",Animal / Creature Body Parts,7
-no_ldraw,40385,"Animal Body Part, Dinosaur, Back Sail 8 x 2 x 5",Animal / Creature Body Parts,7
-no_ldraw,41685pat0001,Plate Special 2 x 2 with Pixelated Trans-Orange Flames Pattern,Plates Special,7
-no_ldraw,4180c04,"Wheels Train Spoked Small (23mm D.) and Black Brick, Modified 2 x 4 [Red]",Wheels and Tyres,7
-no_ldraw,44850,Technic Axle Connector 2 x 3 Perpendicular with Catch,Technic Connectors,7
-no_ldraw,44851,Technic Axle and Pin Connector 2 x 4 Double Sloped,Technic Connectors,7
-no_ldraw,5102c06,"Hose, Pneumatic 4mm D. 6L / 4.8cm",Tubes and Hoses,7
-no_ldraw,5102c14,"Hose, Pneumatic 4mm D. 14L / 11.2cm",Tubes and Hoses,7
-no_ldraw,5102c15,"Hose, Pneumatic 4mm D. 15L / 12cm",Tubes and Hoses,7
-no_ldraw,5122,"Aircraft Fuselage Curved Forward 6 x 10 Bottom, 2 Pin Holes",Windscreens and Fuselage,7
-no_ldraw,51493c01,"Pencil Topper, Integrated 2 x 2 Plate with White Clip",Plates Special,7
-no_ldraw,5251,Plate Round Corners 8 x 16 x 2/3 Circle with Reduced Knobs,Plates Round Curved and Dishes,7
-no_ldraw,53990,"Launcher 2 x 3 x 4 2/3, Disc",Projectiles / Launchers,7
-no_ldraw,5533,Smoke / Bubbles with Anti-Stud,Energy Effects,7
-no_ldraw,55637a,"Banner, Brown Earth Print - Scroll of Forbidden Spinjitzu","Flags, Banners and Signs",7
-no_ldraw,55637b,"Banner, Light Blue Ice Print - Scroll of Forbidden Spinjitzu","Flags, Banners and Signs",7
-no_ldraw,55637c,"Banner, Orange Fire Print - Scroll of Forbidden Spinjitzu","Flags, Banners and Signs",7
-no_ldraw,56823c150,String Cord Thin (0.5mm) 150cm,"String, Bands and Reels",7
-no_ldraw,5740,"Plant, Banana Peel, Long",Plants & Trees,7
-no_ldraw,58947,"Cylinder 9 x 4 x 2 Tapered with Flat Bottom, Pin Holes",Technic Special,7
-no_ldraw,60293,Braille Brick 2 x 4 with 5 Studs ⠾,Bricks Special,7
-no_ldraw,61778,"Packaging, Canister Lid and Base, Bionicle",Gear Parts,7
-no_ldraw,61930,"Light Unit, LED with Black Cable, Power Functions",Electronics,7
-no_ldraw,6278pat0001,Wheel 24 x 20 with Black Tire Pattern,Wheels and Tyres,7
-no_ldraw,67900,"Animal, Rabbit / Hare",Animals / Creatures,7
-no_ldraw,69564pat0001,Windscreen with Pearl Gold Frame Pattern,Windscreens and Fuselage,7
-no_ldraw,69902pr0004,"Animal, Cat, Kitten Sitting with Yellow Eyes, Dark Pink Tongue Print",Animals / Creatures,7
-no_ldraw,6991,Rotation Joint Disc with 2 Pins,Technic Special,7
-no_ldraw,7095,"Web Effect, Cone Shaped",Animal / Creature Accessories,7
-no_ldraw,7199,"Creature Body Part, Horn (Unicorn) with Small Pin",Animal / Creature Body Parts,7
-no_ldraw,7518,"Brick Round, Curved Triple 2 x 6 x 1 2/3",Bricks Round and Cones,7
-no_ldraw,7521,"Brick Round, Curved 4 x 4",Bricks Round and Cones,7
-no_ldraw,75533,"Fairing, Motorcycle, Racing (Sport) Bike with 1 x 2 Studs [Plain]",Transportation - Land,7
-no_ldraw,75c25,Hose Rigid 3mm D. 25L / 20.0cm,Tubes and Hoses,7
-no_ldraw,7613,"Windscreen, Curved 4 x 5",Windscreens and Fuselage,7
-no_ldraw,7791,Technic Axle with Oval Panel,Technic Special,7
-no_ldraw,7961,Plate Round Half 5 x 8 with 4 x 6 Round Cutout,Plates Round Curved and Dishes,7
-no_ldraw,80566,"Vehicle Track, Roller Coaster, Curve Ramp 13 x 13 x 3",Transportation - Land,7
-no_ldraw,8079,"Rock Boulder 2 x 2 x 2/3, Top",Rock,7
-no_ldraw,85959pat0008,Wave / Flame Rounded Large with Marbled Trans-Brown Pattern,Energy Effects,7
-no_ldraw,86057,"Creature Body Part, Horn, Wampa / Tauntaun Left",Animal / Creature Body Parts,7
-no_ldraw,86058,"Creature Body Part, Horn, Wampa / Tauntaun Right",Animal / Creature Body Parts,7
-no_ldraw,86059,Equipment Rein with Bridle Flexible,Animal / Creature Accessories,7
-no_ldraw,93088pr0004,"Animal, Dog, Small Standing with Brown Eyes, Black Nose, Mouth, and Pink Tongue Print",Animals / Creatures,7
-no_ldraw,carbasemi,"Vehicle Base, Minitalia Brick Special 16 x 6 with 4 Wheels",Transportation - Land,7
-no_ldraw,upn0044,"Storage Bin, Dacta 16"" x 12.5"" x 4.5""",Gear Parts,7
-no_ldraw,upn0128c01,"Electric Connector, 2 Way Male Rounded Wide Long, Hollow Pins",Electronics,7
-no_ldraw,112174,"Technic Brick 2 x 4 with 4 Pin Holes, 2 Pins",Bricks Special,6
-no_ldraw,114253,USB Cable,Electronics,6
-no_ldraw,118091,"Motor 10 x 6 x 3, Science",Electronics,6
-no_ldraw,141ac96,"Wire with Light Gray 2-Prong Connectors, 4.5V, Type 1 Connectors, 96L",Electronics,6
-no_ldraw,19020,"Projectile, Bar 8L with Black Arrow End (Spring Shooter Dart)",Projectiles / Launchers,6
-no_ldraw,1979,"Launcher, Spinner, Base 4 x 6",Projectiles / Launchers,6
-no_ldraw,19861pr0002,"Creature, Ghost, Skreemer Mask with Mouth Lopsided with Pointed Teeth Print",Animals / Creatures,6
-no_ldraw,23447,"Rock / Boulder, Vertical Half",Rock,6
-no_ldraw,24111pr0005,"Animal, Dog, Pug, Standing with Reddish Brown Face, Open Mouth Print",Animals / Creatures,6
-no_ldraw,2731,"Vehicle Track, Train, 12V Conducting Rail Curved with Connection Wire",Electronics,6
-no_ldraw,29540,Brick Soft 2 x 2,Bricks,6
-no_ldraw,29541,Brick Soft 2 x 4,Bricks,6
-no_ldraw,30542,Arm Grabber Angled,"Hinges, Arms and Turntables",6
-no_ldraw,3299mia,Minitalia Slope 33° 2 x 4 Double with Bottom X Supports,Bricks Sloped,6
-no_ldraw,33129,Boat / Rowing Boat 18 x 8 x 2 1/3 with Oarlocks,Transportation - Sea and Air,6
-no_ldraw,35829,"String, Net 10 x 10 Round","String, Bands and Reels",6
-no_ldraw,3856mi,Minitalia Window 1 x 2 x 3 Shutter,Windows and Doors,6
-no_ldraw,394ac48,"Wire with 4 x Red 1-prong Connectors 4.5V, Split Pins 48L",Electronics,6
-no_ldraw,40382c01,"Animal Body Part, Dinosaur, Legs Long [Plain]",Animal / Creature Body Parts,6
-no_ldraw,40393,"Animal / Creature Body Part, Dinosaur / Dragon, Foot",Animal / Creature Body Parts,6
-no_ldraw,4156338,"CD-Rom, Bionicle [For 2001 Figure Canisters]",Gear Parts,6
-no_ldraw,4170,"Light Prism Brick, Train, 1 x 6 Holder",Electronics,6
-no_ldraw,42072,"Sports Net Soccer Goal, Enclosed","String, Bands and Reels",6
-no_ldraw,4255,Technic Shock Absorber 6.5L Cylinder,"Technic Steering, Suspension and Engine",6
-no_ldraw,42863,"Brick Wedged, Sloped Inverted 16 x 4 x 1 1/3 Cockpit",Bricks Wedged,6
-no_ldraw,4472,Wheel Cover for Wheel 34 x 56,Wheels and Tyres,6
-no_ldraw,45783,Technic Panel RC Car - Flexible Right,Technic Panels,6
-no_ldraw,45784,Technic Panel RC Car Flexible Bumper Right,Technic Panels,6
-no_ldraw,45785,Technic Panel RC Car - Flexible Left,Technic Panels,6
-no_ldraw,45786,Technic Panel RC Car Flexible Bumper Left,Technic Panels,6
-no_ldraw,49700,Grab Claw with Axle,"Hinges, Arms and Turntables",6
-no_ldraw,49972,"Animal Body Part, Dinosaur, Baryonyx Lower Jaw [Plain]",Animal / Creature Body Parts,6
-no_ldraw,5033,Tyre 24 x 9.9,Wheels and Tyres,6
-no_ldraw,5102c17.5,"Hose, Pneumatic 4mm D. 17.5L / 14cm",Tubes and Hoses,6
-no_ldraw,51493c02,"Pencil Topper, Integrated 2 x 2 Plate with Black Clip",Plates Special,6
-no_ldraw,5257,"Door Right 4 x 6 with Curved Top, Bars",Windows and Doors,6
-no_ldraw,5282,"Control Unit / Remote, RC [RC Vehicles]",Electronics,6
-no_ldraw,53403,"Vehicle Track, Train, Plastic (RC Trains) Switch Point Right",Transportation - Land,6
-no_ldraw,53406,"Vehicle Track, Train, Plastic (RC Trains) Switch Point Left",Transportation - Land,6
-no_ldraw,54128,"Animal Body Part, Dinosaur, Arm / Leg, Left with Claws",Animal / Creature Body Parts,6
-no_ldraw,54129,"Animal Body Part, Dinosaur, Arm / Leg, Right with Claws",Animal / Creature Body Parts,6
-no_ldraw,5436,"Projectile, Base for Spinner with Axle",Projectiles / Launchers,6
-no_ldraw,5741,"Technic Panel Fairing Long Smooth Inverted, Side A #40",Technic Panels,6
-no_ldraw,5742,"Technic Panel Fairing Long Smooth Inverted, Side B # 41",Technic Panels,6
-no_ldraw,5807,"Wheel 14 x 11 with Centre Groove, Fake Bolts Large and 6 Spokes",Wheels and Tyres,6
-no_ldraw,60292,Braille Brick 2 x 4 with 4 Studs ⠮,Bricks Special,6
-no_ldraw,60311,Braille Brick 2 x 4 with 3 Studs ⠣,Bricks Special,6
-no_ldraw,60329,Braille Brick 2 x 4 with 4 Studs ⠹,Bricks Special,6
-no_ldraw,6115pat0001,Wheel 30 x 20 with Black Tire Pattern,Wheels and Tyres,6
-no_ldraw,61811,"Projectile, Large Figure Weapon Ammo, Mistika Nynrah Ghost Blaster",Projectiles / Launchers,6
-no_ldraw,65547,Braille Brick 2 x 4 with 4 Studs ⠳,Bricks Special,6
-no_ldraw,67051pr0001,"Animal, Crab with Sebastian Print",Animals / Creatures,6
-no_ldraw,67245,Aircraft Fuselage Curved Aft Section 8 x 12 x 2 Top,Windscreens and Fuselage,6
-no_ldraw,6853,"Storage Case Divider, Build-N-Store Chest",Gear Parts,6
-no_ldraw,69902pr0028,"Animal, Cat, Kitten Sitting with White Fur, Coral Nose Print (Shadow)",Animals / Creatures,6
-no_ldraw,7207,"Wheel Arch, Mudguard 8 x 4 x 1",Transportation - Land,6
-no_ldraw,7519,"Brick Wedged, Curved 3 x 2 x 1 2/3 with Stud Notch Left",Bricks Wedged,6
-no_ldraw,7520,"Brick Wedged, Curved 3 x 2 x 1 2/3 with Stud Notch Right",Bricks Wedged,6
-no_ldraw,76091,"Transmitter Tower, IR, Serial with Black Front",Electronics,6
-no_ldraw,76320c02,"Technic Shock Absorber 10L, Damped, Soft Spring","Technic Steering, Suspension and Engine",6
-no_ldraw,765c28,"Wire with 1-Prong Connectors, 12V / 4.5V 28L",Electronics,6
-no_ldraw,7684,"Technic Link 1 x 6 x 2 Angled, Bent, Double",Technic Beams Special,6
-no_ldraw,80029,Tower Roof 2 x 4 x 4 Half Cone Shaped with Roof Tiles and Window,Bricks Round and Cones,6
-no_ldraw,8008,Plate Round Corner 5 x 5 with 2 x 2 Cutout,Plates Round Curved and Dishes,6
-no_ldraw,80483pr0001,"Insect, Spider 1 x 1 with Spider-Man Eyes Print (Trace-E)",Animals / Creatures,6
-no_ldraw,8080,"Rock Boulder 2 x 2 x 1, Bottom",Rock,6
-no_ldraw,8098,"Plant, Grass, 3 Blades",Plants & Trees,6
-no_ldraw,82276pat0002,"Creature Body Part, Dragon Head with Trans-Yellow Horns Pattern",Animal / Creature Body Parts,6
-no_ldraw,89524,"Animal / Creature Accessory, Horse Battle Helmet Top Stud for Horn [Unicorn]",Animal / Creature Accessories,6
-no_ldraw,93072,"Creature Body Part, Dragon Head Lower Jaw with Teeth and Spines [Plain]",Animal / Creature Body Parts,6
-no_ldraw,98170,"Animal Body Part, Dinosaur, Triceratops / Ankylosaurus Leg, Left, Front, with Pin [Plain]",Animal / Creature Body Parts,6
-no_ldraw,98171,"Animal Body Part, Dinosaur, Triceratops / Ankylosaurus Leg, Right, Front, with Pin [Plain]",Animal / Creature Body Parts,6
-no_ldraw,98172,"Animal Body Part, Dinosaur, Triceratops / Ankylosaurus Leg, Left, Rear / Hind, with Pin [Plain]",Animal / Creature Body Parts,6
-no_ldraw,98173,"Animal Body Part, Dinosaur, Triceratops / Ankylosaurus Leg, Right, Rear / Hind, with Pin [Plain]",Animal / Creature Body Parts,6
-no_ldraw,upn0035,Storage Bin X-Large Dacta,Gear Parts,6
-no_ldraw,upn0094,"Plant, Tree Granulated Fruit",Plants & Trees,6
-no_ldraw,upn0096,"Plant, Tree Granulated Pine",Plants & Trees,6
-no_ldraw,upn0132,Road Sign Cantilever Cruciform with 'Esso' Print,"Flags, Banners and Signs",6
-no_ldraw,upn0141c01,"Road Sign Old Round, Type 1 Base [Plain]","Flags, Banners and Signs",6
-no_ldraw,upn0261,"Motor Element, Train, 4.5V Replacement",Electronics,6
-no_ldraw,upn0324,"Packaging Lid, Canister Top, RoboRider",Containers,6
-no_ldraw,upn0400,"Plant, Tree Flat Pine [Plain]",Plants & Trees,6
-no_ldraw,upn0471,Nintendo DSi Armor Case,Gear Parts,6
-no_ldraw,103493pr0001,"Animal, Reindeer, Tan Fur and Horns Print (Sven)",Animals / Creatures,5
-no_ldraw,109369,"Charger, SMART Play",Electronics,5
-no_ldraw,1148,"Wheel Hard Plastic, Treaded with 7 Pin Holes, Inner Ring (37mm D. x 22mm)",Wheels and Tyres,5
-no_ldraw,11568pr0011,"Animal, Squirrel with Brown Eyes, Winking Print",Animals / Creatures,5
-no_ldraw,116016,"Cable, SMART Play USB",Electronics,5
-no_ldraw,118092,"Sensor, Colour, Science",Electronics,5
-no_ldraw,118829,"Brick, SMART Play 2 x 4 x 1 2/3",Electronics,5
-no_ldraw,12708pr0002,Dome Hemisphere [Bauble Half] with White Snowflakes Print,Bricks Round and Cones,5
-no_ldraw,14728c35,String Cord Medium Thickness 35cm,"String, Bands and Reels",5
-no_ldraw,14733,"Animal, Bird, Penguin [Plain]",Animals / Creatures,5
-no_ldraw,16765pr0001,"Animal, Seal / Sea Lion with Medium Azure Eyes Print",Animals / Creatures,5
-no_ldraw,18907,Aircraft Fuselage Curved Forward 6 x 10 Top with 5 Window Panes,Windscreens and Fuselage,5
-no_ldraw,18908,Glass for Aircraft Fuselage Curved Forward 6 x 10 Top with 5 Window Panes,Windscreens and Fuselage,5
-no_ldraw,21042pr0001,"Animal Body Part, Dog Body Great Dane Scooby-Doo Walking with Right Front Leg Raised and Medium Azure Collar Print",Animal / Creature Body Parts,5
-no_ldraw,28318pr0003,"Animal, Pig, Small with Bright Light Pink Snout, Light Bluish Grey Spots, Happy (Pua)",Animals / Creatures,5
-no_ldraw,3002c01,Brick Magnet 2 x 3,Magnets and Holders,5
-no_ldraw,3007a,"Brick 2 x 8 without Bottom Tubes, with Cross Supports",Bricks,5
-no_ldraw,30341,Playtable 40 x 64 with Handle and Two Bins,Gear Parts,5
-no_ldraw,30596,Rock 2 x 2 with Centre Stud,Rock,5
-no_ldraw,33499pr0001,"Animal, Dolphin with Black Eyes and White Pupils Print",Animals / Creatures,5
-no_ldraw,35074pr0003,"Animal, Bird, Feet Joined, Dark Blue Beak, Medium Blue Body, Brown Eyes Print",Animals / Creatures,5
-no_ldraw,35106,"Plane, Bottom 18 x 16 x 1 x 1 1/3",Transportation - Sea and Air,5
-no_ldraw,36009,Gearwheel 8 Tooth with Pin Holes and Flywheel Recess (Ninjago) [Long Shaft],Technic Special,5
-no_ldraw,36010,Shaft Clip (Ninjago),Tools,5
-no_ldraw,36011,Wing / Sail Holder (Ninjago),Tools,5
-no_ldraw,36688,"Animal Body Part, Dinosaur, Arm / Leg, Right, Small",Animal / Creature Body Parts,5
-no_ldraw,36690,"Animal Body Part, Dinosaur, Arm / Leg, Left, Small",Animal / Creature Body Parts,5
-no_ldraw,39742pr0002,"Animal, Cat, Standing with Bright Light Orange Spiky Mohawk and Collar, Bright Light Orange Stripes Print",Animals / Creatures,5
-no_ldraw,40607,Rubber Band / Belt Holder 6 x 3 x 3,"String, Bands and Reels",5
-no_ldraw,45179,Baseplate Raised Ramp 9 x 15 x 2 (Racers),Baseplates,5
-no_ldraw,4652,"Brick Wedged, Curved Triple 5 x 6 x 2/3 with 4 Studs, 4 x 3 Cutout",Bricks Wedged,5
-no_ldraw,47847pat0001,Rock Panel 2 x 4 x 6 with Marbled White Streak,Rock,5
-no_ldraw,49823,Technic Panel RC Car Brush Guard,Technic Panels,5
-no_ldraw,49828,"Engine, Technic RC Car Quadruple Pipe",Transportation - Land,5
-no_ldraw,49829,"Engine / Air Scoop, Technic Double (RC Car)",Transportation - Land,5
-no_ldraw,5011,"Motor, 9V 4 x 10 x 3",Electronics,5
-no_ldraw,5098,"Creature Body Part, Grimspawn, Ridged Back, Curved Tail (Sneak)",Animal / Creature Body Parts,5
-no_ldraw,5102c03,"Hose, Pneumatic 4mm D. 3L / 2.4cm",Tubes and Hoses,5
-no_ldraw,5102c04,"Hose, Pneumatic 4mm D. 4L / 3.2cm",Tubes and Hoses,5
-no_ldraw,5102c12.5,"Hose, Pneumatic 4mm D. 12.5L / 10cm",Tubes and Hoses,5
-no_ldraw,5102c26.25,"Hose, Pneumatic 4mm D. 26.25L / 21cm",Tubes and Hoses,5
+no_ldraw,31046pr0001,Duplo Dinosaur Triceratops Baby with Brown Spots Print,"Duplo, Quatro and Primo",9
+no_ldraw,31050pr0002,Duplo Dinosaur Tyrannosaurus Rex Adult with Spots Print,"Duplo, Quatro and Primo",9
+no_ldraw,31053pr0001,Duplo Dinosaur Brachiosaurus Adult with Orange Spots Print,"Duplo, Quatro and Primo",9
+no_ldraw,31067,Duplo Door 1 x 4 x 4 2/3 Cave,"Duplo, Quatro and Primo",9
+no_ldraw,31072,Duplo Rock Cave with Door Opening,"Duplo, Quatro and Primo",9
+no_ldraw,31239c01,Duplo Toolo Rear Spoiler,"Duplo, Quatro and Primo",9
+no_ldraw,31334,Duplo Cup,"Duplo, Quatro and Primo",9
+no_ldraw,31453,Duplo Brick 2 x 6 Lower Flap Extensions,"Duplo, Quatro and Primo",9

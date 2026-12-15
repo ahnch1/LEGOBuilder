@@ -14,10 +14,13 @@ using Newtonsoft.Json.Linq;
 //       LDraw 부품 (parts/*.dat) 을 Rebrickable 자료로 분류 (doc/Lego_Category.md): 앱 묶음 · 시대 · 공용/테마 전용 · 클래식 시리즈
 //   ldraw-pack <ldraw폴더> <taxonomy.json> <Resources/Parts 폴더> [최대삼각형]
 //       분류에서 쌓기용 부품을 골라 parts_ldraw.json + LDraw/ldraw_묶음.bytes (기존 parts_basic · parts_special 과 겹치면 분류만 덧씀)
+//   figure-pack <ldraw폴더> <figure_options.json> <Resources 폴더>
+//       피규어 갤러리 부위 선택지 (data/figure_options.json) → Figures/figure_parts.json + Parts/LDraw/ldraw_minifig.bytes
 return args switch
 {
     ["ldraw-pack", var dir, var taxonomy, var outDir] => LDrawPack.Run(dir, taxonomy, outDir, ExistingPacks(outDir), 40000),
     ["ldraw-pack", var dir, var taxonomy, var outDir, var maxTris] => LDrawPack.Run(dir, taxonomy, outDir, ExistingPacks(outDir), int.Parse(maxTris, CultureInfo.InvariantCulture)),
+    ["figure-pack", var dir, var options, var resources] => FigurePack.Run(dir, options, resources),
     ["colors", var input, var output] => Colors(input, output),
     ["categorize", var ldraw, var rebrickable, var output] => Categorize(ldraw, rebrickable, output, null),
     ["categorize", var ldraw, var rebrickable, var output, var missing] => Categorize(ldraw, rebrickable, output, missing),
@@ -154,5 +157,6 @@ static int Usage()
     Console.Error.WriteLine("        LEGOBuilder.Tools ldraw-import <ldraw폴더> <부품.dat> <메시이름> [meshes.json] [dx,dy,dz]");
     Console.Error.WriteLine("        LEGOBuilder.Tools categorize <ldraw폴더> <rebrickable폴더> <taxonomy.json> [missing.csv]");
     Console.Error.WriteLine("        LEGOBuilder.Tools ldraw-pack <ldraw폴더> <taxonomy.json> <Resources/Parts 폴더> [최대삼각형]");
+    Console.Error.WriteLine("        LEGOBuilder.Tools figure-pack <ldraw폴더> <figure_options.json> <Resources 폴더>");
     return 1;
 }

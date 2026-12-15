@@ -18,7 +18,7 @@ namespace LEGOBuilder.App.Edit
     {
         const float Pad = 10f, CardH = 78f, Gap = 8f, ChipH = 24f, SectionH = 24f, SearchH = 30f, ItemH = 26f;
         const string SearchName = "lbPartSearch";
-        static readonly string[] MainChips = { PartCatalog.All, "brick", "slope", "plate", "tile", PartCatalog.Favorite };
+        static readonly string[] MainChips = { PartCatalog.All, "brick", "slope", "plate", "tile", "figure", PartCatalog.Favorite };
 
         enum Menu { None, More, Era, Series }
 
@@ -43,12 +43,23 @@ namespace LEGOBuilder.App.Edit
         /// <summary>마우스가 올라간 카드의 부품 이름 (상태 줄에 표시)</summary>
         public string Hover { get; private set; } = "";
 
+        /// <summary>피규어 갤러리 열기 (피규어 분류의 "피규어 만들기" 단추)</summary>
+        public System.Action? OpenFigures { get; set; }
+
         public void Init(EditController edit, PartThumbnails thumbs, IEnumerable<PartDef> parts)
         {
             (this.edit, this.thumbs) = (edit, thumbs);
-            this.parts = parts.Where(p => p.Type != "placeholder").ToList();
-            foreach (var g in this.parts.GroupBy(PartCatalog.GroupOf)) totals[g.Key] = g.Count();
+            Refresh(parts);
             edit.Placed += p => PartPrefs.Used(p.Id);
+        }
+
+        /// <summary>부품 목록을 다시 받음 (갤러리에 피규어를 등록 · 삭제했을 때)</summary>
+        public void Refresh(IEnumerable<PartDef> all)
+        {
+            parts = all.Where(p => p.Type != "placeholder" && p.Status != PartDef.Unlisted).ToList();
+            totals.Clear();
+            foreach (var g in parts.GroupBy(PartCatalog.GroupOf)) totals[g.Key] = g.Count();
+            filterKey = "";
         }
 
         public bool Contains(Vector2 screenPos) => edit != null && Ui.EditVisible && Theme.Hit(Theme.Left, screenPos);
@@ -73,10 +84,15 @@ namespace LEGOBuilder.App.Edit
             var y = DrawSearch(new Rect(x, area.y + Pad, w, SearchH));
             y = DrawChips(x, y, w);
             y = DrawFilters(x, y, w);
+            if (category == "figure" && OpenFigures != null)
+            {
+                if (Theme.Button(new Rect(x, y, w, 30f), "☺ 피규어 만들기 · 갤러리", on: true, style: Theme.Chip) && !blocked) OpenFigures();
+                y += 38f;
+            }
 
             Refilter();
             var grid = new Rect(area.x, y, area.width - 1f, Mathf.Max(CardH, area.yMax - y));
-            if (sections.Count == 0) GUI.Label(new Rect(x, y + 6f, w, 40f), "맞는 부품이 없습니다", Theme.Muted);
+            if (sections.Count == 0) GUI.Label(new Rect(x, y + 6f, w, 40f), category == "figure" ? "등록한 피규어가 없습니다" : "맞는 부품이 없습니다", Theme.Muted);
             else DrawGrid(grid);
             GUI.enabled = true;
             DrawMenu();
@@ -288,7 +304,8 @@ namespace LEGOBuilder.App.Edit
         static string Describe(PartDef p)
         {
             var parts = new List<string> { PartCatalog.Label(p) };
-            if (p.Type == "ldraw") parts.Add($"{p.W}×{p.D}" + (p.LDraw is { } f ? $" · {f.Replace(".dat", "")}" : ""));
+            if (p.Type == "figure") parts.Add("피규어 · 갤러리에 등록 · 2×1");
+            else if (p.Type == "ldraw") parts.Add($"{p.W}×{p.D}" + (p.LDraw is { } f ? $" · {f.Replace(".dat", "")}" : ""));
             else if (p.Name.Length > 0) parts.Add(p.Name);
             if (p.Year > 0) parts.Add($"{p.Year}년~");
             if (p.Series.Count > 0) parts.Add(string.Join("·", p.Series.Select(Core.Taxonomy.PartTaxonomy.SeriesLabel)));
