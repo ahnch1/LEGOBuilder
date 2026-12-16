@@ -114,7 +114,7 @@ namespace LEGOBuilder.App.View
             {
                 new List<Item> { new Item($"{Theme.Hint("＋")} 새로", onNew), new Item($"{Theme.Hint("▤")} 샘플", onSample), new Item($"{Theme.Hint("↗")} 열기", onOpen) },
                 new List<Item> { new Item($"{Theme.Hint("↓")} 저장", onSave), new Item($"{Theme.Hint("⇔")} 가져오기 · 내보내기", onExchange), new Item($"{Theme.Hint("☺")} 피규어", onFigures) },
-                new List<Item> { new Item($"{Theme.Hint("←")} 되돌리기", edit.Undo, false, editor.CanUndo), new Item($"{Theme.Hint("→")} 다시 하기", edit.Redo, false, editor.CanRedo) },
+                new List<Item> { new Item($"{Theme.Hint("←")} 되돌리기 {Theme.Hint(editor.UndoCount.ToString())}", edit.Undo, false, editor.CanUndo), new Item($"{Theme.Hint("→")} 다시 하기 {Theme.Hint(editor.RedoCount.ToString())}", edit.Redo, false, editor.CanRedo) },
             }));
             result.Add(("도구", new List<List<Item>>
             {

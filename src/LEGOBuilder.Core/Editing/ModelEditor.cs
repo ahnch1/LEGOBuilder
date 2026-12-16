@@ -9,14 +9,15 @@ namespace LEGOBuilder.Core.Editing;
 /// <summary>
 /// 편집 중인 모델: 블록 목록과 점유 격자를 함께 고침 (놓기 · 지우기 · 색 바꾸기).
 /// 바뀔 때마다 Version 이 오르고 Changed 가 불림 → 화면은 다시 그림.
-/// 모든 변경은 "자리 i 의 블록 Old → New" 기록으로 남아 Undo/Redo 됨 (M4, 최대 <see cref="HistoryLimit"/> 개).
+/// 모든 변경은 "자리 i 의 블록 Old → New" 기록으로 남아 Undo/Redo 됨 (M4, 최근 <see cref="HistoryLimit"/> 개까지, 넘으면 가장 오래된 것부터 버림).
 /// 여러 블록을 한 번에 바꾸는 동작 (박스 선택, M8) 은 기록 묶음 하나 = 되돌리기 한 번.
 /// 자유 모드 (<see cref="FreePlacement"/>, 기본 켬): 끄면 받침 없는 (공중에 뜬) 블록은 놓을 수 없음.
 /// 레이어 슬라이더 (M4): LayerLimit 이상 높이(플레이트 단위)에서 시작하는 블록은 숨김 (그리기 · 가리키기에서 빠짐, 충돌은 그대로).
 /// </summary>
 public sealed partial class ModelEditor
 {
-    public const int HistoryLimit = 500;
+    /// <summary>되돌리기 기록 수 (최근 10번의 변경)</summary>
+    public const int HistoryLimit = 10;
 
     /// <summary>되돌리기 기록 하나: Index 자리의 Old 를 New 로 (놓기 = Old 없음, 지우기 = New 없음)</summary>
     readonly record struct Change(int Index, BrickInstance? Old, BrickInstance? New);
@@ -35,6 +36,10 @@ public sealed partial class ModelEditor
 
     public bool CanUndo => undo.Count > 0;
     public bool CanRedo => redo.Count > 0;
+
+    /// <summary>되돌릴 수 있는 횟수 · 다시 할 수 있는 횟수 (화면 표시용, 각각 최대 <see cref="HistoryLimit"/>)</summary>
+    public int UndoCount => undo.Count;
+    public int RedoCount => redo.Count;
 
     /// <summary>마지막 저장(또는 열기) 뒤로 바뀌었는지</summary>
     public bool IsDirty => Version != savedVersion;

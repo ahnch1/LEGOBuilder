@@ -17,7 +17,7 @@ namespace LEGOBuilder.App.Edit
     /// <summary>
     /// 직접 쌓기 (계획서 M2): 포인터 → 레이캐스트 → 고스트, 클릭으로 놓기 · 칠하기 · 지우기.
     ///   키: B 놓기, C 칠하기, X 지우기, V · Esc 보기, R / Shift+R 회전(45°), Delete 가리킨 블록 지우기,
-    ///   Ctrl+Z 되돌리기, Ctrl+Y · Ctrl+Shift+Z 다시 하기, Ctrl+S 저장, PageDown / PageUp 레이어 (M4)
+    ///   Ctrl+Z 되돌리기, Ctrl+Y · Ctrl+Shift+Z 다시 하기 (최근 10번), Ctrl+S 저장, PageDown / PageUp 레이어 (M4)
     ///   Ctrl+C 가리킨 블록 복사 (부품 · 색 · 회전 · 부위 색 · 관절 각도) → 놓기 모드, Ctrl+V 복사한 블록 놓기 모드로 (M8)
     ///   S 선택 (M8 박스 선택: SelectionTool), 자유 모드를 끄면 공중에 뜬 자리는 고스트가 빨강
     ///   J 관절 (M7: 클릭한 관절 부품을 골라 JointPanel 에서 각도 · 슬롯 색)
@@ -61,6 +61,9 @@ namespace LEGOBuilder.App.Edit
         public RecentColors Recent { get; } = new RecentColors(10);
         public int Rotation { get; private set; }
         public ModelEditor Editor => editor;
+
+        /// <summary>선택 모드에서 고른 블록이 있음 (SelectionTool 이 연결): Esc · R · Ctrl+C/V 를 선택 도구에 양보</summary>
+        public Func<bool> SelectionBusy { get; set; } = () => false;
 
         /// <summary>Ctrl+S (저장 창 열기 등, ViewerApp 이 연결)</summary>
         public Action? SaveRequested { get; set; }
@@ -113,6 +116,7 @@ namespace LEGOBuilder.App.Edit
                 if (kb.zKey.wasPressedThisFrame) { if (kb.shiftKey.isPressed) Redo(); else Undo(); }
                 if (kb.yKey.wasPressedThisFrame) Redo();
                 if (kb.sKey.wasPressedThisFrame) SaveRequested?.Invoke();
+                if (SelectionBusy()) return; // 선택 모드에서 고른 것이 있으면 Ctrl+C/V 는 쓰지 않음 (Ctrl+D 복제)
                 if (kb.cKey.wasPressedThisFrame && hover?.Brick is { } copied) Copy(copied);
                 if (kb.vKey.wasPressedThisFrame && copy is { } t) Copy(t);
                 return;
@@ -124,8 +128,8 @@ namespace LEGOBuilder.App.Edit
             if (kb.xKey.wasPressedThisFrame) Mode = EditMode.Erase;
             if (kb.jKey.wasPressedThisFrame) Mode = EditMode.Joint;
             if (kb.sKey.wasPressedThisFrame) Mode = EditMode.Select;
-            if (kb.vKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame) Mode = EditMode.View;
-            if (kb.rKey.wasPressedThisFrame) Rotate(kb.shiftKey.isPressed ? -1 : 1);
+            if (kb.vKey.wasPressedThisFrame || (kb.escapeKey.wasPressedThisFrame && !SelectionBusy())) Mode = EditMode.View;
+            if (kb.rKey.wasPressedThisFrame && !SelectionBusy()) Rotate(kb.shiftKey.isPressed ? -1 : 1);
             if (kb.deleteKey.wasPressedThisFrame && Mode != EditMode.Select && hover?.Brick is { } b) Erase(b);
         }
 
@@ -203,8 +207,8 @@ namespace LEGOBuilder.App.Edit
             Status = $"칠함: {slot} {ColorLabel(CurrentColor)}";
         }
 
-        public void Undo() => Status = editor.Undo() ? "되돌림" : "되돌릴 것 없음";
-        public void Redo() => Status = editor.Redo() ? "다시 함" : "다시 할 것 없음";
+        public void Undo() => Status = editor.Undo() ? $"되돌림 (남은 기록 {editor.UndoCount})" : $"되돌릴 것 없음 (최근 {ModelEditor.HistoryLimit}번까지 기록)";
+        public void Redo() => Status = editor.Redo() ? $"다시 함 (남은 기록 {editor.RedoCount})" : "다시 할 것 없음";
 
         /// <summary>레이어 한 단계 (플레이트 1장) 내리기 · 올리기. 맨 위를 넘으면 전부 보기</summary>
         public void StepLayer(int delta)

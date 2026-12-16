@@ -103,13 +103,15 @@ namespace LEGOBuilder.App
                     edit!.SetJoint(kv[0], deg, false);
                 Debug.Log($"관절 {pair}: {edit!.Status}");
             }
-            // M8 박스 선택: -lbBox x0,y0,x1,y1 (화면 좌표, 선택 모드) → -lbMove dx,dy,dz (스터드 · 플레이트) · -lbDeleteSel
+            // M8 박스 선택: -lbBox x0,y0,x1,y1 (화면 좌표, 선택 모드) → -lbMove dx,dy,dz (스터드 · 플레이트) · -lbTurnSel 90°횟수 · -lbDupSel · -lbDeleteSel
             if (Ints("-lbBox") is { Length: 4 } box)
             {
                 var sel = GetComponent<SelectionTool>();
                 sel.SelectBox(new Vector2(box[0], box[1]), new Vector2(box[2], box[3]), false);
                 Debug.Log($"상자 선택: {sel.Selected.Count}개");
                 if (Ints("-lbMove") is { Length: 3 } mv) { sel.Move(mv[0], mv[1], mv[2]); Debug.Log($"옮기기: {edit!.Status}"); }
+                if (Ints("-lbTurnSel") is { Length: 1 } turn) { sel.Rotate(turn[0]); Debug.Log($"돌리기: {edit!.Status}"); }
+                if (Flag("-lbDupSel")) { sel.Duplicate(); Debug.Log($"복제: {edit!.Status}"); }
                 if (Flag("-lbDeleteSel")) { sel.Delete(); Debug.Log($"지우기: {edit!.Status}"); }
             }
             foreach (var ex in (Arg("-lbExport") ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
