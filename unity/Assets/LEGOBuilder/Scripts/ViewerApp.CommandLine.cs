@@ -74,6 +74,7 @@ namespace LEGOBuilder.App
             if (Flag("-lbExchange")) exchange!.Show();
             ApplyFigureCommandLine();
             if (Flag("-lbSettings")) GetComponent<ViewPanel>().IsOpen = true;
+            if (Flag("-lbMenu")) GetComponent<ViewerHud>().MenuOpen = true;
             if (Arg("-lbFilter") is { } filter) GetComponent<BrickPanel>().SetFilter(filter);
             if (Flag("-lbNoBaseplate")) view!.SetBaseplate(false);
             if (Arg("-lbTurntable") is { } tt && float.TryParse(tt, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var speed))

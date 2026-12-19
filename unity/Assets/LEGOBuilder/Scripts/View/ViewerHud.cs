@@ -8,27 +8,42 @@ using UnityEngine;
 namespace LEGOBuilder.App.View
 {
     /// <summary>
-    /// 상단 그룹 툴바 (새 UI 3.1): 카메라/뷰 · 작업 모드 · 파일/프로젝트 · 도구 네 그룹을 카드로, 아이콘 + 글자 + 흐린 단축키.
-    /// 창이 좁으면 그룹이 다음 줄로. 오른쪽 끝에 앱 · 모델 이름.
-    /// 뷰포트 오른쪽 아래에 반투명 상태 줄 (새 UI 3.3). 감상 모드에서는 카메라 · 작업 모드 그룹만.
+    /// 상단 한 줄 툴바: 왼쪽 ≡ 메뉴 (파일/프로젝트 · 설정, ViewerHud.Menu.cs) → 도구 (왼쪽부터) … 작업 모드 · 카메라/뷰 (오른쪽 정렬).
+    /// 자리가 모자라면 단축키 → 글자 순으로 빼서 아이콘만 (마우스를 올리면 이름 풍선). 아이콘만으로도 넘치면 오른쪽 묶음이 둘째 줄로.
+    /// 뷰포트 오른쪽 아래에 반투명 상태 줄. 감상 모드에서는 도구 없이 메뉴 · 작업 모드 · 카메라만.
     /// </summary>
-    public sealed class ViewerHud : MonoBehaviour
+    public sealed partial class ViewerHud : MonoBehaviour
     {
-        /// <summary>툴바 버튼 하나: 글자 (리치 텍스트) · 강조 · 사용 가능 · 동작</summary>
+        /// <summary>툴바 버튼 하나: 아이콘 · 이름 · 단축키 · 아이콘만일 때 글자 · 강조 · 사용 가능 · 동작</summary>
         readonly struct Item
         {
-            public readonly string Text;
+            public readonly string Icon, Label, Key, Short;
             public readonly bool On, Enabled;
             public readonly Action Act;
-            public Item(string text, Action act, bool on = false, bool enabled = true) => (Text, Act, On, Enabled) = (text, act, on, enabled);
+
+            public Item(string icon, string label, string key, Action act, bool on = false, bool enabled = true, string? shortText = null) =>
+                (Icon, Label, Key, Act, On, Enabled, Short) = (icon, label, key, act, on, enabled, shortText ?? icon);
+
+            /// <summary>0 = 아이콘 + 이름 + 단축키, 1 = 아이콘 + 이름, 2 = 아이콘만</summary>
+            public string Text(int level)
+            {
+                if (Label.Length == 0 || level >= 2) return Short;
+                var s = $"{Theme.Hint(Icon)} {Label}";
+                return level == 0 && Key.Length > 0 ? $"{s} {Theme.Hint($"({Key})")}" : s;
+            }
+
+            public string Tip => Key.Length > 0 ? $"{Label} ({Key})" : Label;
         }
 
-        const float RowH = 26f, Pad = 8f, CaptionH = 18f, GroupGap = 8f, ItemGap = 2f;
+        const float BarPad = 6f, RowH = 28f, Pad = 8f, GroupGap = 14f, ItemGap = 2f, MenuButtonW = 34f, IconW = 30f;
+
+        /// <summary>도구 · 작업 모드 · 카메라 단계 (앞에서부터 해 보고 들어가는 첫 단계)</summary>
+        static readonly (int Tools, int Work, int Camera)[] Levels = { (0, 0, 0), (1, 1, 0), (1, 1, 2), (1, 2, 2), (2, 2, 2) };
 
         static readonly (ViewPreset Preset, string Icon)[] Presets =
         {
             (ViewPreset.Iso, "◈"), (ViewPreset.Front, "□"), (ViewPreset.Back, "■"), (ViewPreset.Left, "◁"),
-            (ViewPreset.Right, "▷"), (ViewPreset.Top, "△"), (ViewPreset.Bottom, "▽"),
+            (ViewPreset.Right, "▷"), (ViewPreset.Top, "▲"), (ViewPreset.Bottom, "▼"),
         };
 
         CameraRig rig = null!;
@@ -37,7 +52,9 @@ namespace LEGOBuilder.App.View
         EditController edit = null!;
         Func<string> title = () => "", info = () => "";
         Action onNew = () => { }, onSample = () => { }, onOpen = () => { }, onSave = () => { }, onExchange = () => { }, onFigures = () => { };
-        GUIStyle? status;
+        GUIStyle? status, tipStyle;
+        string? tip;
+        Rect tipAt;
 
         public void Init(CameraRig rig, ViewOptions options, ViewPanel panel, EditController edit, Func<string> title, Func<string> info,
             Action onNew, Action onSample, Action onOpen, Action onSave, Action onExchange, Action onFigures)
@@ -46,125 +63,141 @@ namespace LEGOBuilder.App.View
             (this.onNew, this.onSample, this.onOpen, this.onSave, this.onExchange, this.onFigures) = (onNew, onSample, onOpen, onSave, onExchange, onFigures);
         }
 
-        /// <summary>입력 위치(아래가 0인 화면 좌표)가 툴바 위인지</summary>
-        public bool Contains(Vector2 screenPos) => rig != null && !Ui.Hidden && Theme.Hit(new Rect(0f, 0f, Theme.Width, Theme.ToolbarH), screenPos);
+        /// <summary>입력 위치(아래가 0인 화면 좌표)가 툴바 위인지. 메뉴가 열려 있으면 화면 전체 (바깥 클릭 = 메뉴 닫기만)</summary>
+        public bool Contains(Vector2 screenPos) =>
+            rig != null && !Ui.Hidden && (MenuOpen || Theme.Hit(new Rect(0f, 0f, Theme.Width, Theme.ToolbarH), screenPos));
 
         void OnGUI()
         {
             if (rig == null || Ui.Hidden) return;
             Theme.Begin();
-            var groups = Groups();
+            GUI.depth = -5; // 메뉴가 브릭 패널 위에
             var sw = Theme.Width;
+            var tools = Ui.Showcase || edit == null ? new List<Item>() : Tools();
+            var work = Work();
+            var camera = Camera();
 
-            // 그룹 배치 (넘치면 다음 줄)
-            var layout = new List<(Rect Box, int Index)>();
-            float x = Pad, y = Pad, lineH = 0f;
-            for (var i = 0; i < groups.Count; i++)
+            // 단계 고르기: 한 줄에 들어가는 첫 단계
+            var leftStart = BarPad + MenuButtonW + GroupGap;
+            var avail = sw - leftStart - Pad;
+            var level = Levels[Levels.Length - 1];
+            var fits = false;
+            foreach (var l in Levels)
             {
-                var size = Measure(groups[i].Rows);
-                if (x > Pad && x + size.x > sw - Pad) { x = Pad; y += lineH + GroupGap; lineH = 0f; }
-                layout.Add((new Rect(x, y, size.x, size.y), i));
-                x += size.x + GroupGap;
-                lineH = Mathf.Max(lineH, size.y);
+                if (RowWidth(tools, l.Tools) + GroupGap + RowWidth(work, l.Work) + GroupGap + RowWidth(camera, l.Camera) > avail) continue;
+                (level, fits) = (l, true);
+                break;
             }
-            Theme.ToolbarH = y + lineH + Pad;
+            var rightW = RowWidth(work, level.Work) + GroupGap + RowWidth(camera, level.Camera);
+            var rightY = fits ? BarPad : BarPad + RowH + BarPad;
+            Theme.ToolbarH = rightY + RowH + BarPad;
 
             Theme.Fill(new Rect(0f, 0f, sw, Theme.ToolbarH), Theme.Panel);
             Theme.Fill(new Rect(0f, Theme.ToolbarH - 1f, sw, 1f), Theme.Border);
-            foreach (var (box, i) in layout) DrawGroup(box, groups[i].Caption, groups[i].Rows);
+            tip = null;
 
-            // 오른쪽 끝: 앱 · 모델 이름 (자리가 있으면)
+            var menuButton = new Rect(BarPad, BarPad, MenuButtonW, RowH);
+            if (Theme.Button(menuButton, "≡", MenuOpen, style: Theme.Icon)) MenuOpen = !MenuOpen;
+            if (!MenuOpen && menuButton.Contains(Event.current.mousePosition)) (tip, tipAt) = ("메뉴: 파일 · 프로젝트 · 설정", menuButton);
+            Separator(leftStart - GroupGap * 0.5f);
+
+            var leftEnd = DrawRow(tools, level.Tools, leftStart, BarPad);
+            var rightX = sw - Pad - rightW;
+            var workEnd = DrawRow(work, level.Work, rightX, rightY);
+            Separator(workEnd + GroupGap * 0.5f - ItemGap, rightY);
+            DrawRow(camera, level.Camera, workEnd + GroupGap - ItemGap, rightY);
+
+            // 가운데 빈자리: 모델 이름 (자리가 있으면)
             var name = title();
             var nameW = Theme.WidthOf(name, Theme.Muted);
-            var lastRight = 0f;
-            foreach (var (box, _) in layout) if (box.y < Pad + 1f) lastRight = Mathf.Max(lastRight, box.xMax);
-            if (lastRight + nameW + Pad * 3 < sw) GUI.Label(new Rect(sw - nameW - Pad * 2, Pad, nameW + 4f, 20f), name, Theme.Muted);
+            var gapL = leftEnd + GroupGap;
+            var gapR = fits ? rightX - GroupGap : sw - Pad;
+            if (gapR - gapL > nameW + 8f) GUI.Label(new Rect(gapL + (gapR - gapL - nameW) * 0.5f, BarPad + 4f, nameW + 4f, 20f), name, Theme.Muted);
 
+            if (MenuOpen) DrawMenu(menuButton);
+            else if (tip != null) DrawTip();
             DrawStatus();
         }
 
-        List<(string Caption, List<List<Item>> Rows)> Groups()
+        List<Item> Tools()
         {
-            var camera = new List<List<Item>> { new List<Item>(), new List<Item>() };
+            var editor = edit.Editor;
+            var deg = edit.Rotation * 45;
+            return new List<Item>
+            {
+                Mode(EditMode.View, "○", "보기", "V"), Mode(EditMode.Place, "■", "놓기", "B"), Mode(EditMode.Paint, "◆", "칠하기", "C"),
+                Mode(EditMode.Erase, "×", "지우기", "X"), Mode(EditMode.Joint, "∠", "관절", "J"), Mode(EditMode.Select, "⊡", "선택", "S"),
+                new Item("−", "", "", () => edit.Rotate(-1)),
+                new Item("⊙", $"회전 {deg}°", "R", () => edit.Rotate(1), shortText: $"⊙{deg}°"),
+                new Item("+", "", "", () => edit.Rotate(1)),
+                new Item("←", $"되돌리기 {Theme.Hint(editor.UndoCount.ToString())}", "Ctrl+Z", edit.Undo, false, editor.CanUndo),
+                new Item("→", $"다시 하기 {Theme.Hint(editor.RedoCount.ToString())}", "Ctrl+Y", edit.Redo, false, editor.CanRedo),
+            };
+        }
+
+        List<Item> Work() => new List<Item>
+        {
+            new Item("▶", Ui.Showcase ? "편집으로" : "감상 모드", "H", () => options.SetShowcase(!Ui.Showcase), Ui.Showcase),
+            new Item("↺", "턴테이블", "T", () => options.SetTurntable(!options.Turntable), options.Turntable),
+            new Item("⊙", "스크린샷", "K", () => options.TakeScreenshot()),
+        };
+
+        List<Item> Camera()
+        {
+            var list = new List<Item>();
             for (var i = 0; i < Presets.Length; i++)
             {
                 var (preset, icon) = Presets[i];
-                camera[i < 4 ? 0 : 1].Add(new Item($"{Theme.Hint(icon)} {ViewMath.Label(preset)}", () => rig.SetPreset(preset)));
+                list.Add(new Item(icon, ViewMath.Label(preset), (i + 1).ToString(), () => rig.SetPreset(preset)));
             }
-            camera.Add(new List<Item>
-            {
-                new Item($"{Theme.Hint("▣")} 전체 보기", rig.Fit),
-                new Item($"{Theme.Hint("↔")} {(rig.Orthographic ? "직교→원근" : "원근→직교")}", rig.ToggleProjection, rig.Orthographic),
-            });
-            var work = new List<List<Item>>
-            {
-                new List<Item> { new Item($"{Theme.Hint("▶")} {(Ui.Showcase ? "편집으로" : "감상 모드")} {Theme.Hint("(H)")}", () => options.SetShowcase(!Ui.Showcase), Ui.Showcase) },
-                new List<Item> { new Item($"{Theme.Hint("◎")} 턴테이블 {Theme.Hint("(T)")}", () => options.SetTurntable(!options.Turntable), options.Turntable) },
-                new List<Item>
-                {
-                    new Item($"{Theme.Hint("◉")} 스크린샷 {Theme.Hint("(K)")}", () => options.TakeScreenshot()),
-                    new Item($"{Theme.Hint("≡")} 설정", () => panel.IsOpen = !panel.IsOpen, panel.IsOpen),
-                },
-            };
-            var result = new List<(string, List<List<Item>>)> { ("카메라/뷰", camera), ("작업 모드", work) };
-            if (Ui.Showcase || edit == null) return result;
-
-            var editor = edit.Editor;
-            result.Add(("파일/프로젝트", new List<List<Item>>
-            {
-                new List<Item> { new Item($"{Theme.Hint("＋")} 새로", onNew), new Item($"{Theme.Hint("▤")} 샘플", onSample), new Item($"{Theme.Hint("↗")} 열기", onOpen) },
-                new List<Item> { new Item($"{Theme.Hint("↓")} 저장", onSave), new Item($"{Theme.Hint("⇔")} 가져오기 · 내보내기", onExchange), new Item($"{Theme.Hint("☺")} 피규어", onFigures) },
-                new List<Item> { new Item($"{Theme.Hint("←")} 되돌리기 {Theme.Hint(editor.UndoCount.ToString())}", edit.Undo, false, editor.CanUndo), new Item($"{Theme.Hint("→")} 다시 하기 {Theme.Hint(editor.RedoCount.ToString())}", edit.Redo, false, editor.CanRedo) },
-            }));
-            result.Add(("도구", new List<List<Item>>
-            {
-                new List<Item> { Mode(EditMode.View, "○", "보기", "V"), Mode(EditMode.Place, "■", "놓기", "B") },
-                new List<Item> { Mode(EditMode.Paint, "◆", "칠하기", "C"), Mode(EditMode.Erase, "×", "지우기", "X") },
-                new List<Item>
-                {
-                    Mode(EditMode.Joint, "∠", "관절", "J"), Mode(EditMode.Select, "□", "선택", "S"),
-                    new Item("−", () => edit.Rotate(-1)),
-                    new Item($"{Theme.Hint("⊙")} 회전 {edit.Rotation * 45}°", () => edit.Rotate(1)),
-                    new Item("+", () => edit.Rotate(1)),
-                },
-            }));
-            return result;
+            list.Add(new Item("▣", "전체 보기", "F", rig.Fit));
+            list.Add(new Item("↔", rig.Orthographic ? "직교" : "원근", "P", rig.ToggleProjection, rig.Orthographic));
+            return list;
         }
 
-        Item Mode(EditMode mode, string icon, string label, string key) =>
-            new Item($"{Theme.Hint(icon)} {label} {Theme.Hint($"({key})")}", () => edit.Mode = mode, edit.Mode == mode);
+        Item Mode(EditMode mode, string icon, string label, string key) => new Item(icon, label, key, () => edit.Mode = mode, edit.Mode == mode);
 
-        static float ItemW(Item item) => Theme.WidthOf(item.Text, Theme.Tool) + 2f;
+        /// <summary>아이콘만 보이는 버튼 글자 (기호가 작아 보이지 않게 조금 크게)</summary>
+        static GUIStyle IconStyle => iconStyle ??= new GUIStyle(Theme.Icon) { fontSize = 17 };
+        static GUIStyle? iconStyle;
 
-        static Vector2 Measure(List<List<Item>> rows)
+        static float ItemW(Item item, int level) =>
+            item.Label.Length == 0 || level >= 2 ? Mathf.Max(IconW, Theme.WidthOf(item.Short, IconStyle) + 10f) : Theme.WidthOf(item.Text(level), Theme.Tool) + 2f;
+
+        static float RowWidth(List<Item> items, int level)
         {
             var w = 0f;
-            foreach (var row in rows)
-            {
-                var rw = 0f;
-                foreach (var item in row) rw += ItemW(item) + ItemGap;
-                w = Mathf.Max(w, rw);
-            }
-            return new Vector2(w + Pad * 2 - ItemGap, CaptionH + rows.Count * RowH + Pad * 1.5f);
+            foreach (var item in items) w += ItemW(item, level) + ItemGap;
+            return w;
         }
 
-        static void DrawGroup(Rect box, string caption, List<List<Item>> rows)
+        /// <summary>버튼 한 줄을 그리고 끝 x 를 돌려줌. 줄여 보이는 버튼에 마우스가 있으면 이름 풍선</summary>
+        float DrawRow(List<Item> items, int level, float x, float y)
         {
-            Theme.Fill(box, Theme.Card, 7f);
-            Theme.Frame(box, Theme.Border, 1f, 7f);
-            GUI.Label(new Rect(box.x + Pad + 2f, box.y + 5f, box.width, CaptionH), caption, Theme.Caption);
-            var y = box.y + CaptionH + Pad * 0.5f;
-            foreach (var row in rows)
+            foreach (var item in items)
             {
-                var x = box.x + Pad;
-                foreach (var item in row)
-                {
-                    var w = ItemW(item);
-                    if (Theme.Button(new Rect(x, y, w, RowH - 2f), item.Text, item.On, item.Enabled)) item.Act();
-                    x += w + ItemGap;
-                }
-                y += RowH;
+                var w = ItemW(item, level);
+                var r = new Rect(x, y, w, RowH);
+                var compact = item.Label.Length == 0 || level >= 2;
+                if (Theme.Button(r, item.Text(level), item.On, item.Enabled, compact ? IconStyle : null)) item.Act();
+                if (level > 0 && item.Label.Length > 0 && r.Contains(Event.current.mousePosition)) (tip, tipAt) = (item.Tip, r);
+                x += w + ItemGap;
             }
+            return x;
+        }
+
+        static void Separator(float x, float y = BarPad) => Theme.Fill(new Rect(x, y + 5f, 1f, RowH - 10f), Theme.Border);
+
+        /// <summary>줄여 보이는 버튼 아래 이름 풍선</summary>
+        void DrawTip()
+        {
+            tipStyle ??= new GUIStyle(Theme.Small) { alignment = TextAnchor.MiddleCenter, richText = true };
+            var text = tip!;
+            var w = Theme.WidthOf(text, tipStyle) + 14f;
+            var r = new Rect(Mathf.Clamp(tipAt.center.x - w * 0.5f, 4f, Theme.Width - w - 4f), tipAt.yMax + 6f, w, 22f);
+            Theme.Fill(r, Theme.Card, 5f);
+            Theme.Frame(r, Theme.Border, 1f, 5f);
+            GUI.Label(r, text, tipStyle);
         }
 
         /// <summary>뷰포트 오른쪽 아래 반투명 상태 줄 (블록 수 · 지금 동작)</summary>
