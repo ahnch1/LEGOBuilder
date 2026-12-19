@@ -55,11 +55,33 @@
   - batchmode 빌드는 Unity 편집기에서 프로젝트가 열려 있으면 실패 → 편집기에서는 메뉴 LEGOBuilder › Build. 로그 unity/Logs/build-*.log
 - Unity 명령줄 (편집기가 열려 있지 않을 때): "C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe" -batchmode -quit -nographics -projectPath unity -executeMethod LEGOBuilder.App.EditorTools.BuildMenu.BuildWindows -logFile <로그>
   - 확인: Builds/Windows/LEGOBuilder.exe -batchmode -nographics -logFile <로그> → 로그에 "LEGOBuilder v0.9 시작"
-- Unity Hub 4 는 MSIX 앱 (C:\Program Files\WindowsApps), 명령줄로 에디터 목록을 못 봄 → 에디터 경로는 위 기본 경로
+- Unity Hub 4 는 MSIX 앱 (C:\Program Files\WindowsApps) 일 때도 있고 일반 설치 (C:\Program Files\Unity Hub) 일 때도 있음. 명령줄로 에디터 목록을 못 봄 → 에디터 경로는 위 기본 경로
 - Android 빌드는 URP 전역 설정(UniversalRenderPipelineGlobalSettings.asset)에서 SSAO 리소스 rid 두 줄을 지움 → 커밋하지 말고 되돌림 (없으면 PC 화면이 안 그려짐)
 - Android: 에디터의 Android Build Support (OpenJDK · SDK & NDK 포함, Unity 내장 것을 씀). 명령줄은 위와 같고 -buildTarget Android -executeMethod ...BuildMenu.BuildAndroid → Builds/Android/LEGOBuilder.apk
   - 기기 설치: Unity 내장 adb (Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe) install -r unity\Builds\Android\LEGOBuilder.apk
   - 빌드 중 unity/.utmp/ 임시 폴더가 생김 (저장소에 넣지 않음)
+
+## 새 PC 설치 순서
+
+1. Git → git clone
+2. .NET SDK 8 이상 (tests · tools 가 net8.0, Core 는 netstandard2.1). 확인: dotnet --list-sdks
+3. Unity Hub → 에디터 6000.7.0f1 + 모듈 Android Build Support (OpenJDK · Android SDK & NDK Tools). 기본 경로 C:\Program Files\Unity\Hub\Editor\6000.7.0f1
+4. VSCode 확장 (.vscode/extensions.json 추천): C# Dev Kit · C# · Unity (vstuc) · C/C++ (F5 실행용 cppvsdbg). VS2022 는 Unity 게임 개발 워크로드
+5. 저장소 폴더에서: dotnet build LEGOBuilder.sln (Core DLL → unity/Assets/Plugins/LEGOBuilder/) → mkdir unity/Logs
+6. Unity Hub 에 unity/ 폴더 추가 후 열기, 또는 VSCode 작업 unity: build windows. 첫 실행은 Library 임포트로 오래 걸림
+7. 확인: Builds/Windows/LEGOBuilder.exe 로그에 "LEGOBuilder v0.9 시작"
+- doc/ (기획 · LDraw · Rebrickable 원본) 은 저장소에 없음 → 앱 빌드에는 필요 없고 tools 로 자료를 다시 만들 때만 따로 복사
+
+## 누락 · 오류 대응
+
+- "Path to shell executable ...Unity.exe does not exist": 6000.7.0f1 미설치 → 3번. Hub 설치 목록에 안 보이면 주소 unityhub://6000.7.0f1/ea2b73bb28cf 를 열어 설치 창 띄움 (changeset 은 unity/ProjectSettings/ProjectVersion.txt), 또는 unity.com/releases/editor/archive. 다른 경로에 설치했으면 .vscode/settings.json 의 legobuilder.unityEditor · legobuilder.adb 만 고침. 다른 Unity 버전으로 열지 말 것 (URP 17.7 · Input System 6.7 이 6000.7 기준, 낮은 버전은 에셋 · 패키지가 바뀜)
+- "The system cannot find the path specified" (Unity 작업): unity/Logs 없음 (.gitignore 대상, 새로 받은 저장소엔 없음) → mkdir unity/Logs
+- Unity 스크립트 컴파일 오류 · LEGOBuilder.Core 를 못 찾음: Core DLL 없음 → dotnet build LEGOBuilder.sln 후 Unity 가 다시 읽음
+- dotnet 명령 없음 · net8.0 대상 오류: .NET SDK 8 이상 설치
+- adb 를 못 찾음 · Android 빌드 실패: 에디터에 Android Build Support 모듈 없음 → Hub › Installs › 6000.7.0f1 › Add modules
+- batchmode 빌드가 바로 끝나며 실패: Unity 편집기에서 프로젝트가 열려 있음 → 편집기를 닫거나 메뉴 LEGOBuilder › Build
+- F5 실행이 안 됨: C/C++ 확장 (cppvsdbg) 없음 · Attach to Unity 는 Unity 확장 (vstuc)
+- 원인 확인은 unity/Logs/build-*.log 끝부분
 
 ## 주의
 
